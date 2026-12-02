@@ -62,25 +62,68 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   ]);
 }
 
-async function translateOnDevice(text: string, iso: string): Promise<string | null> {
+/** Progress messages shown to the student while translating. */
+export type TranslateStatus = (message: string) => void;
+
+interface CreateOptions {
+  sourceLanguage: string;
+  targetLanguage: string;
+  monitor?: (m: EventTarget) => void;
+}
+
+/**
+ * True when a passage is really English: at least 70% of its letters are Latin,
+ * ignoring formulas. Guards against a "translation" that came back in the original script.
+ */
+export function isEnglish(text: string): boolean {
+  const plain = text
+    .replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$/g, ' ')
+    .replace(/<think>[\s\S]*?<\/think>/g, ' ');
+  let latin = 0;
+  let letters = 0;
+  for (const ch of plain) {
+    if (!/\p{L}/u.test(ch)) continue;
+    letters += 1;
+    if (/[A-Za-z]/.test(ch)) latin += 1;
+  }
+  return letters === 0 || latin / letters >= 0.7;
+}
+
+async function translateOnDevice(text: string, iso: string, onStatus?: TranslateStatus): Promise<string | null> {
   const factory = (globalThis as unknown as { Translator?: TranslatorFactory }).Translator;
   if (!factory) return null;
+  const pair = { sourceLanguage: iso, targetLanguage: 'en' };
+  let availability: string;
   try {
-    const pair = { sourceLanguage: iso, targetLanguage: 'en' };
-    const availability = await withTimeout(factory.availability(pair), 3000);
-    if (availability !== 'available') {
-      // Language pack not installed yet: start the download for next time,
-      // but do not make the student wait on it now.
-      if (availability === 'downloadable') factory.create(pair).then((t) => t.destroy?.()).catch(() => {});
-      return null;
-    }
-    const translator = await withTimeout(factory.create(pair), 5000);
+    availability = await withTimeout(factory.availability(pair), 3000);
+  } catch {
+    return null;
+  }
+  if (availability === 'unavailable') return null;
+
+  try {
+    // First use downloads the language pack once (Chrome/Edge). The click that started
+    // this counts as the user gesture the browser requires for the download.
+    if (availability !== 'available') onStatus?.('Downloading language pack (one time)…');
+    const options: CreateOptions = {
+      ...pair,
+      monitor(m) {
+        m.addEventListener('downloadprogress', (e) => {
+          const loaded = (e as unknown as { loaded?: number }).loaded ?? 0;
+          onStatus?.(`Downloading language pack… ${Math.round(loaded * 100)}%`);
+        });
+      },
+    };
+    const translator = await withTimeout(
+      (factory.create as (o: CreateOptions) => Promise<BrowserTranslator>)(options),
+      availability === 'available' ? 5000 : 60000
+    );
+    onStatus?.('Translating…');
     const { masked, restore } = protectMath(text);
 
     // Line by line keeps Markdown structure (headings, list markers, table rows) intact.
-    const lines = masked.split('\n');
     const out: string[] = [];
-    for (const line of lines) {
+    for (const line of masked.split('\n')) {
       if (!INDIC.test(line)) {
         out.push(line);
         continue;
@@ -88,14 +131,17 @@ async function translateOnDevice(text: string, iso: string): Promise<string | nu
       const lead = line.match(/^\s*(#{1,6}\s+|[-*+]\s+|\d+[.)]\s+|>\s*)?/)?.[0] ?? '';
       if (line.trim().startsWith('|')) {
         const cells = line.split('|');
-        const translated = await Promise.all(cells.map((c) => (INDIC.test(c) ? withTimeout(translator.translate(c.trim()), 15000) : c)));
+        const translated = await Promise.all(
+          cells.map((c) => (INDIC.test(c) ? withTimeout(translator.translate(c.trim()), 15000) : c))
+        );
         out.push(translated.map((c, i) => (INDIC.test(cells[i]) ? ` ${c} ` : c)).join('|'));
       } else {
         out.push(lead + (await withTimeout(translator.translate(line.slice(lead.length)), 15000)));
       }
     }
     translator.destroy?.();
-    return restore(out.join('\n'));
+    const result = restore(out.join('\n'));
+    return isEnglish(result) ? result : null;
   } catch {
     return null;
   }
@@ -108,9 +154,13 @@ async function translateWithVidya(text: string, language: string): Promise<strin
     body: JSON.stringify({ text, language }),
   });
   const data = (await res.json().catch(() => null)) as { translation?: string; error?: string } | null;
-  if (!res.ok || !data?.translation) throw new Error(data?.error || 'Translation is unavailable right now. Please try again.');
+  if (!res.ok || !data?.translation) throw new Error(data?.error || UNAVAILABLE);
+  if (!isEnglish(data.translation)) throw new Error(UNAVAILABLE);
   return data.translation;
 }
+
+const UNAVAILABLE =
+  'English translation is not available in this browser right now. Open Vidya in Chrome or Edge to translate answers on your device.';
 
 export interface TranslationResult {
   text: string;
@@ -118,12 +168,16 @@ export interface TranslationResult {
   via: 'device' | 'vidya';
 }
 
-export async function translateToEnglish(text: string, language: string): Promise<TranslationResult> {
+export async function translateToEnglish(
+  text: string,
+  language: string,
+  onStatus?: TranslateStatus
+): Promise<TranslationResult> {
   const iso = ISO[language];
   if (iso) {
-    const local = await translateOnDevice(text, iso);
+    const local = await translateOnDevice(text, iso, onStatus);
     if (local) return { text: local, via: 'device' };
   }
+  onStatus?.('Translating…');
   return { text: await translateWithVidya(text, language), via: 'vidya' };
 }
-

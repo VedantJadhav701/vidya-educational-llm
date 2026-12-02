@@ -79,6 +79,7 @@ export default function Message({ message, lang, isLatest, onFollowUp, onRetry }
   const [translation, setTranslation] = useState<TranslationResult | null>(null);
   const [showEnglish, setShowEnglish] = useState(false);
   const [translating, setTranslating] = useState(false);
+  const [translateStatus, setTranslateStatus] = useState('Translating…');
   const [translateError, setTranslateError] = useState<string | null>(null);
 
   // Only answers written in an Indian script get a translate button.
@@ -146,7 +147,8 @@ export default function Message({ message, lang, isLatest, onFollowUp, onRetry }
     setTranslating(true);
     setTranslateError(null);
     try {
-      setTranslation(await translateToEnglish(message.content, sourceLanguage));
+      setTranslateStatus('Translating…');
+      setTranslation(await translateToEnglish(message.content, sourceLanguage, setTranslateStatus));
       setShowEnglish(true);
     } catch (err) {
       setTranslateError((err as Error).message);
@@ -224,7 +226,7 @@ export default function Message({ message, lang, isLatest, onFollowUp, onRetry }
             {sourceLanguage && (
               <ActionButton
                 onClick={handleTranslate}
-                label={translating ? 'Translating…' : showEnglish ? `Show ${sourceLanguage}` : 'Translate to English'}
+                label={translating ? translateStatus : showEnglish ? `Show ${sourceLanguage}` : 'Translate to English'}
                 pressed={showEnglish}
               >
                 {translating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Languages className="w-3.5 h-3.5" />}
