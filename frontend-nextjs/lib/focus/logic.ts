@@ -28,7 +28,7 @@ function generateProceduralLogic(difficulty: Difficulty): Omit<Question, 'id'> {
     const startIdx = getRandomInt(0, 3);
     const turns = ['right', 'left'];
     const turn = turns[getRandomInt(0, 1)];
-    let finalIdx = turn === 'right' ? (startIdx + 1) % 4 : (startIdx + 3) % 4;
+    const finalIdx = turn === 'right' ? (startIdx + 1) % 4 : (startIdx + 3) % 4;
 
     return {
       type: 'logic',

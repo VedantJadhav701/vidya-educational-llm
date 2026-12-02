@@ -113,8 +113,8 @@ export function generatePatternQuestion(difficulty: Difficulty, seenQuestions?: 
         sequence = Array.from({ length: 4 }, (_, i) => Math.pow(base, startPower + i));
         nextVal = Math.pow(base, startPower + 4);
       } else if (type === 4) { // Dual interleaved sequence (10, 100, 12, 90, 14, 80, 16, ?)
-        let a = getRandomInt(5, 15);
-        let b = getRandomInt(80, 100);
+        const a = getRandomInt(5, 15);
+        const b = getRandomInt(80, 100);
         sequence = [a, b, a + 2, b - 10, a + 4, b - 20, a + 6];
         nextVal = b - 30;
       } else { // Cube offsets (n^3 - 1)
