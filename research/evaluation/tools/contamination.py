@@ -125,17 +125,19 @@ def benchmark_items(spec) -> Iterable[str]:
         yield str(row[field])
 
 
-def report(index: Index, specs, load=benchmark_items) -> list[dict]:
+def report(index: Index, specs, load=benchmark_items, max_examples: int = 25) -> list[dict]:
     rows = []
     for spec in specs:
         items = list(load(spec))
         row = {"benchmark": spec[0], "language": spec[2], "items": len(items)}
         for n in index.ns:
-            flagged = sum(index.hit(t, n) for t in items)
+            hits = [t for t in items if index.hit(t, n)]
+            flagged = len(hits)
+            row[f"examples_{n}gram"] = [t[:300] for t in hits[:max_examples]]
             row[f"flagged_{n}gram"] = flagged
             row[f"pct_{n}gram"] = round(100 * flagged / max(1, len(items)), 2)
         rows.append(row)
-        print(json.dumps(row, ensure_ascii=False), flush=True)
+        print(json.dumps({k: v for k, v in row.items() if not k.startswith("examples")}, ensure_ascii=False), flush=True)
     return rows
 
 
@@ -143,6 +145,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--train", required=True, help="training data file or folder")
     p.add_argument("--n", type=int, nargs="+", default=[13, 8])
+    p.add_argument("--only", nargs="*", help="limit to benchmark:lang pairs, e.g. mmlu_indic:kn")
     p.add_argument("--out", default=str(pathlib.Path(__file__).resolve().parents[1] / "results" / "contamination.json"))
     a = p.parse_args()
 
@@ -153,7 +156,8 @@ def main() -> None:
         count += 1
     print(f"Indexed {count} training records", flush=True)
 
-    rows = report(index, BENCHMARKS)
+    specs = [b for b in BENCHMARKS if not a.only or f"{b[0]}:{b[2]}" in a.only]
+    rows = report(index, specs)
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"training_records": count, "ngram_sizes": a.n, "results": rows}, ensure_ascii=False, indent=2))
