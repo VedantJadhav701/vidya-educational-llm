@@ -16,6 +16,7 @@ def main() -> None:
     p.add_argument("--repo", required=True)
     p.add_argument("--type", choices=["model", "dataset"], default="model")
     p.add_argument("--message", default="Upload from MI300X training run")
+    p.add_argument("--path-in-repo", default=None, help="upload into this sub-folder of the repo")
     a = p.parse_args()
 
     api = HfApi(token=os.environ["HF_WRITE_TOKEN"])
@@ -23,7 +24,9 @@ def main() -> None:
     info = api.repo_info(a.repo, repo_type=a.type)
     if not info.private:
         raise SystemExit(f"Refusing to upload: {a.repo} exists and is PUBLIC")
-    api.upload_folder(folder_path=a.folder, repo_id=a.repo, repo_type=a.type, commit_message=a.message)
+    api.upload_folder(
+        folder_path=a.folder, repo_id=a.repo, repo_type=a.type, commit_message=a.message, path_in_repo=a.path_in_repo
+    )
     print(f"uploaded {a.folder} -> https://huggingface.co/{'datasets/' if a.type == 'dataset' else ''}{a.repo} (private)")
 
 

@@ -34,7 +34,11 @@ def main() -> None:
 
     rejected = set()
     if a.verdicts and os.path.exists(a.verdicts):
-        rejected = {json.loads(l)["id"] for l in open(a.verdicts, encoding="utf-8") if '"no"' in l}
+        rejected = set()
+        for line in open(a.verdicts, encoding="utf-8"):
+            v = json.loads(line)
+            if v.get("p_yes") is not None and v["p_yes"] < 0.3:
+                rejected.add(v["id"])
     n = sum(1 for l in open(a.train, encoding="utf-8") if json.loads(l)["id"] not in rejected)
     epoch_steps = -(-n // a.effective_batch)
     budget = max(1, int((seconds_until(a.end) - a.reserve) / a.sps))

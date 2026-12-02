@@ -58,7 +58,8 @@ def main() -> None:
     if a.verdicts and pathlib.Path(a.verdicts).exists():
         for line in open(a.verdicts, encoding="utf-8"):
             v = json.loads(line)
-            if v["verdict"] == "no":
+            # Drop only confident rejections; a 9B checker reading Indic text is not infallible.
+            if v.get("p_yes") is not None and v["p_yes"] < 0.3:
                 rejected.add(v["id"])
     train_rows = load_rows(a.train, rejected)
     dev_rows = load_rows(a.dev, rejected)[: a.dev_samples]
@@ -68,19 +69,24 @@ def main() -> None:
     model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16, attn_implementation="sdpa")
     frozen = 0
     for name, param in model.named_parameters():
-        if any(k in name for k in ("vision", "audio", "visual", "embed_vision", "embed_audio")):
+        # Freeze vision/audio towers (unused for text) and embedding tables. Gemma 4 E4B is
+        # "effective 4B": about half its weights are per-layer embedding tables. Freezing them
+        # roughly halves optimiser memory and limits forgetting.
+        if any(k in name for k in ("vision", "audio", "visual", "embed")):
             param.requires_grad = False
             frozen += param.numel()
     trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
     print(f"trainable params {trainable / 1e9:.2f}B | frozen (vision/audio) {frozen / 1e9:.2f}B", flush=True)
 
+    steps = a.max_steps if a.max_steps > 0 else int(len(train_rows) / (a.batch * a.grad_accum) * a.epochs)
+    warmup = max(1, int(0.03 * steps))
     cfg = SFTConfig(
         output_dir=a.out,
         num_train_epochs=a.epochs,
         max_steps=a.max_steps,
         learning_rate=a.lr,
         lr_scheduler_type="cosine",
-        warmup_ratio=0.03,
+        warmup_steps=warmup,
         weight_decay=0.0,
         per_device_train_batch_size=a.batch,
         per_device_eval_batch_size=a.batch,
