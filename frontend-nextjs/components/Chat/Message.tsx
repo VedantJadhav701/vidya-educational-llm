@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, Check, Copy, Lightbulb, RotateCcw, Square, Volume2 } from 'lucide-react';
+import { AlertCircle, Check, Copy, Languages, Lightbulb, Loader2, RotateCcw, Square, Volume2 } from 'lucide-react';
 import type { ChatMessage } from '@/lib/types';
 import { speechLangFor } from '@/lib/languages';
 import { fetchEducationalImage } from '@/lib/image';
+import { detectIndianLanguage, translateToEnglish, TranslationResult } from '@/lib/translate';
 import { LogoMark } from '@/components/brand/Brand';
 import EducationalBlock from './EducationalBlock';
 import GraphCard from '../Media/GraphCard';
@@ -75,6 +76,16 @@ function ActionButton({
 export default function Message({ message, lang, isLatest, onFollowUp, onRetry }: MessageProps) {
   const [copied, setCopied] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const [translation, setTranslation] = useState<TranslationResult | null>(null);
+  const [showEnglish, setShowEnglish] = useState(false);
+  const [translating, setTranslating] = useState(false);
+  const [translateError, setTranslateError] = useState<string | null>(null);
+
+  // Only answers written in an Indian script get a translate button.
+  const sourceLanguage = useMemo(
+    () => (message.role === 'assistant' ? detectIndianLanguage(message.content, lang) : null),
+    [message.role, message.content, lang]
+  );
 
   // Media requested inline by the model, plus anything detected for this turn.
   const { graphs, images } = useMemo(() => {
@@ -119,9 +130,34 @@ export default function Message({ message, lang, isLatest, onFollowUp, onRetry }
     );
   }
 
+  const shown = showEnglish && translation ? translation.text : message.content;
+
+  const handleTranslate = async () => {
+    if (translating) return;
+    if (showEnglish) {
+      setShowEnglish(false);
+      return;
+    }
+    if (translation) {
+      setShowEnglish(true);
+      return;
+    }
+    if (!sourceLanguage) return;
+    setTranslating(true);
+    setTranslateError(null);
+    try {
+      setTranslation(await translateToEnglish(message.content, sourceLanguage));
+      setShowEnglish(true);
+    } catch (err) {
+      setTranslateError((err as Error).message);
+    } finally {
+      setTranslating(false);
+    }
+  };
+
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(message.content);
+      await navigator.clipboard.writeText(shown);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -137,12 +173,12 @@ export default function Message({ message, lang, isLatest, onFollowUp, onRetry }
       return;
     }
     // Speak the prose, not raw LaTeX or Markdown symbols.
-    const plain = message.content
+    const plain = shown
       .replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, ' ')
       .replace(/\[(IMAGE|GRAPH):[^\]]*\]/gi, ' ')
       .replace(/[#*_`>|]/g, ' ');
     const u = new SpeechSynthesisUtterance(plain);
-    u.lang = speechLangFor(plain, lang);
+    u.lang = showEnglish ? 'en-IN' : speechLangFor(plain, lang);
     const voice = window.speechSynthesis.getVoices().find((v) => v.lang === u.lang);
     if (voice) u.voice = voice;
     u.rate = 0.95;
@@ -156,7 +192,17 @@ export default function Message({ message, lang, isLatest, onFollowUp, onRetry }
     <article className="flex gap-3 animate-rise" aria-label="Vidya's answer">
       <LogoMark className="w-8 h-8 shrink-0 mt-0.5" />
       <div className="flex-1 min-w-0">
-        <EducationalBlock content={message.content} />
+        {showEnglish && translation && (
+          <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-indigo-soft px-3 py-1 text-[12px] text-indigo">
+            <Languages className="w-3.5 h-3.5" />
+            {translation.via === 'device'
+              ? `Translated from ${sourceLanguage} on your device`
+              : `English version by Vidya · wording may differ from the original`}
+          </p>
+        )}
+        <div lang={showEnglish ? 'en' : undefined}>
+          <EducationalBlock content={shown} />
+        </div>
 
         {graphs.length > 0 && (
           <div className="mt-5 flex flex-wrap gap-4">
@@ -175,6 +221,15 @@ export default function Message({ message, lang, isLatest, onFollowUp, onRetry }
             <ActionButton onClick={handleSpeak} label={speaking ? 'Stop' : 'Listen'} pressed={speaking}>
               {speaking ? <Square className="w-3 h-3 fill-current" /> : <Volume2 className="w-3.5 h-3.5" />}
             </ActionButton>
+            {sourceLanguage && (
+              <ActionButton
+                onClick={handleTranslate}
+                label={translating ? 'Translating…' : showEnglish ? `Show ${sourceLanguage}` : 'Translate to English'}
+                pressed={showEnglish}
+              >
+                {translating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Languages className="w-3.5 h-3.5" />}
+              </ActionButton>
+            )}
             {isLatest && (
               <ActionButton
                 onClick={() => onFollowUp('Explain that again more simply, with an everyday example.')}
@@ -184,6 +239,11 @@ export default function Message({ message, lang, isLatest, onFollowUp, onRetry }
               </ActionButton>
             )}
           </div>
+        )}
+        {translateError && (
+          <p role="alert" className="mt-2 text-[13px] text-danger">
+            {translateError}
+          </p>
         )}
       </div>
     </article>
