@@ -1,19 +1,16 @@
 import Link from 'next/link';
 import {
   ArrowRight,
-  ArrowUpRight,
   BookOpenCheck,
   Brain,
-  Cpu,
   Languages as LanguagesIcon,
   LineChart,
-  Lock,
   Sigma,
   Timer,
 } from 'lucide-react';
 import SiteHeader from '@/components/site/SiteHeader';
-import SiteFooter, { LINKS } from '@/components/site/SiteFooter';
-import { GitHubIcon, HuggingFaceIcon, KolamMotif, LinkedInIcon, LogoMark } from '@/components/brand/Brand';
+import SiteFooter from '@/components/site/SiteFooter';
+import { KolamMotif, LogoMark } from '@/components/brand/Brand';
 import { LANGUAGES, SCRIPT_COUNT } from '@/lib/languages';
 
 const SUBJECT_SCORES = [
@@ -74,16 +71,14 @@ export default function Home() {
         {/* ───────────── Hero ───────────── */}
         <section className="relative px-4 sm:px-6 pt-14 sm:pt-20 pb-16 text-center">
           <div className="mx-auto max-w-[920px] flex flex-col items-center">
-            <a
-              href={LINKS.model}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/focus"
               className="animate-rise inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 backdrop-blur pl-1.5 pr-3.5 py-1.5 text-[14px] text-ink-2 hover:text-ink shadow-card"
             >
-              <span className="rounded-full bg-saffron-soft text-saffron-ink px-2.5 py-0.5 text-[12px] font-medium">Open source</span>
-              Vidya 1.7B weights are on Hugging Face
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+              <span className="rounded-full bg-saffron-soft text-saffron-ink px-2.5 py-0.5 text-[12px] font-medium">New</span>
+              Focus Lab: one-minute brain warm-ups
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
 
             <KolamMotif className="mt-10 w-44 h-9 animate-rise [animation-delay:80ms]" />
 
@@ -104,15 +99,13 @@ export default function Home() {
                 Start learning free
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <a
-                href={LINKS.github}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/#languages"
                 className="inline-flex items-center gap-2 h-12 px-6 rounded-full border border-line-strong bg-surface text-ink text-[16px] hover:border-ink-2 transition-colors"
               >
-                <GitHubIcon />
-                View source
-              </a>
+                <LanguagesIcon className="w-4 h-4" />
+                See all languages
+              </Link>
             </div>
 
             <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] text-muted animate-rise [animation-delay:320ms]">
@@ -314,9 +307,9 @@ export default function Home() {
                 Measured, not just claimed
               </h2>
               <p className="mt-6 text-[17px] leading-relaxed text-ink-2 max-w-[520px]">
-                We tested Vidya 1.7B on 64 NCERT-style STEM questions across 8 writing systems. It is our own internal
-                benchmark, so we publish the method, the failures and sample outputs in full. Maths reasoning is where a
-                small model struggles most, and the numbers show it.
+                We tested Vidya on 64 NCERT-style STEM questions across 8 Indian writing systems. This is our own
+                internal evaluation, and we show every subject, including the one where Vidya still has the most to
+                learn: multi-step maths reasoning.
               </p>
               <div className="mt-10 flex items-end gap-4">
                 <span className="font-display text-[88px] leading-none tracking-[-0.03em] text-ink">93.3%</span>
@@ -326,15 +319,6 @@ export default function Home() {
                   64 questions · v1.0
                 </span>
               </div>
-              <a
-                href={LINKS.benchmark}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-1.5 text-[16px] text-indigo hover:underline underline-offset-4"
-              >
-                Read the full benchmark report
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
@@ -362,93 +346,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ───────────── Open source ───────────── */}
-        <section id="open-source" className="px-4 sm:px-6 py-24 scroll-mt-16">
-          <div className="mx-auto max-w-[1200px]">
-            <div className="max-w-[720px]">
-              <Eyebrow>Open source</Eyebrow>
-              <h2 className="mt-5 font-display text-[40px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-balance">
-                Small enough to run anywhere. Open for everyone.
-              </h2>
-            </div>
-
-            <div className="mt-14 grid gap-5 lg:grid-cols-3">
-              {[
-                {
-                  icon: HuggingFaceIcon,
-                  title: 'Open weights, MIT licence',
-                  body: 'The model, the code and the benchmark are all public. Schools, researchers and builders can inspect, adapt and deploy Vidya freely.',
-                },
-                {
-                  icon: Cpu,
-                  title: 'Runs on an ordinary laptop',
-                  body: 'At 1.7B parameters, the quantised model is about 1.1 GB. It runs offline with Ollama, which matters wherever internet is patchy.',
-                },
-                {
-                  icon: Lock,
-                  title: 'No account, no profile',
-                  body: 'Start learning without signing up. Your conversation is saved only in your own browser, and you can clear it any time.',
-                },
-              ].map(({ icon: Icon, title, body }) => (
-                <article key={title} className="rounded-3xl border border-line bg-surface p-7 shadow-card">
-                  <span className="w-11 h-11 rounded-2xl bg-bg-subtle border border-line inline-flex items-center justify-center text-ink">
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <h3 className="mt-6 text-[20px] font-medium tracking-[-0.01em]">{title}</h3>
-                  <p className="mt-3 text-[16px] leading-relaxed text-ink-2">{body}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-5 rounded-3xl bg-[#14152b] text-[#e9e7f2] p-6 sm:p-8 font-mono text-[13px] sm:text-[14px] leading-7 overflow-x-auto shadow-float">
-              <p className="text-[#8e90ad]"># Run Vidya offline, using the GGUF and Modelfile from the repo</p>
-              <p>
-                <span className="text-[#ff9a55]">$</span> ollama create vidya -f Modelfile
-              </p>
-              <p>
-                <span className="text-[#ff9a55]">$</span> ollama run vidya{' '}
-                <span className="text-[#8fe3d6]">&quot;प्रकाश संश्लेषण क्या है?&quot;</span>
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ───────────── Creator ───────────── */}
-        <section className="px-4 sm:px-6 pb-24">
-          <div className="mx-auto max-w-[1200px] rounded-3xl border border-line bg-surface p-7 sm:p-10 shadow-card grid gap-8 md:grid-cols-[auto_1fr_auto] md:items-center">
-            <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-saffron to-indigo text-white font-display text-[34px] flex items-center justify-center">
-              VJ
-            </div>
-            <div>
-              <p className="text-[13px] uppercase tracking-[0.14em] text-muted">Built by</p>
-              <h2 className="mt-1 text-[24px] font-medium tracking-[-0.01em]">Vedant Jadhav</h2>
-              <p className="mt-2 text-[16px] leading-relaxed text-ink-2 max-w-[640px]">
-                Machine learning engineer working on multilingual and domain-specific language models. B.Tech in AI
-                &amp; ML, Pimpri Chinchwad University, Pune. Vidya is his effort to make good tutoring available to
-                every Indian student, in their own language.
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <a
-                href={LINKS.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-11 px-4 rounded-full border border-line-strong text-[15px] hover:border-ink-2"
-              >
-                <GitHubIcon /> GitHub
-              </a>
-              <a
-                href={LINKS.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-11 px-4 rounded-full border border-line-strong text-[15px] hover:border-ink-2"
-              >
-                <LinkedInIcon /> LinkedIn
-              </a>
-            </div>
-          </div>
-        </section>
-
         {/* ───────────── CTA ───────────── */}
         <section className="px-4 sm:px-6 pb-24">
           <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[32px] border border-line bg-surface px-6 py-20 text-center">
@@ -459,7 +356,7 @@ export default function Home() {
                 Your next doubt, answered in your language
               </h2>
               <p className="mt-5 text-[17px] text-ink-2 max-w-[520px]">
-                Free to use. No sign-up. Ask your first question in under ten seconds.
+                Free to use. No sign-up. Your chats stay on your own device.
               </p>
               <div className="mt-9 flex flex-col sm:flex-row gap-3">
                 <Link
