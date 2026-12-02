@@ -41,7 +41,7 @@ const fontVars = [inter, serif, mono, deva, beng, taml, telu, knda, mlym, gujr, 
 
 const SITE_URL = 'https://vidya-edu.vercel.app';
 const DESCRIPTION =
-  'Vidya is an open-source AI tutor for Indian students. Ask NCERT Maths and Science questions in 11 Indian languages and get clear, step-by-step answers with formulas, graphs and diagrams.';
+  'Vidya is an AI tutor for Indian students. Ask NCERT Maths and Science questions in 11 Indian languages and get clear, step-by-step answers with formulas, graphs and diagrams.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -62,9 +62,7 @@ export const metadata: Metadata = {
     'JEE',
     'NEET',
     'CBSE',
-    'open source LLM',
   ],
-  authors: [{ name: 'Vedant Jadhav' }],
   openGraph: {
     title: 'Vidya — AI tutor for India, in your language',
     description: DESCRIPTION,

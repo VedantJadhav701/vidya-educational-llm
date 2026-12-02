@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Vidya — an open-source AI tutor for India, in your language';
+export const alt = 'Vidya — an AI tutor for India, in your language';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -46,7 +46,7 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 28, color: '#3a3c55', fontFamily: 'sans-serif' }}>
-          <div>Open-source NCERT tutor · 11 Indian languages</div>
+          <div>NCERT tutor · 11 Indian languages</div>
           <div>vidya-edu.vercel.app</div>
         </div>
       </div>
