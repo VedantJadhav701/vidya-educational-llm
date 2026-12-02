@@ -4,7 +4,6 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   GameMode,
   Difficulty,
-  SessionDuration,
   GameState,
   Question,
   MemoryGridConfig,
@@ -56,8 +55,9 @@ export default function FocusLab() {
   // Track seen questions during active session to prevent duplicates
   const seenQuestionsRef = useRef<Set<string>>(new Set());
 
-  // Load stored stats on mount
+  // Load stored stats after hydration; localStorage does not exist during server rendering.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setStats(getStoredFocusStats());
   }, []);
 
@@ -145,6 +145,8 @@ export default function FocusLab() {
         date: new Date().toISOString(),
       };
 
+      // Runs once when the timer completes the session; also persists to localStorage.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLastResultData(result);
       const updatedStats = saveSessionResult(result);
       setStats(updatedStats);
@@ -182,44 +184,43 @@ export default function FocusLab() {
   };
 
   return (
-    <main className="w-full min-h-screen bg-[#0c0c0c] text-white flex flex-col justify-between select-none relative font-sans">
-      {/* Header */}
+    <div className="min-h-dvh flex flex-col bg-bg text-ink">
       <FocusHeader
         stats={stats}
         isPlaying={gameState.status === 'playing' || gameState.status === 'paused'}
         onExitPlay={() => setGameState((prev) => ({ ...prev, status: 'paused' }))}
       />
 
-      {/* Body Area */}
-      <div className="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 w-full max-w-5xl mx-auto">
+      <main className="relative flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-10 sm:py-14">
         {gameState.status === 'idle' && (
-          <div className="w-full flex flex-col items-center text-center gap-6">
-            {/* Ambient Focus Orb */}
-            <FocusOrb status="idle" size="md" />
-
-            <div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white uppercase mb-2">
-                VIDYA FOCUS LAB
-              </h1>
-              <p className="text-sm font-semibold text-neutral-300 mb-1">
-                "Sharpen your mind. Reset your focus."
-              </p>
-              <p className="text-xs text-neutral-400 max-w-sm mx-auto">
-                Take a short cognitive challenge before getting back to learning.
+          <>
+            <div className="absolute inset-x-0 top-0 h-[420px] hero-glow opacity-70 pointer-events-none" aria-hidden="true" />
+            <div className="relative w-full flex flex-col items-center text-center gap-10">
+              <div className="flex flex-col items-center">
+                <FocusOrb status="idle" size="md" />
+                <h1 className="mt-6 font-display text-[44px] sm:text-[60px] leading-[1.03] tracking-[-0.02em] text-balance">
+                  A one-minute reset for your mind
+                </h1>
+                <p className="mt-4 text-[17px] text-ink-2 max-w-[520px] text-balance">
+                  Short warm-ups in maths, patterns, memory, science and logic. Clear your head, then get back to studying.
+                </p>
+              </div>
+              <ModeSelector
+                selectedMode={gameState.mode}
+                onSelectMode={(m) => setGameState((prev) => ({ ...prev, mode: m }))}
+                duration={gameState.duration}
+                onSelectDuration={(d) => setGameState((prev) => ({ ...prev, duration: d, timeRemaining: d }))}
+                difficulty={gameState.difficulty}
+                onSelectDifficulty={(diff) => setGameState((prev) => ({ ...prev, difficulty: diff }))}
+                onStart={handleStartSession}
+              />
+              <p className="text-[14px] text-muted">
+                {stats.sessionsCompleted > 0
+                  ? `${stats.sessionsCompleted} session${stats.sessionsCompleted === 1 ? '' : 's'} completed on this device`
+                  : 'Scores are saved only on this device.'}
               </p>
             </div>
-
-            {/* Mode & Config Selector */}
-            <ModeSelector
-              selectedMode={gameState.mode}
-              onSelectMode={(m) => setGameState((prev) => ({ ...prev, mode: m }))}
-              duration={gameState.duration}
-              onSelectDuration={(d) => setGameState((prev) => ({ ...prev, duration: d, timeRemaining: d }))}
-              difficulty={gameState.difficulty}
-              onSelectDifficulty={(diff) => setGameState((prev) => ({ ...prev, difficulty: diff }))}
-              onStart={handleStartSession}
-            />
-          </div>
+          </>
         )}
 
         {gameState.status === 'playing' && (
@@ -234,39 +235,41 @@ export default function FocusLab() {
         )}
 
         {gameState.status === 'completed' && lastResultData && (
-          <SessionResult
-            result={lastResultData}
-            onPlayAgain={handleStartSession}
-          />
+          <SessionResult result={lastResultData} onPlayAgain={handleStartSession} />
         )}
-      </div>
+      </main>
 
-      {/* PAUSE MODAL */}
       {gameState.status === 'paused' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="w-full max-w-[360px] bg-[#111111] border border-white/15 rounded-3xl p-6 shadow-2xl flex flex-col items-center text-center">
-            <FocusOrb status="idle" size="sm" />
-            <h3 className="text-lg font-bold text-white my-3">Session Paused</h3>
-            <p className="text-xs text-neutral-400 mb-6">
-              Take a breath. You can resume anytime without penalty.
-            </p>
-            <div className="flex flex-col gap-2.5 w-full">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <div className="absolute inset-0 bg-ink/50 backdrop-blur-sm" aria-hidden="true" />
+          <div className="relative w-full max-w-[380px] rounded-[28px] border border-line bg-surface p-7 shadow-float text-center">
+            <div className="flex justify-center">
+              <FocusOrb status="idle" size="sm" />
+            </div>
+            <h2 id="pause-title" className="mt-4 font-display text-[32px] leading-tight">
+              Paused
+            </h2>
+            <p className="mt-2 text-[15px] text-ink-2">Take a breath. The clock is stopped.</p>
+            <div className="mt-7 flex flex-col gap-2.5">
               <button
+                type="button"
+                autoFocus
                 onClick={() => setGameState((prev) => ({ ...prev, status: 'playing' }))}
-                className="w-full py-3 rounded-full bg-white text-black font-extrabold text-xs uppercase tracking-wider hover:bg-neutral-200 transition-all cursor-pointer"
+                className="h-12 rounded-full bg-btn text-btn-ink text-[15px] font-medium hover:bg-btn-hover"
               >
                 Resume
               </button>
               <button
+                type="button"
                 onClick={() => setGameState((prev) => ({ ...prev, status: 'idle' }))}
-                className="w-full py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider border border-white/10 transition-all cursor-pointer"
+                className="h-12 rounded-full border border-line-strong text-[15px] hover:border-ink-2"
               >
-                End Session
+                End session
               </button>
             </div>
           </div>
         </div>
       )}
-    </main>
+    </div>
   );
 }

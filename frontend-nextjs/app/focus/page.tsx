@@ -1,10 +1,10 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import FocusLab from '@/components/FocusLab/FocusLab';
 
 export const metadata: Metadata = {
-  title: 'Vidya Focus Lab - Cognitive Training & Productivity Reset',
+  title: 'Focus Lab',
   description:
-    'Take a 60-second cognitive focus break with Quick Math, Pattern Recognition, Memory Matrix, Science Sprint, and Logic Challenges.',
+    'One-minute brain warm-ups for students: mental maths, number patterns, memory, NCERT science facts and logic puzzles.',
 };
 
 export default function FocusPage() {
