@@ -1,44 +1,102 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import {
+  Inter,
+  Instrument_Serif,
+  JetBrains_Mono,
+  Noto_Sans_Devanagari,
+  Noto_Sans_Bengali,
+  Noto_Sans_Tamil,
+  Noto_Sans_Telugu,
+  Noto_Sans_Kannada,
+  Noto_Sans_Malayalam,
+  Noto_Sans_Gujarati,
+  Noto_Sans_Gurmukhi,
+} from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const serif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+});
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap' });
+
+// Indic faces: script subsets only, not preloaded. Each ships with a unicode-range,
+// so a browser downloads a script's font only when that script appears on screen.
+const deva = Noto_Sans_Devanagari({ subsets: ['devanagari'], variable: '--font-deva', display: 'swap', preload: false });
+const beng = Noto_Sans_Bengali({ subsets: ['bengali'], variable: '--font-beng', display: 'swap', preload: false });
+const taml = Noto_Sans_Tamil({ subsets: ['tamil'], variable: '--font-taml', display: 'swap', preload: false });
+const telu = Noto_Sans_Telugu({ subsets: ['telugu'], variable: '--font-telu', display: 'swap', preload: false });
+const knda = Noto_Sans_Kannada({ subsets: ['kannada'], variable: '--font-knda', display: 'swap', preload: false });
+const mlym = Noto_Sans_Malayalam({ subsets: ['malayalam'], variable: '--font-mlym', display: 'swap', preload: false });
+const gujr = Noto_Sans_Gujarati({ subsets: ['gujarati'], variable: '--font-gujr', display: 'swap', preload: false });
+const guru = Noto_Sans_Gurmukhi({ subsets: ['gurmukhi'], variable: '--font-guru', display: 'swap', preload: false });
+
+const fontVars = [inter, serif, mono, deva, beng, taml, telu, knda, mlym, gujr, guru]
+  .map((f) => f.variable)
+  .join(' ');
+
+const SITE_URL = 'https://vidya-edu.vercel.app';
+const DESCRIPTION =
+  'Vidya is an open-source AI tutor for Indian students. Ask NCERT Maths and Science questions in 11 Indian languages and get clear, step-by-step answers with formulas, graphs and diagrams.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://vidya-edu.vercel.app'),
-  title: 'Vidya - Multilingual NCERT Educational Companion',
-  description:
-    'Vidya is a multilingual NCERT-focused educational AI assistant supporting 11 Indian languages. Developed by Vedant Jadhav.',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Vidya — AI tutor for India, in your language',
+    template: '%s · Vidya',
+  },
+  description: DESCRIPTION,
+  applicationName: 'Vidya',
+  keywords: [
+    'NCERT',
+    'AI tutor',
+    'Indian languages',
+    'Hindi',
+    'Tamil',
+    'Marathi',
+    'Bengali',
+    'JEE',
+    'NEET',
+    'CBSE',
+    'open source LLM',
+  ],
+  authors: [{ name: 'Vedant Jadhav' }],
   openGraph: {
-    title: 'Vidya - Multilingual NCERT Educational Companion',
-    description: 'An open-source educational AI ecosystem for Indian students. Ask questions in 11 languages, get step-by-step explanations with LaTeX, graphs, and images.',
-    url: 'https://vidya-edu.vercel.app',
+    title: 'Vidya — AI tutor for India, in your language',
+    description: DESCRIPTION,
+    url: SITE_URL,
     siteName: 'Vidya',
+    locale: 'en_IN',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Vidya — AI tutor for India, in your language',
+    description: DESCRIPTION,
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fbfaf7' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c0d16' },
+  ],
+};
+
+// Runs before paint so the saved (or system) theme applies without a flash.
+const themeScript = `(function(){try{var t=localStorage.getItem('vidya-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}if(t==='dark')document.documentElement.classList.add('dark')}catch(e){}})();`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en-IN" className={fontVars} suppressHydrationWarning>
       <head>
-        <link
-          href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos"
-          rel="stylesheet"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={inter.className}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
