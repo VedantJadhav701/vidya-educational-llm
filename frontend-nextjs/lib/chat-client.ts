@@ -11,19 +11,12 @@ export class ChatError extends Error {
   }
 }
 
-const HF_SPACE_URL =
-  process.env.NEXT_PUBLIC_HF_SPACE_URL || 'https://vedantjadhav701-vidya-1-7b.hf.space';
-
 /**
- * Nudges the Hugging Face Space awake as soon as the playground opens, so the
+ * Asks the server to wake the model as soon as the playground opens, so the
  * student's first question does not pay the whole cold-start delay.
  */
 export function warmUpBackend() {
-  try {
-    fetch(HF_SPACE_URL, { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
-  } catch {
-    // Best effort only.
-  }
+  fetch('/api/warmup', { method: 'POST', cache: 'no-store' }).catch(() => {});
 }
 
 export async function askVidya(message: string, history: ChatMessage[], signal?: AbortSignal): Promise<string> {

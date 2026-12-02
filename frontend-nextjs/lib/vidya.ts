@@ -2,9 +2,9 @@ import { Client } from '@gradio/client';
 import { ChatMessage, BackendStatus } from './types';
 
 const HF_SPACE_ID =
-  process.env.NEXT_PUBLIC_HF_SPACE_ID || 'vedantjadhav701/vidya-1.7b';
+  process.env.HF_SPACE_ID || process.env.NEXT_PUBLIC_HF_SPACE_ID || 'vedantjadhav701/vidya-1.7b';
 const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL || '';
+  process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || '';
 
 // Determine connection endpoint (direct URL or Space ID)
 const connectionTarget = BACKEND_URL || HF_SPACE_ID;
@@ -14,6 +14,22 @@ const hfSubdomain = HF_SPACE_ID.toLowerCase().replace(/[^a-z0-9]/g, '-');
 const HF_DIRECT_URL = BACKEND_URL || `https://${hfSubdomain}.hf.space`;
 
 const HF_TOKEN = process.env.HF_TOKEN || '';
+
+/**
+ * Pings the model backend so a sleeping instance starts booting before the
+ * student's first question. Server-side so the backend address stays private.
+ */
+export async function wakeBackend(): Promise<void> {
+  try {
+    await fetch(HF_DIRECT_URL, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(4000),
+      headers: HF_TOKEN ? { Authorization: `Bearer ${HF_TOKEN}` } : undefined,
+    });
+  } catch {
+    // A slow or failed wake-up is fine; the first question will wait instead.
+  }
+}
 
 let gradioClient: unknown = null;
 
@@ -116,7 +132,7 @@ export async function sendMessage(
       errMsg.includes('429')
     ) {
       throw new Error(
-        `Vidya's free GPU quota has been reached. Tip: Sign in on Hugging Face for more quota.`
+        'Backend quota exceeded'
       );
     }
 
