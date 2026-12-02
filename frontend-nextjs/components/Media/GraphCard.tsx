@@ -1,15 +1,17 @@
 'use client';
 
 import { useEffect, useRef, useState, MouseEvent } from 'react';
+import { Download, Grid3x3, Minus, Plus } from 'lucide-react';
 import { generateGraphData } from '@/lib/graph';
+import { useTheme } from '@/lib/theme';
 
 interface GraphCardProps {
   expr: string;
   title?: string;
-  theme?: 'dark' | 'light';
 }
 
-export default function GraphCard({ expr, title, theme = 'dark' }: GraphCardProps) {
+export default function GraphCard({ expr, title }: GraphCardProps) {
+  const theme = useTheme();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [range, setRange] = useState(10);
   const [showGrid, setShowGrid] = useState(true);
@@ -28,13 +30,13 @@ export default function GraphCard({ expr, title, theme = 'dark' }: GraphCardProp
     const isDark = theme === 'dark';
 
     // Theme-Responsive Background
-    ctx.fillStyle = isDark ? '#121212' : '#ffffff';
+    ctx.fillStyle = isDark ? '#15162a' : '#ffffff';
     ctx.fillRect(0, 0, width, height);
 
     const seriesList = generateGraphData(expr);
     const colors = isDark 
-      ? ['#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#ef4444'] 
-      : ['#2563eb', '#059669', '#d97706', '#db2777', '#dc2626'];
+      ? ['#ff8a3d', '#a5a6ff', '#4fd1c0', '#f472b6', '#facc15']
+      : ['#ee6a1f', '#3536a8', '#0b7f74', '#be185d', '#a16207'];
 
     const margin = 40;
     const plotWidth = width - 2 * margin;
@@ -93,7 +95,7 @@ export default function GraphCard({ expr, title, theme = 'dark' }: GraphCardProp
     ctx.stroke();
 
     // Axis Ticks & Labels
-    ctx.fillStyle = isDark ? '#94a3b8' : '#666666';
+    ctx.fillStyle = isDark ? '#9a9cb0' : '#64667c';
     ctx.font = '10px Inter, sans-serif';
     ctx.textAlign = 'center';
 
@@ -146,7 +148,7 @@ export default function GraphCard({ expr, title, theme = 'dark' }: GraphCardProp
       const hcy = toCanvasY(hoverPos.y);
 
       if (hcx >= margin && hcx <= width - margin && hcy >= margin && hcy <= height - margin) {
-        ctx.strokeStyle = isDark ? '#3b82f6' : '#2563eb';
+        ctx.strokeStyle = isDark ? '#a5a6ff' : '#3536a8';
         ctx.lineWidth = 1;
         ctx.setLineDash([2, 2]);
 
@@ -157,7 +159,7 @@ export default function GraphCard({ expr, title, theme = 'dark' }: GraphCardProp
         ctx.lineTo(width - margin, hcy);
         ctx.stroke();
 
-        ctx.fillStyle = isDark ? '#3b82f6' : '#2563eb';
+        ctx.fillStyle = isDark ? '#a5a6ff' : '#3536a8';
         ctx.beginPath();
         ctx.arc(hcx, hcy, 4, 0, Math.PI * 2);
         ctx.fill();
@@ -176,8 +178,9 @@ export default function GraphCard({ expr, title, theme = 'dark' }: GraphCardProp
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
-    const px = e.clientX - rect.left;
-    const py = e.clientY - rect.top;
+    // Convert CSS pixels to canvas pixels; the canvas is scaled to fit its card.
+    const px = ((e.clientX - rect.left) * canvas.width) / rect.width;
+    const py = ((e.clientY - rect.top) * canvas.height) / rect.height;
 
     const margin = 40;
     const plotWidth = canvas.width - 2 * margin;
@@ -199,71 +202,45 @@ export default function GraphCard({ expr, title, theme = 'dark' }: GraphCardProp
     link.click();
   };
 
-  const isDark = theme === 'dark';
+  const btn = 'inline-flex items-center justify-center w-8 h-8 rounded-full border border-line text-ink-2 hover:text-ink hover:border-line-strong transition-colors';
 
   return (
-    <div className="media-card bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden shadow-md animate-fadeIn w-full max-w-[400px]">
-      {/* Card Header & Controls */}
-      <div className="p-3 px-4 bg-neutral-200/50 dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
-        <span className="text-xs font-bold text-neutral-800 dark:text-neutral-200 flex items-center gap-1.5">
-          <span>📊</span> {title || `Graph: ${expr}`}
-        </span>
-        <div className="flex items-center gap-2 text-[11px] text-neutral-500 dark:text-neutral-400">
-          <button
-            onClick={() => setShowGrid((prev) => !prev)}
-            className={`px-2 py-0.5 rounded cursor-pointer transition-colors ${
-              showGrid ? 'bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-white font-bold' : 'bg-neutral-300/30 text-neutral-500'
-            }`}
-          >
-            Grid
+    <figure className="w-full max-w-[440px] rounded-2xl border border-line bg-surface overflow-hidden shadow-card">
+      <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-line">
+        <figcaption className="font-mono text-[13px] text-ink truncate">{title || expr}</figcaption>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button type="button" onClick={() => setShowGrid((v) => !v)} aria-pressed={showGrid} aria-label="Toggle grid" className={`${btn} ${showGrid ? 'bg-bg-subtle text-ink' : ''}`}>
+            <Grid3x3 className="w-3.5 h-3.5" />
           </button>
-          <div className="flex items-center gap-1 bg-neutral-200/35 dark:bg-neutral-950/40 px-2 py-0.5 rounded">
-            <span>Range:</span>
-            <button
-              onClick={() => setRange((r) => Math.max(5, r - 5))}
-              className="hover:text-neutral-900 dark:hover:text-white px-1 font-bold cursor-pointer"
-            >
-              -
-            </button>
-            <span className="text-neutral-900 dark:text-white font-mono">{range}</span>
-            <button
-              onClick={() => setRange((r) => Math.min(25, r + 5))}
-              className="hover:text-neutral-900 dark:hover:text-white px-1 font-bold cursor-pointer"
-            >
-              +
-            </button>
-          </div>
-          <button
-            onClick={handleDownload}
-            className="ml-1 bg-white hover:bg-neutral-200 text-black text-[10px] font-bold px-2 py-0.5 rounded cursor-pointer transition-colors"
-          >
-            Save
+          <button type="button" onClick={() => setRange((r) => Math.max(5, r - 5))} aria-label="Zoom in" className={btn}>
+            <Plus className="w-3.5 h-3.5" />
+          </button>
+          <button type="button" onClick={() => setRange((r) => Math.min(25, r + 5))} aria-label="Zoom out" className={btn}>
+            <Minus className="w-3.5 h-3.5" />
+          </button>
+          <button type="button" onClick={handleDownload} aria-label="Download graph as PNG" className={btn}>
+            <Download className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
-
-      {/* Canvas */}
-      <div className="p-3 bg-neutral-200/20 dark:bg-neutral-950 flex flex-col items-center relative">
+      <div className="relative">
         <canvas
           ref={canvasRef}
-          width={400}
-          height={260}
+          width={440}
+          height={280}
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setHoverPos(null)}
-          className="w-full max-w-[400px] h-auto rounded-lg border border-neutral-300 dark:border-neutral-800 cursor-crosshair"
+          role="img"
+          aria-label={`Graph of ${expr} from -${range} to ${range}`}
+          className="block w-full h-auto cursor-crosshair"
         />
-
-        {/* Live Coordinate Badge */}
         {hoverPos && (
-          <div className="absolute top-5 right-5 text-[10px] font-mono bg-neutral-950/90 border border-neutral-700 text-neutral-300 px-2 py-1 rounded shadow-lg backdrop-blur">
-            x: {hoverPos.x}, y: {hoverPos.y}
+          <div className="absolute top-2 right-2 rounded-lg border border-line bg-surface/95 px-2 py-1 font-mono text-[11px] text-ink-2 shadow-card">
+            x {hoverPos.x}, y {hoverPos.y}
           </div>
         )}
       </div>
-
-      <div className="p-2.5 text-[11px] text-neutral-500 dark:text-neutral-400 text-center bg-neutral-100 dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800/50">
-        Interactive Canvas • Hover to trace coordinates
-      </div>
-    </div>
+      <p className="px-4 py-2 border-t border-line text-[12px] text-muted">Range ±{range} · hover to trace</p>
+    </figure>
   );
 }
