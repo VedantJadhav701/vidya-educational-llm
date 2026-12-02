@@ -12,7 +12,6 @@ const NAV = [
   { href: '/focus', label: 'Focus Lab' },
   { href: '/#languages', label: 'Languages' },
   { href: '/#benchmark', label: 'Benchmark' },
-  { href: '/#open-source', label: 'Open source' },
 ];
 
 export default function SiteHeader({ transparent = false }: { transparent?: boolean }) {
