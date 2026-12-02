@@ -8,24 +8,29 @@ interface FocusTimerProps {
 export default function FocusTimer({ timeRemaining, totalDuration }: FocusTimerProps) {
   const minutes = Math.floor(timeRemaining / 60);
   const seconds = timeRemaining % 60;
-  const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-
-  const progressPercent = Math.max(0, Math.min(100, (timeRemaining / totalDuration) * 100));
+  const formatted = `${minutes}:${String(seconds).padStart(2, '0')}`;
+  const progress = Math.max(0, Math.min(100, (timeRemaining / totalDuration) * 100));
+  const low = timeRemaining <= 10;
 
   return (
-    <div className="w-full flex flex-col gap-2 select-none">
-      <div className="flex items-center justify-between text-xs font-mono">
-        <span className="text-neutral-400 font-sans text-[11px] uppercase tracking-wider font-semibold">
-          Session Countdown
+    <div className="w-full flex flex-col gap-2">
+      <div className="flex items-center justify-between text-[14px]">
+        <span className="text-muted">Time left</span>
+        <span className={`font-mono font-medium tabular-nums ${low ? 'text-danger' : 'text-ink'}`} aria-live={low ? 'polite' : 'off'}>
+          {formatted}
         </span>
-        <span className="text-white font-bold text-sm tracking-wider">{formattedTime}</span>
       </div>
-
-      {/* Progress Bar Container */}
-      <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+      <div
+        className="w-full h-2 rounded-full bg-bg-subtle overflow-hidden"
+        role="progressbar"
+        aria-label="Time remaining"
+        aria-valuemin={0}
+        aria-valuemax={totalDuration}
+        aria-valuenow={timeRemaining}
+      >
         <div
-          className="h-full bg-gradient-to-r from-cyan-400 via-purple-500 to-emerald-400 transition-all duration-1000 ease-linear rounded-full"
-          style={{ width: `${progressPercent}%` }}
+          className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${low ? 'bg-danger' : 'bg-saffron'}`}
+          style={{ width: `${progress}%` }}
         />
       </div>
     </div>

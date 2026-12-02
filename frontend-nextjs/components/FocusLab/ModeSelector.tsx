@@ -1,7 +1,7 @@
 'use client';
 
 import { GameMode, Difficulty, SessionDuration } from '@/lib/focus/types';
-import { Calculator, GitBranch, Grid, Atom, Brain, Play } from 'lucide-react';
+import { Atom, Brain, Calculator, Check, Grid3x3, Play, Sparkles } from 'lucide-react';
 
 interface ModeSelectorProps {
   selectedMode: GameMode;
@@ -13,6 +13,52 @@ interface ModeSelectorProps {
   onStart: () => void;
 }
 
+const MODES: { id: GameMode; title: string; desc: string; icon: typeof Atom }[] = [
+  { id: 'math', title: 'Quick Maths', desc: 'Mental arithmetic against the clock', icon: Calculator },
+  { id: 'pattern', title: 'Pattern Lab', desc: 'Spot the rule in number sequences', icon: Sparkles },
+  { id: 'memory', title: 'Memory Grid', desc: 'Remember where the tiles lit up', icon: Grid3x3 },
+  { id: 'science', title: 'Science Sprint', desc: 'NCERT Physics, Chemistry & Biology facts', icon: Atom },
+  { id: 'logic', title: 'Logic Puzzles', desc: 'Short deductive reasoning problems', icon: Brain },
+];
+
+function Pills<T extends string | number>({
+  label,
+  options,
+  value,
+  onChange,
+  format,
+}: {
+  label: string;
+  options: T[];
+  value: T;
+  onChange: (v: T) => void;
+  format: (v: T) => string;
+}) {
+  return (
+    <fieldset className="flex items-center gap-3">
+      <legend className="sr-only">{label}</legend>
+      <span className="text-[14px] text-muted" aria-hidden="true">
+        {label}
+      </span>
+      <div className="flex gap-1 rounded-full border border-line bg-bg-subtle p-1">
+        {options.map((o) => (
+          <button
+            key={String(o)}
+            type="button"
+            aria-pressed={value === o}
+            onClick={() => onChange(o)}
+            className={`h-8 px-3.5 rounded-full text-[14px] transition-colors ${
+              value === o ? 'bg-surface text-ink shadow-card font-medium' : 'text-muted hover:text-ink'
+            }`}
+          >
+            {format(o)}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 export default function ModeSelector({
   selectedMode,
   onSelectMode,
@@ -22,121 +68,72 @@ export default function ModeSelector({
   onSelectDifficulty,
   onStart,
 }: ModeSelectorProps) {
-  const modes: { id: GameMode; title: string; desc: string; icon: React.ReactNode }[] = [
-    {
-      id: 'math',
-      title: 'Quick Math',
-      desc: 'Rapid arithmetic & calculation speed',
-      icon: <Calculator className="w-5 h-5 text-cyan-400" />,
-    },
-    {
-      id: 'pattern',
-      title: 'Pattern Lab',
-      desc: 'Numerical sequence & pattern recognition',
-      icon: <GitBranch className="w-5 h-5 text-purple-400" />,
-    },
-    {
-      id: 'memory',
-      title: 'Memory Matrix',
-      desc: 'Spatial grid recall & memory capacity',
-      icon: <Grid className="w-5 h-5 text-emerald-400" />,
-    },
-    {
-      id: 'science',
-      title: 'Science Sprint',
-      desc: 'Fast NCERT Physics, Chem & Biology facts',
-      icon: <Atom className="w-5 h-5 text-pink-400" />,
-    },
-    {
-      id: 'logic',
-      title: 'Logic Challenge',
-      desc: 'Deductive reasoning & logical problem solving',
-      icon: <Brain className="w-5 h-5 text-amber-400" />,
-    },
-  ];
-
   return (
-    <div className="w-full max-w-[780px] mx-auto flex flex-col gap-6 select-none">
-      {/* Mode Selection Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-        {modes.map((m) => {
-          const isSelected = selectedMode === m.id;
-          return (
-            <button
-              key={m.id}
-              onClick={() => onSelectMode(m.id)}
-              className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-3 ${
-                isSelected
-                  ? 'bg-white/10 border-white/40 shadow-[0_0_20px_rgba(255,255,255,0.1)] scale-[1.02]'
-                  : 'bg-[#111111] border-white/10 hover:border-white/20 hover:bg-white/5'
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <div className="p-2 rounded-xl bg-white/5 border border-white/10">{m.icon}</div>
-                {isSelected && (
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-                )}
-              </div>
-              <div>
-                <h3 className="font-bold text-sm text-white mb-0.5">{m.title}</h3>
-                <p className="text-[11px] text-neutral-400 leading-normal">{m.desc}</p>
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Session Controls: Duration & Difficulty Bar */}
-      <div className="p-4 rounded-2xl bg-[#111111] border border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs">
-        {/* Duration Selector */}
-        <div className="flex items-center gap-2">
-          <span className="text-neutral-400 font-medium">Session Duration:</span>
-          <div className="flex gap-1 bg-black/40 p-1 rounded-xl border border-white/10">
-            {([30, 60, 90] as SessionDuration[]).map((d) => (
+    <div className="w-full max-w-[900px] mx-auto flex flex-col gap-6">
+      <fieldset>
+        <legend className="sr-only">Choose a warm-up</legend>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {MODES.map(({ id, title, desc, icon: Icon }) => {
+            const selected = selectedMode === id;
+            return (
               <button
-                key={d}
-                onClick={() => onSelectDuration(d)}
-                className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                  duration === d
-                    ? 'bg-white text-black shadow-sm'
-                    : 'text-neutral-400 hover:text-white'
+                key={id}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => onSelectMode(id)}
+                className={`relative text-left rounded-3xl border p-5 transition-all ${
+                  selected
+                    ? 'border-ink bg-surface shadow-card'
+                    : 'border-line bg-surface hover:border-line-strong'
                 }`}
               >
-                {d}s
+                <div className="flex items-center justify-between">
+                  <span
+                    className={`w-10 h-10 rounded-2xl inline-flex items-center justify-center ${
+                      selected ? 'bg-saffron text-white' : 'bg-saffron-soft text-saffron-ink'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </span>
+                  {selected && (
+                    <span className="w-6 h-6 rounded-full bg-btn text-btn-ink inline-flex items-center justify-center">
+                      <Check className="w-3.5 h-3.5" />
+                    </span>
+                  )}
+                </div>
+                <h3 className="mt-5 text-[17px] font-medium text-ink">{title}</h3>
+                <p className="mt-1 text-[14px] leading-snug text-muted">{desc}</p>
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
+      </fieldset>
 
-        {/* Difficulty Selector */}
-        <div className="flex items-center gap-2">
-          <span className="text-neutral-400 font-medium">Difficulty:</span>
-          <div className="flex gap-1 bg-black/40 p-1 rounded-xl border border-white/10">
-            {(['easy', 'medium', 'hard'] as Difficulty[]).map((diff) => (
-              <button
-                key={diff}
-                onClick={() => onSelectDifficulty(diff)}
-                className={`px-3 py-1 rounded-lg font-bold uppercase text-[10px] tracking-wider transition-all cursor-pointer ${
-                  difficulty === diff
-                    ? 'bg-white text-black shadow-sm'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                {diff}
-              </button>
-            ))}
-          </div>
-        </div>
+      <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 sm:gap-8 rounded-3xl border border-line bg-surface p-4">
+        <Pills
+          label="Duration"
+          options={[30, 60, 90] as SessionDuration[]}
+          value={duration}
+          onChange={onSelectDuration}
+          format={(d) => `${d}s`}
+        />
+        <Pills
+          label="Difficulty"
+          options={['easy', 'medium', 'hard'] as Difficulty[]}
+          value={difficulty}
+          onChange={onSelectDifficulty}
+          format={(d) => d.charAt(0).toUpperCase() + d.slice(1)}
+        />
       </div>
 
-      {/* Prominent Start Focus Session Button */}
-      <div className="flex justify-center mt-2">
+      <div className="flex justify-center">
         <button
+          type="button"
           onClick={onStart}
-          className="group relative px-8 py-4 rounded-full bg-white text-black font-extrabold text-sm uppercase tracking-wider flex items-center gap-2 shadow-[0_0_25px_rgba(255,255,255,0.25)] hover:scale-105 transition-all cursor-pointer active:scale-98"
+          className="inline-flex items-center gap-2.5 h-13 px-8 py-3.5 rounded-full bg-btn text-btn-ink text-[16px] font-medium hover:bg-btn-hover shadow-float transition-colors"
         >
-          <span>Start Focus Session</span>
-          <Play className="w-4 h-4 fill-black transition-transform group-hover:translate-x-1" />
+          <Play className="w-4 h-4 fill-current" />
+          Start {duration}-second session
         </button>
       </div>
     </div>

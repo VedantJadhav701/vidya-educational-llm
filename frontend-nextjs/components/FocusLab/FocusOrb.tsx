@@ -7,45 +7,30 @@ interface FocusOrbProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
+/** A breathing diya-like glow that reacts to answers. */
 export default function FocusOrb({ status = 'idle', size = 'md' }: FocusOrbProps) {
-  const dimensionClass =
-    size === 'sm' ? 'w-8 h-8' : size === 'lg' ? 'w-20 h-20' : 'w-12 h-12';
-
-  const glowColor =
+  const dim = size === 'sm' ? 'w-9 h-9' : size === 'lg' ? 'w-20 h-20' : 'w-14 h-14';
+  const core =
     status === 'correct'
-      ? 'from-emerald-400 via-teal-500 to-cyan-400 shadow-[0_0_25px_rgba(52,211,153,0.8)]'
+      ? 'from-teal to-[#7fe0d3]'
       : status === 'incorrect'
-      ? 'from-amber-500/60 via-[#28282a] to-neutral-700 shadow-[0_0_12px_rgba(163,163,163,0.3)]'
-      : 'from-blue-400 via-purple-500 to-cyan-400 shadow-[0_0_18px_rgba(168,85,247,0.4)]';
+        ? 'from-line-strong to-muted'
+        : 'from-saffron to-[#ffc38f]';
+  const halo = status === 'correct' ? 'bg-teal' : status === 'incorrect' ? 'bg-muted' : 'bg-saffron';
 
   return (
-    <div className={`relative flex items-center justify-center ${dimensionClass}`}>
-      {/* Outer Pulse Ring */}
+    <div className={`relative flex items-center justify-center ${dim}`} aria-hidden="true">
       <motion.div
-        animate={{
-          scale: [1, 1.25, 1],
-          opacity: [0.3, 0.6, 0.3],
-        }}
-        transition={{
-          repeat: Infinity,
-          duration: 3.5,
-          ease: 'easeInOut',
-        }}
-        className={`absolute inset-0 rounded-full bg-gradient-to-r ${glowColor} blur-md pointer-events-none`}
+        animate={{ scale: [1, 1.35, 1], opacity: [0.25, 0.45, 0.25] }}
+        transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut' }}
+        className={`absolute inset-0 rounded-full blur-md ${halo}`}
       />
-
-      {/* Core Orb Nucleus */}
       <motion.div
-        animate={
-          status === 'correct'
-            ? { scale: [1, 1.3, 1], rotate: 180 }
-            : { scale: [1, 1.05, 1] }
-        }
+        key={status}
+        animate={status === 'correct' ? { scale: [1, 1.18, 1] } : { scale: [1, 1.04, 1] }}
         transition={{ duration: 0.4 }}
-        className={`w-full h-full rounded-full bg-gradient-to-br ${glowColor} flex items-center justify-center z-10 border border-white/30`}
-      >
-        <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
-      </motion.div>
+        className={`relative w-full h-full rounded-full bg-gradient-to-br ${core} ring-1 ring-white/40`}
+      />
     </div>
   );
 }

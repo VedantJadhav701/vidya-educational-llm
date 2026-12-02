@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { Sparkles, ArrowLeft } from 'lucide-react';
+import { Pause, Trophy } from 'lucide-react';
+import { Logo } from '@/components/brand/Brand';
+import ThemeToggle from '@/components/site/ThemeToggle';
 import { UserFocusStats } from '@/lib/focus/types';
 
 interface FocusHeaderProps {
@@ -12,73 +14,45 @@ interface FocusHeaderProps {
 
 export default function FocusHeader({ stats, isPlaying, onExitPlay }: FocusHeaderProps) {
   return (
-    <header className="w-full border-b border-neutral-200 dark:border-white/10 px-4 sm:px-8 h-[65px] flex items-center justify-between z-30 select-none bg-black/40 backdrop-blur-md">
-      {/* Left: Brand / Back */}
-      <div className="flex items-center gap-3">
-        {isPlaying ? (
-          <button
-            onClick={onExitPlay}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-neutral-300 transition-all cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Pause &amp; Exit</span>
-          </button>
-        ) : (
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-black text-[10px] font-black group-hover:scale-105 transition-transform">
-              V
-            </div>
-            <span className="text-xs font-black uppercase tracking-[0.4em] text-white">
-              VIDYA
-            </span>
-          </Link>
-        )}
-      </div>
-
-      {/* Center Links (First-Class Navigation) */}
-      {!isPlaying && (
-        <nav className="hidden md:flex items-center gap-6 text-[12px] font-medium text-neutral-400">
-          <Link href="/" className="hover:text-white transition-colors">
-            Home
-          </Link>
-          <Link href="/playground" className="hover:text-white transition-colors">
-            Playground
-          </Link>
-          <Link
-            href="/focus"
-            className="text-white font-semibold bg-white/10 px-3 py-1 rounded-xl border border-white/15 flex items-center gap-1.5"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span>Focus Lab</span>
-          </Link>
-          <a
-            href="https://huggingface.co/vedantjadhav701/edu-qwen-1.7b-merged"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-white transition-colors"
-          >
-            Model Card
-          </a>
-        </nav>
-      )}
-
-      {/* Right Stats Badge */}
-      <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-[10px] font-bold tracking-wider text-neutral-300 select-none">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-          <span>TODAY SCORE: {stats.todayFocusScore}</span>
-          <span className="text-white/20">•</span>
-          <span>BEST: {stats.bestScore}</span>
+    <header className="sticky top-0 z-30 h-16 border-b border-line bg-bg/85 backdrop-blur-xl">
+      <div className="mx-auto max-w-[1200px] h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-6">
+          <Logo />
+          {!isPlaying && (
+            <nav aria-label="Main" className="hidden md:flex items-center gap-1 text-[14px]">
+              <Link href="/playground" className="px-3 py-1.5 rounded-full text-ink-2 hover:text-ink">
+                Playground
+              </Link>
+              <span aria-current="page" className="px-3 py-1.5 rounded-full bg-surface border border-line text-ink">
+                Focus Lab
+              </span>
+            </nav>
+          )}
         </div>
 
-        {!isPlaying && (
-          <Link
-            href="/playground"
-            className="px-3.5 py-1.5 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-bold transition-all cursor-pointer hidden sm:block"
-          >
-            Playground →
-          </Link>
-        )}
+        <div className="flex items-center gap-2">
+          <div className="hidden sm:flex items-center gap-3 h-9 px-3.5 rounded-full border border-line bg-surface text-[13px] text-ink-2">
+            <Trophy className="w-3.5 h-3.5 text-saffron" />
+            <span>
+              Today <strong className="font-medium text-ink tabular-nums">{stats.todayFocusScore}</strong>
+            </span>
+            <span className="w-px h-4 bg-line" aria-hidden="true" />
+            <span>
+              Best <strong className="font-medium text-ink tabular-nums">{stats.bestScore}</strong>
+            </span>
+          </div>
+          {isPlaying ? (
+            <button
+              type="button"
+              onClick={onExitPlay}
+              className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-btn text-btn-ink text-[14px] hover:bg-btn-hover"
+            >
+              <Pause className="w-3.5 h-3.5" /> Pause
+            </button>
+          ) : (
+            <ThemeToggle />
+          )}
+        </div>
       </div>
     </header>
   );
