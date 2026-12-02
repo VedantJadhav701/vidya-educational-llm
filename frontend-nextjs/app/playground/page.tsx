@@ -1,21 +1,17 @@
-'use client';
-
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Chat from '@/components/Chat/Chat';
 
+export const metadata: Metadata = {
+  title: 'Playground',
+  description:
+    'Ask Vidya any NCERT Maths or Science question in English or 10 Indian languages and get a clear, step-by-step answer.',
+};
+
 export default function PlaygroundPage() {
   return (
-    <main className="w-full min-h-screen bg-[#070a14] flex flex-col relative overflow-hidden">
-      <Suspense fallback={
-        <div className="flex-1 flex items-center justify-center bg-[#070a14] text-white">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#a855f7] mx-auto mb-4"></div>
-            <p className="text-sm font-semibold tracking-wide text-[#cbd5e1]">Loading Vidya Playground...</p>
-          </div>
-        </div>
-      }>
-        <Chat />
-      </Suspense>
-    </main>
+    <Suspense fallback={<div className="h-dvh bg-bg" aria-busy="true" />}>
+      <Chat />
+    </Suspense>
   );
 }
