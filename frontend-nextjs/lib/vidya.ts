@@ -66,25 +66,8 @@ export async function sendMessage(
   message: string,
   history: ChatMessage[] = []
 ): Promise<string> {
-  // If running in the browser (client-side), route requests through our Next.js API route
-  // to enforce rate-limits and hide API keys (Section 14 & 15 of frontend_plan.md)
-  if (typeof window !== 'undefined') {
-    const res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, history }),
-    });
-    
-    if (!res.ok) {
-      const errData = await res.json();
-      throw new Error(errData.error || 'Failed to get answer from Vidya');
-    }
-    
-    const data = await res.json();
-    return data.answer;
-  }
-
-  // Include recent conversation context in the message prompt (Server-side)
+  // Server-only: the browser talks to /api/chat via lib/chat-client.ts.
+  // Include recent conversation context in the message prompt
   let enrichedPrompt = message;
   if (history && history.length > 0) {
     const recentHistory = history.slice(-4);

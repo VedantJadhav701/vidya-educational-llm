@@ -1,6 +1,10 @@
-export type LearningMode = 'explore' | 'learn' | 'practice' | 'revise';
+export type LearningMode = 'learn' | 'practice' | 'revise';
 
 export type SubjectType = 'math' | 'physics' | 'chemistry' | 'biology' | 'cs' | 'general';
+
+export type AnswerLevel = 'school' | 'jee' | 'advanced';
+
+export type AnswerStyle = 'simple' | 'detailed' | 'exam';
 
 export interface ChatMessage {
   id: string;
@@ -9,26 +13,16 @@ export interface ChatMessage {
   timestamp: number;
   mode?: LearningMode;
   subject?: SubjectType;
-}
-
-export interface MediaCardItem {
-  id: string;
-  type: 'image' | 'graph';
-  title: string;
-  url?: string;
-  expr?: string;
-  isWikiImage?: boolean;
-  timestamp: number;
+  /** Reference image topics detected for this answer. */
+  imageQueries?: string[];
+  /** Expressions to plot alongside this answer. */
+  graphExprs?: string[];
+  /** For role 'system': error details, and whether retrying can help. */
+  error?: { code: string; retryable: boolean };
 }
 
 export interface BackendStatus {
   isAvailable: boolean;
   isWakingUp: boolean;
   message: string;
-}
-
-export interface SessionStats {
-  questionsAsked: number;
-  topicsExplored: number;
-  activeMode: LearningMode;
 }
