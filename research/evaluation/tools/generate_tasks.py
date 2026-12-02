@@ -47,8 +47,10 @@ output_type: multiple_choice
 test_split: test
 fewshot_split: validation
 num_fewshot: 0
-doc_to_text: "{{question.strip()}}\\nA. {{choices[0]}}\\nB. {{choices[1]}}\\nC. {{choices[2]}}\\nD. {{choices[3]}}\\nAnswer:"
-doc_to_choice: ["A", "B", "C", "D"]
+# Renders however many options a question has: 10 English items in sarvamai/mmlu-indic
+# have only 3 options (a dataset artefact), and a fixed A-D template crashes on them.
+doc_to_text: "{{question.strip()}}\\n{% for c in choices %}{{ 'ABCD'[loop.index0] }}. {{ c }}\\n{% endfor %}Answer:"
+doc_to_choice: "{{ ['A', 'B', 'C', 'D'][:choices|length] }}"
 doc_to_target: answer
 should_decontaminate: true
 doc_to_decontamination_query: "{{question}}"
