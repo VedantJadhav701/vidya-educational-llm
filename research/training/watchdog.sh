@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Safety net: at 01:15 UTC (06:45 IST), if v2 is not on Hugging Face yet, upload the latest
+# Safety net: at 01:50 UTC (07:20 IST), if v2 is not on Hugging Face yet, upload the latest
 # saved checkpoint so nothing is lost when the droplet is destroyed at 02:00 UTC.
 export HF_WRITE_TOKEN="$(cat /scratch/hf/write_token)"
 cd /workspace || exit 1
-until [ "$(date -u +%H%M)" -ge 0115 ] && [ "$(date -u +%H%M)" -lt 0300 ]; do
+until [ "$(date -u +%H%M)" -ge 0150 ] && [ "$(date -u +%H%M)" -lt 0300 ]; do
   [ -f /scratch/v2.uploaded ] && exit 0
   sleep 60
 done

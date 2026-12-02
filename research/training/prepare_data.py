@@ -2,7 +2,13 @@
 
     python research/training/prepare_data.py --src /scratch/data/train.jsonl --out /scratch/work
 
+Repairs LaTeX commands whose backslash was turned into a control character (16.7% of records).
+
 Removes:
+  * genuinely empty template questions ("important question number 30 ..."),
+  * answers with degenerate repetition loops,
+  * answers not mostly in the language's own script, or with another script mixed in,
+  * questions with characters from unrelated scripts (garbled text, mostly Kashmiri),
   * records flagged `illogical_incomplete` by the generator (unfilled templates such as
     "concept 16", answers pasted into the question field),
   * questions that contain a worked answer ("<thinking>", "Final Answer:"),
@@ -26,6 +32,12 @@ import json
 import pathlib
 import random
 import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from audit_data import LANG_SCRIPT, letter_mix, repeated  # noqa: E402
+from latex_repair import repair_latex  # noqa: E402
+from scan_defects import EMPTY_TEMPLATE  # noqa: E402
 
 REFUSAL = re.compile(
     r"(not (been )?provided|please provide|provide the (full |original |actual )?question|"
@@ -66,7 +78,7 @@ def main() -> None:
             r = json.loads(line)
             lang = r.get("_comment", "").split("—")[0].strip().title() or "Unknown"
             subject = (r.get("_comment", "").split("—") + ["", ""])[1].strip()
-            conv = r["conversations"]
+            conv = [{**m, "content": repair_latex(m["content"])} for m in r["conversations"]]
             user = next((m["content"] for m in conv if m["role"] == "user"), "")
             answer = conv[-1]["content"] if conv and conv[-1]["role"] == "assistant" else ""
             m = THINK.search(answer)
@@ -83,6 +95,25 @@ def main() -> None:
                 continue
             if len(think) > MAX_THINK_CHARS or len(user) + len(answer) > MAX_TOTAL_CHARS:
                 dropped["too_long"] += 1
+                continue
+            if any(pat.search(user) for pat in EMPTY_TEMPLATE):
+                dropped["empty_template_question"] += 1
+                continue
+            if repeated(final):
+                dropped["repetition_loop"] += 1
+                continue
+            expected = LANG_SCRIPT.get(lang, "Latin")
+            amix = letter_mix(final)
+            atot = sum(amix.values()) or 1
+            a_script = amix[expected] / atot
+            a_foreign = sum(v for k, v in amix.items() if k not in (expected, "Latin")) / atot
+            if a_script < (0.85 if lang == "Kashmiri" else 0.7) or a_foreign > 0.02:
+                dropped["answer_wrong_or_mixed_script"] += 1
+                continue
+            qmix = letter_mix(user)
+            qtot = sum(qmix.values()) or 1
+            if sum(v for k, v in qmix.items() if k not in (expected, "Latin")) / qtot > 0.02:
+                dropped["garbled_question"] += 1
                 continue
             key = hashlib.sha1(f"{lang}|{norm(user)}".encode()).hexdigest()
             if key in seen:

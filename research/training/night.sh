@@ -9,7 +9,7 @@ export HF_WRITE_TOKEN="$(cat /scratch/hf/write_token)"
 LOG=/scratch/night.log
 W=/scratch/work
 CK=/scratch/ckpt/vidya-v2
-TRAIN_END_UTC="00:50"     # training must finish by this time
+TRAIN_END_UTC="01:20"     # training must finish by this time
 FINAL_REPO=vedantjadhav701/vidya-v2-4b
 step() { echo "[$(date -u +%H:%M:%S)] $*" | tee -a "$LOG"; }
 
