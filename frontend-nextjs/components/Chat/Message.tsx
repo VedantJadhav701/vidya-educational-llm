@@ -1,169 +1,191 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { ChatMessage } from '@/lib/types';
+import { useEffect, useMemo, useState } from 'react';
+import { AlertCircle, Check, Copy, Lightbulb, RotateCcw, Square, Volume2 } from 'lucide-react';
+import type { ChatMessage } from '@/lib/types';
+import { speechLangFor } from '@/lib/languages';
+import { fetchEducationalImage } from '@/lib/image';
+import { LogoMark } from '@/components/brand/Brand';
 import EducationalBlock from './EducationalBlock';
 import GraphCard from '../Media/GraphCard';
 import ImageCard from '../Media/ImageCard';
-import { fetchEducationalImage } from '@/lib/image';
 
 interface MessageProps {
   message: ChatMessage;
-  onQuickPrompt?: (prompt: string) => void;
-  theme?: 'dark' | 'light';
+  lang: string;
+  isLatest: boolean;
+  onFollowUp: (prompt: string) => void;
+  onRetry: () => void;
 }
 
 function InlineImages({ queries }: { queries: string[] }) {
   const [images, setImages] = useState<{ url: string; title: string }[]>([]);
+  const key = queries.join('|');
 
   useEffect(() => {
-    if (queries.length === 0) return;
-    
-    // Clear old images
-    setImages([]);
-
-    queries.forEach((q) => {
-      fetchEducationalImage(q).then((res) => {
-        if (res.url) {
-          setImages((prev) => {
-            // Avoid duplicate rendering
-            if (prev.some((img) => img.url === res.url)) return prev;
-            return [...prev, { url: res.url!, title: res.title || q }];
-          });
-        }
-      });
-    });
-  }, [queries]);
+    let cancelled = false;
+    key
+      .split('|')
+      .filter(Boolean)
+      .forEach((q) =>
+        fetchEducationalImage(q).then((res) => {
+          if (cancelled || !res.url) return;
+          setImages((prev) => (prev.some((i) => i.url === res.url) ? prev : [...prev, { url: res.url!, title: res.title || q }]));
+        })
+      );
+    return () => {
+      cancelled = true;
+    };
+  }, [key]);
 
   if (images.length === 0) return null;
-
   return (
-    <div className="flex flex-wrap gap-4 mt-4 w-full">
-      {images.map((img, i) => (
-        <ImageCard key={i} url={img.url} title={img.title} />
+    <div className="mt-5 flex flex-wrap gap-4">
+      {images.map((img) => (
+        <ImageCard key={img.url} url={img.url} title={img.title} />
       ))}
     </div>
   );
 }
 
-function InlineGraphs({ expressions, theme }: { expressions: string[]; theme?: 'dark' | 'light' }) {
-  if (expressions.length === 0) return null;
-
+function ActionButton({
+  onClick,
+  label,
+  children,
+  pressed,
+}: {
+  onClick: () => void;
+  label: string;
+  children: React.ReactNode;
+  pressed?: boolean;
+}) {
   return (
-    <div className="flex flex-wrap gap-4 mt-4 w-full">
-      {expressions.map((expr, i) => (
-        <GraphCard key={i} expr={expr} title={`Graph: ${expr}`} theme={theme} />
-      ))}
-    </div>
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={pressed}
+      className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-line text-[13px] text-ink-2 hover:text-ink hover:border-line-strong hover:bg-surface transition-colors"
+    >
+      {children}
+      <span>{label}</span>
+    </button>
   );
 }
 
-export default function Message({ message, onQuickPrompt, theme = 'dark' }: MessageProps) {
+export default function Message({ message, lang, isLatest, onFollowUp, onRetry }: MessageProps) {
   const [copied, setCopied] = useState(false);
-  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
 
-  const isUser = message.role === 'user';
-  const isSystem = message.role === 'system';
+  // Media requested inline by the model, plus anything detected for this turn.
+  const { graphs, images } = useMemo(() => {
+    const graphs = new Set(message.graphExprs ?? []);
+    const images = new Set(message.imageQueries ?? []);
+    for (const m of message.content.matchAll(/\[GRAPH:\s*([^\]]+)\]/gi)) if (m[1]?.trim()) graphs.add(m[1].trim());
+    for (const m of message.content.matchAll(/\[IMAGE:\s*([^\]]+)\]/gi)) if (m[1]?.trim()) images.add(m[1].trim());
+    return { graphs: [...graphs], images: [...images] };
+  }, [message.content, message.graphExprs, message.imageQueries]);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(message.content);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  useEffect(() => () => {
+    if (speaking) window.speechSynthesis?.cancel();
+  }, [speaking]);
 
-  const handleSpeak = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-
-    if (isSpeaking) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(message.content);
-    utterance.rate = 0.95;
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
-
-    window.speechSynthesis.speak(utterance);
-    setIsSpeaking(true);
-  };
-
-  // Parse inline media tags inside the message content
-  const graphExpressions: string[] = [];
-  const imageQueries: string[] = [];
-
-  const graphRegex = /\[GRAPH:\s*([^\]]+)\s*\]/gi;
-  let match;
-  while ((match = graphRegex.exec(message.content)) !== null) {
-    if (match[1]?.trim()) {
-      graphExpressions.push(match[1].trim());
-    }
-  }
-
-  const imageRegex = /\[IMAGE:\s*([^\]]+)\s*\]/gi;
-  while ((match = imageRegex.exec(message.content)) !== null) {
-    if (match[1]?.trim()) {
-      imageQueries.push(match[1].trim());
-    }
-  }
-
-  if (!isUser && !isSystem) {
+  if (message.role === 'user') {
     return (
-      <div className="message ai-message flex flex-col animate-fadeIn self-start my-1 w-full max-w-full">
-        <EducationalBlock content={message.content} theme={theme} />
-        
-        {/* Render inline graphs & images inside the chat block */}
-        <InlineGraphs expressions={graphExpressions} theme={theme} />
-        <InlineImages queries={imageQueries} />
-
-        {/* Action Controls Footer */}
-        <div className="flex items-center gap-3 mt-4 ml-2 text-[11px] text-neutral-450 dark:text-neutral-500">
-          <button
-            onClick={handleCopy}
-            className="hover:text-neutral-800 dark:hover:text-white bg-neutral-100 dark:bg-white/5 hover:bg-neutral-200 dark:hover:bg-white/10 px-2.5 py-1 rounded-lg border border-neutral-200 dark:border-white/5 transition-colors flex items-center gap-1 cursor-pointer"
-          >
-            {copied ? '✓ Copied' : '📋 Copy Lesson'}
-          </button>
-
-          <button
-            onClick={handleSpeak}
-            className={`px-2.5 py-1 rounded-lg border border-neutral-200 dark:border-white/5 transition-colors flex items-center gap-1 cursor-pointer ${
-              isSpeaking
-                ? 'bg-neutral-200 dark:bg-neutral-700 text-black dark:text-white border-neutral-350 dark:border-neutral-600 font-semibold animate-pulse'
-                : 'hover:text-neutral-800 dark:hover:text-white bg-neutral-100 dark:bg-white/5 hover:bg-neutral-200 dark:hover:bg-white/10'
-            }`}
-          >
-            {isSpeaking ? '⏸️ Stop Audio' : '🔊 Listen Aloud'}
-          </button>
-
-          <button
-            onClick={() => onQuickPrompt?.(`Explain step-by-step with examples: ${message.content.substring(0, 100)}`)}
-            className="hover:text-neutral-800 dark:hover:text-white bg-neutral-100 dark:bg-white/5 hover:bg-neutral-200 dark:hover:bg-white/10 px-2.5 py-1 rounded-lg border border-neutral-200 dark:border-white/5 transition-colors flex items-center gap-1 cursor-pointer"
-          >
-            🎓 Step-by-Step
-          </button>
+      <div className="flex justify-end animate-rise">
+        <div className="max-w-[85%] sm:max-w-[75%] rounded-3xl rounded-br-lg bg-indigo-soft px-5 py-3 text-[16px] leading-relaxed text-ink whitespace-pre-wrap break-words">
+          {message.content}
         </div>
       </div>
     );
   }
 
-  return (
-    <div
-      className={`message max-w-[85%] flex flex-col animate-fadeIn ${
-        isUser ? 'self-end' : 'self-start'
-      }`}
-    >
-      <div
-        className={`message-content p-4 px-5 rounded-2xl leading-relaxed text-sm break-words shadow-sm border ${
-          isUser
-            ? 'bg-neutral-200 dark:bg-neutral-800 border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-white rounded-br-xs'
-            : 'bg-neutral-100 dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-250 rounded-bl-xs'
-        }`}
-      >
-        <div className="whitespace-pre-wrap">{message.content}</div>
+  if (message.role === 'system') {
+    return (
+      <div role="alert" className="flex gap-3 rounded-2xl border border-danger/30 bg-danger-soft px-4 py-3.5 animate-rise">
+        <AlertCircle className="w-5 h-5 text-danger shrink-0 mt-0.5" />
+        <div className="flex-1 min-w-0">
+          <p className="text-[15px] text-ink">{message.content}</p>
+          {message.error?.retryable && isLatest && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="mt-2.5 inline-flex items-center gap-1.5 text-[14px] font-medium text-ink hover:underline underline-offset-4"
+            >
+              <RotateCcw className="w-3.5 h-3.5" /> Try again
+            </button>
+          )}
+        </div>
       </div>
-    </div>
+    );
+  }
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(message.content);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard can be blocked; nothing useful to show.
+    }
+  };
+
+  const handleSpeak = () => {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    if (speaking) {
+      setSpeaking(false);
+      return;
+    }
+    // Speak the prose, not raw LaTeX or Markdown symbols.
+    const plain = message.content
+      .replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, ' ')
+      .replace(/\[(IMAGE|GRAPH):[^\]]*\]/gi, ' ')
+      .replace(/[#*_`>|]/g, ' ');
+    const u = new SpeechSynthesisUtterance(plain);
+    u.lang = speechLangFor(plain, lang);
+    const voice = window.speechSynthesis.getVoices().find((v) => v.lang === u.lang);
+    if (voice) u.voice = voice;
+    u.rate = 0.95;
+    u.onend = () => setSpeaking(false);
+    u.onerror = () => setSpeaking(false);
+    window.speechSynthesis.speak(u);
+    setSpeaking(true);
+  };
+
+  return (
+    <article className="flex gap-3 animate-rise" aria-label="Vidya's answer">
+      <LogoMark className="w-8 h-8 shrink-0 mt-0.5" />
+      <div className="flex-1 min-w-0">
+        <EducationalBlock content={message.content} />
+
+        {graphs.length > 0 && (
+          <div className="mt-5 flex flex-wrap gap-4">
+            {graphs.map((expr) => (
+              <GraphCard key={expr} expr={expr} title={`y = ${expr}`} />
+            ))}
+          </div>
+        )}
+        {images.length > 0 && <InlineImages key={images.join('|')} queries={images} />}
+
+        {message.content && (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <ActionButton onClick={handleCopy} label={copied ? 'Copied' : 'Copy'}>
+              {copied ? <Check className="w-3.5 h-3.5 text-teal" /> : <Copy className="w-3.5 h-3.5" />}
+            </ActionButton>
+            <ActionButton onClick={handleSpeak} label={speaking ? 'Stop' : 'Listen'} pressed={speaking}>
+              {speaking ? <Square className="w-3 h-3 fill-current" /> : <Volume2 className="w-3.5 h-3.5" />}
+            </ActionButton>
+            {isLatest && (
+              <ActionButton
+                onClick={() => onFollowUp('Explain that again more simply, with an everyday example.')}
+                label="Explain simpler"
+              >
+                <Lightbulb className="w-3.5 h-3.5" />
+              </ActionButton>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
   );
 }

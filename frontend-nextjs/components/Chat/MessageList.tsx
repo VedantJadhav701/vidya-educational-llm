@@ -1,45 +1,39 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
-import { ChatMessage } from '@/lib/types';
+import { useEffect, useRef } from 'react';
+import type { ChatMessage } from '@/lib/types';
 import Message from './Message';
 import PreparingAnswerIndicator from './PreparingAnswerIndicator';
 
 interface MessageListProps {
   messages: ChatMessage[];
-  isTyping: boolean;
-  onQuickPrompt?: (prompt: string) => void;
-  theme?: 'dark' | 'light';
+  pendingSince: number | null;
+  lang: string;
+  onFollowUp: (prompt: string) => void;
+  onRetry: () => void;
 }
 
-export default function MessageList({
-  messages,
-  isTyping,
-  onQuickPrompt,
-  theme = 'dark',
-}: MessageListProps) {
-  const scrollRef = useRef<HTMLDivElement | null>(null);
-
-  const scrollToBottom = () => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-  };
+export default function MessageList({ messages, pendingSince, lang, onFollowUp, onRetry }: MessageListProps) {
+  const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages, isTyping]);
+    endRef.current?.scrollIntoView({ block: 'end' });
+  }, [messages, pendingSince]);
 
   return (
-    <main
-      ref={scrollRef}
-      className="chat-history flex-1 overflow-y-auto p-6 flex flex-col gap-6 custom-scrollbar h-full w-full"
-    >
-      {messages.map((msg) => (
-        <Message key={msg.id} message={msg} onQuickPrompt={onQuickPrompt} theme={theme} />
+    <div className="mx-auto w-full max-w-[780px] px-4 sm:px-6 py-8 flex flex-col gap-8">
+      {messages.map((m, i) => (
+        <Message
+          key={m.id}
+          message={m}
+          lang={lang}
+          isLatest={i === messages.length - 1 && pendingSince === null}
+          onFollowUp={onFollowUp}
+          onRetry={onRetry}
+        />
       ))}
-
-      {isTyping && <PreparingAnswerIndicator theme={theme} />}
-    </main>
+      {pendingSince !== null && <PreparingAnswerIndicator startedAt={pendingSince} />}
+      <div ref={endRef} />
+    </div>
   );
 }
