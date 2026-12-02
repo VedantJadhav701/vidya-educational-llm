@@ -74,6 +74,7 @@ suites:
   mcq:
     tasks: [arc_challenge_indic, mmlu_indic, belebele_vidya, indicparam_vidya]
     chat_template: false
+    backend: hf
   gen:
     tasks: [gsm8k_indic]
     chat_template: true
@@ -81,3 +82,4 @@ suites:
   milu:
     tasks: [milu_vidya]
     chat_template: false
+    backend: hf

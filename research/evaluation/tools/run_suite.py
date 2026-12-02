@@ -53,7 +53,10 @@ def environment() -> dict:
 
 
 def build_command(model: dict, suite: dict, out: pathlib.Path, limit: int | None, batch: str) -> list[str]:
-    backend = model.get("backend", "vllm")
+    # Multiple-choice suites use the transformers backend: vLLM scores log-likelihoods via
+    # full-vocabulary prompt logprobs (~40 req/s here) and truncates at max_model_len,
+    # while HF reuses one forward pass per context for single-token A/B/C/D answers.
+    backend = suite.get("backend") or model.get("backend", "vllm")
     args = [f"pretrained={model['hf']}", "dtype=bfloat16"]
     if backend == "vllm":
         args += ["gpu_memory_utilization=0.85", "max_model_len=4096", f"seed={SEED}"]
