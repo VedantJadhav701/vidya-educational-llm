@@ -1,142 +1,386 @@
 @import "tailwindcss";
 
+/* Dark mode follows the `.dark` class on <html> (set by the theme script in layout.tsx),
+   not the OS media query. Without this, `dark:` utilities and the app theme disagree. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─────────────────────────────────────────────────────────────
+   Vidya design tokens
+   Warm ivory paper, deep indigo ink, saffron + peacock accents.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --bg: #fbfaf7;
+  --bg-subtle: #f4f1ea;
+  --surface: #ffffff;
+  --surface-2: #f7f5f0;
+  --ink: #14152b;
+  --ink-2: #3a3c55;
+  --muted: #64667c;
+  --line: #e7e3da;
+  --line-strong: #d4cfc2;
+
+  --saffron: #ee6a1f;
+  --saffron-ink: #b4470b;
+  --saffron-soft: #fdecdf;
+  --indigo: #3536a8;
+  --indigo-soft: #ebebfb;
+  --teal: #0b7f74;
+  --teal-soft: #dcf2ee;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+
+  --btn: #17183a;
+  --btn-hover: #24265a;
+  --btn-ink: #ffffff;
+
+  --shadow-card: 0 1px 2px rgba(20, 21, 43, 0.04), 0 8px 24px -12px rgba(20, 21, 43, 0.12);
+  --shadow-float: 0 1px 2px rgba(20, 21, 43, 0.05), 0 24px 48px -20px rgba(20, 21, 43, 0.22);
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0c0d16;
+  --bg-subtle: #11121e;
+  --surface: #15162a;
+  --surface-2: #1b1c31;
+  --ink: #f3f1ec;
+  --ink-2: #cfcdd8;
+  --muted: #9a9cb0;
+  --line: #262840;
+  --line-strong: #363852;
+
+  --saffron: #ff8a3d;
+  --saffron-ink: #ffa465;
+  --saffron-soft: rgba(255, 138, 61, 0.12);
+  --indigo: #a5a6ff;
+  --indigo-soft: rgba(165, 166, 255, 0.12);
+  --teal: #4fd1c0;
+  --teal-soft: rgba(79, 209, 192, 0.12);
+  --danger: #ff8a80;
+  --danger-soft: rgba(255, 138, 128, 0.1);
+
+  --btn: #f3f1ec;
+  --btn-hover: #ffffff;
+  --btn-ink: #14152b;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 48px -20px rgba(0, 0, 0, 0.7);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-saffron: var(--saffron);
+  --color-saffron-ink: var(--saffron-ink);
+  --color-saffron-soft: var(--saffron-soft);
+  --color-indigo: var(--indigo);
+  --color-indigo-soft: var(--indigo-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-btn: var(--btn);
+  --color-btn-hover: var(--btn-hover);
+  --color-btn-ink: var(--btn-ink);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+
+  /* Latin first, then each Indic script so every glyph lands in a designed face. */
+  --font-sans: var(--font-inter), var(--font-deva), var(--font-beng), var(--font-taml),
+    var(--font-telu), var(--font-knda), var(--font-mlym), var(--font-gujr), var(--font-guru),
+    ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), var(--font-deva), var(--font-beng), var(--font-taml),
+    var(--font-telu), var(--font-knda), var(--font-mlym), var(--font-gujr), var(--font-guru),
+    Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 @layer base {
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #070a14;
-    color: #f1f5f9;
-    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
     overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--saffron-soft);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
   }
 }
 
-/* Custom Scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
+/* ─────────────────────────────── Brand surfaces ─────────────────────────────── */
+
+/* Soft dawn glow used behind heroes: saffron sun, indigo sky, peacock edge. */
+.hero-glow {
+  background:
+    radial-gradient(60% 55% at 50% -8%, rgba(238, 106, 31, 0.55) 0%, rgba(238, 106, 31, 0) 70%),
+    radial-gradient(45% 50% at 12% 8%, rgba(110, 112, 235, 0.35) 0%, rgba(110, 112, 235, 0) 70%),
+    radial-gradient(45% 50% at 88% 10%, rgba(110, 112, 235, 0.3) 0%, rgba(110, 112, 235, 0) 70%),
+    radial-gradient(35% 35% at 92% 60%, rgba(11, 127, 116, 0.12) 0%, rgba(11, 127, 116, 0) 70%);
+}
+.dark .hero-glow {
+  background:
+    radial-gradient(60% 55% at 50% -8%, rgba(255, 138, 61, 0.32) 0%, rgba(255, 138, 61, 0) 70%),
+    radial-gradient(45% 50% at 12% 8%, rgba(110, 112, 235, 0.25) 0%, rgba(110, 112, 235, 0) 70%),
+    radial-gradient(45% 50% at 88% 10%, rgba(110, 112, 235, 0.22) 0%, rgba(110, 112, 235, 0) 70%);
+}
+
+.cta-glow {
+  background:
+    radial-gradient(55% 80% at 20% 100%, rgba(238, 106, 31, 0.35) 0%, rgba(238, 106, 31, 0) 70%),
+    radial-gradient(55% 80% at 85% 0%, rgba(110, 112, 235, 0.35) 0%, rgba(110, 112, 235, 0) 70%);
+}
+
+/* Fine dot grid, a nod to kolam pulli dots. */
+.dot-grid {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ─────────────────────────────── Motion ─────────────────────────────── */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 48s linear infinite;
+}
+
+@keyframes dot-bounce {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+.thinking-dot {
+  animation: dot-bounce 1.2s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-marquee,
+  .thinking-dot {
+    animation: none !important;
+  }
+}
+
+/* ─────────────────────────────── Scrollbars ─────────────────────────────── */
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
 }
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 10px;
+.no-scrollbar {
+  scrollbar-width: none;
 }
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(168, 85, 247, 0.4);
-}
-
-/* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-@keyframes typing {
-  0%, 80%, 100% {
-    transform: scale(0);
-  }
-  40% {
-    transform: scale(1);
-  }
+/* ─────────────────────────────── Lesson typography ─────────────────────────────── */
+
+.lesson {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.lesson > *:first-child {
+  margin-top: 0;
+}
+.lesson p {
+  margin: 0 0 0.9em;
+  color: var(--ink-2);
+}
+.lesson strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.lesson h1,
+.lesson h2,
+.lesson h3 {
+  color: var(--ink);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.lesson h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6em;
+  margin: 1.1em 0 0.5em;
+}
+.lesson h2 {
+  font-size: 1.08em;
+  font-weight: 600;
+  margin: 1.4em 0 0.5em;
+}
+.lesson h3 {
+  font-size: 1em;
+  font-weight: 600;
+  margin: 1.2em 0 0.4em;
+}
+.lesson ul,
+.lesson ol {
+  margin: 0 0 1em;
+  padding-left: 1.4em;
+  color: var(--ink-2);
+}
+.lesson ul {
+  list-style: disc;
+}
+.lesson ol {
+  list-style: decimal;
+}
+.lesson li {
+  margin: 0.3em 0;
+  padding-left: 0.2em;
+}
+.lesson li::marker {
+  color: var(--saffron);
+}
+.lesson a {
+  color: var(--indigo);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lesson hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.5em 0;
+}
+.lesson blockquote {
+  margin: 1.1em 0;
+  padding: 0.8em 1em;
+  border-left: 3px solid var(--saffron);
+  background: var(--saffron-soft);
+  border-radius: 0 12px 12px 0;
+}
+.lesson blockquote p:last-child {
+  margin-bottom: 0;
+}
+.lesson code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+}
+.lesson pre {
+  margin: 1em 0;
+  padding: 1em 1.1em;
+  overflow-x: auto;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.lesson pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.lesson table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93em;
+}
+.lesson .table-wrap {
+  margin: 1em 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.lesson th {
+  text-align: left;
+  font-weight: 600;
+  background: var(--surface-2);
+}
+.lesson th,
+.lesson td {
+  padding: 0.6em 0.85em;
+  border-bottom: 1px solid var(--line);
+}
+.lesson tr:last-child td {
+  border-bottom: 0;
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.4s ease-out forwards;
+/* KaTeX inherits the lesson ink in both themes. */
+.lesson .katex {
+  color: inherit;
+  font-size: 1.05em;
 }
-
-.animate-typingDot1 {
-  animation: typing 1.4s infinite ease-in-out -0.32s both;
+.lesson .katex-display {
+  margin: 1em 0;
+  padding: 0.6em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
-
-.animate-typingDot2 {
-  animation: typing 1.4s infinite ease-in-out -0.16s both;
-}
-
-.animate-typingDot3 {
-  animation: typing 1.4s infinite ease-in-out 0s both;
-}
-
-/* Glassmorphic utilities */
-.glass-panel {
-  background: rgba(11, 15, 25, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* KaTeX Theme Color Overrides */
-.light .katex,
-.light .katex-display,
-.theme-light .katex,
-.theme-light .katex-display {
-  color: #171717 !important;
-}
-
-.dark .katex,
-.dark .katex-display,
-.theme-dark .katex,
-.theme-dark .katex-display {
-  color: #f1f5f9 !important;
-}
-
-/* Custom Display Font for Retro Dot Matrix */
-.font-display {
-  font-family: "BubbledotICG-FinePos", "Geist Pixel Circle", monospace;
-}
-
-/* Continuous Send Button Ring Sweep Animation */
-@keyframes send-ring-sweep {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-send-sweep {
-  animation: send-ring-sweep 10s linear infinite;
-}
-
-/* Composer Underglow Gradient */
-.composer-underglow {
-  background: linear-gradient(
-    90deg,
-    #ffe776 0%,
-    #ffd400 22%,
-    #ffd000 40%,
-    #c9c93c 60%,
-    #86ca8a 76%,
-    #78d0cd 100%
-  );
-}
-
-/* Entrance Animations */
-@keyframes headlineFade {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-headline {
-  animation: headlineFade 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
