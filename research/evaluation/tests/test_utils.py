@@ -55,6 +55,11 @@ def test_script_fidelity():
     assert 0.2 < mixed < 0.8
 
 
+def test_milu_target():
+    assert utils.milu_target({"target": "option1"}) == 0
+    assert utils.milu_target({"target": "option4"}) == 3
+
+
 def test_arc_target():
     doc = {"answerKey": "C", "choices": {"label": ["A", "B", "C", "D"], "text": ["", "", "", ""]}}
     assert utils.arc_target(doc) == 2

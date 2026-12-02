@@ -78,3 +78,6 @@ suites:
     tasks: [gsm8k_indic]
     chat_template: true
     chat_only: true
+  milu:
+    tasks: [milu_vidya]
+    chat_template: false

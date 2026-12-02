@@ -121,6 +121,48 @@ def main() -> None:
         )
         (OUT / f"_{suite}.yaml").write_text(group, encoding="utf-8")
 
+    # MILU (AI4Bharat): language configs are English names; Odia is out of scope for Vidya.
+    milu_langs = {
+        "en": "English", "hi": "Hindi", "mr": "Marathi", "bn": "Bengali", "ta": "Tamil",
+        "te": "Telugu", "kn": "Kannada", "ml": "Malayalam", "gu": "Gujarati", "pa": "Punjabi",
+    }
+    (OUT / "_milu_template_yaml").write_text(
+        HEADER
+        + """\
+dataset_path: ai4bharat/MILU
+output_type: multiple_choice
+test_split: test
+fewshot_split: validation
+num_fewshot: 0
+doc_to_text: "{{question.strip()}}\\nA. {{option1}}\\nB. {{option2}}\\nC. {{option3}}\\nD. {{option4}}\\nAnswer:"
+doc_to_choice: ["A", "B", "C", "D"]
+doc_to_target: !function utils.milu_target
+should_decontaminate: true
+doc_to_decontamination_query: "{{question}}"
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0
+""",
+        encoding="utf-8",
+    )
+    milu_tasks = []
+    for code, config in milu_langs.items():
+        task = f"milu_vidya_{code}"
+        milu_tasks.append(task)
+        (OUT / f"{task}.yaml").write_text(
+            f"{HEADER}include: _milu_template_yaml\ntask: {task}\ndataset_name: {config}\n", encoding="utf-8"
+        )
+    (OUT / "_milu_vidya.yaml").write_text(
+        f"{HEADER}group: milu_vidya\ntask:\n"
+        + "".join(f"  - {t}\n" for t in milu_tasks)
+        + "aggregate_metric_list:\n  - metric: acc\n    aggregation: mean\n    weight_by_size: false\n"
+        + "metadata:\n  version: 1.0\n",
+        encoding="utf-8",
+    )
+
     # Groups over built-in lm-eval tasks, restricted to Vidya's languages.
     # Belebele (FLORES reading comprehension) has no Maithili; ParamBench (indicparam) does.
     builtin_groups = {

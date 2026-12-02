@@ -125,6 +125,11 @@ for _lang in ["en", *SCRIPT_RANGES]:
     globals()[f"process_results_{_lang}"] = _make_process_results(_lang)
 
 
+def milu_target(doc: dict) -> int:
+    """MILU stores the answer as 'option1'..'option4'; return its 0-based index."""
+    return int(str(doc["target"]).strip()[-1]) - 1
+
+
 def arc_target(doc: dict) -> int:
     """Index of the correct ARC choice (answerKey may be a letter or a digit)."""
     labels = list(doc["choices"]["label"])
