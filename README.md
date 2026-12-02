@@ -12,7 +12,7 @@
   <a href="https://vidya-edu.vercel.app/"><img src="https://img.shields.io/badge/Try%20Vidya-Live%20on%20Vercel-000000?logo=vercel" alt="Vercel"></a>
   <a href="https://huggingface.co/spaces/vedantjadhav701/vidya-1.7b"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Space-yellow.svg" alt="Hugging Face Space"></a>
   <a href="https://huggingface.co/vedantjadhav701/edu-qwen-1.7b-merged"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-blue.svg" alt="Hugging Face Model"></a>
-  <a href="local/VIDYA_BENCHMARK.md"><img src="https://img.shields.io/badge/Benchmark-93.3%25%20Accuracy-brightgreen.svg?logo=academic" alt="Benchmark 93.3%"></a>
+  <a href="local/benchmarks/VIDYA_BENCHMARK.md"><img src="https://img.shields.io/badge/Benchmark-93.3%25%20Accuracy-brightgreen.svg?logo=academic" alt="Benchmark 93.3%"></a>
   <a href="https://nextjs.org"><img src="https://img.shields.io/badge/Frontend-Next.js%2016-black?logo=next.js" alt="Next.js"></a>
   <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Styling-Tailwind%20CSS%20v4-38bdf8?logo=tailwind-css" alt="Tailwind CSS"></a>
   <a href="https://pytorch.org"><img src="https://img.shields.io/badge/Framework-PyTorch-ee4c2c?logo=pytorch" alt="PyTorch"></a>
@@ -49,7 +49,7 @@ Powered by a fine-tuned 1.7B parameter model (`vedantjadhav701/edu-qwen-1.7b-mer
 Vidya 1.7B was benchmarked using the **Vidya Multilingual Educational Evaluation Suite (v1.0)** across **64 evaluation questions**, **8 Indian writing systems**, and **4 STEM domains** (Mathematics, Physics, Biology, Chemistry).
 
 <p align="center">
-  <a href="local/VIDYA_BENCHMARK.md">
+  <a href="local/benchmarks/VIDYA_BENCHMARK.md">
     <img src="https://img.shields.io/badge/Overall_Accuracy-93.3%25-brightgreen?style=for-the-badge&logo=academic" alt="Overall Accuracy 93.3%">
   </a>
 </p>
@@ -68,7 +68,7 @@ Vidya 1.7B was benchmarked using the **Vidya Multilingual Educational Evaluation
 | | Biology 🧬 | **95.6%** | `9.56 / 10` | 🟢 Exceptional |
 | | Mathematics 📐 | **82.5%** | `8.25 / 10` | 🟡 Good Reasoning |
 
-📖 **For full evaluation methodology, failure analysis, and sample outputs, read the full report:** [**`local/VIDYA_BENCHMARK.md`**](file:///C:/Users/HP/projects/Vidya-1.7B/local/VIDYA_BENCHMARK.md)
+📖 **For full evaluation methodology, failure analysis, and sample outputs, read the full report:** [**`local/benchmarks/VIDYA_BENCHMARK.md`**](local/benchmarks/VIDYA_BENCHMARK.md)
 
 ---
 
@@ -138,6 +138,18 @@ npm install
 Create `.env.local`:
 ```env
 NEXT_PUBLIC_HF_SPACE_ID=vedantjadhav701/vidya-1.7b
+
+# Optional: Hugging Face token for higher ZeroGPU quota (server-side only)
+HF_TOKEN=
+
+# Optional but recommended in production: shared rate-limit store.
+# Without it, limits are kept in memory per serverless instance.
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+
+# Optional limits (defaults shown)
+VIDYA_MAX_REQUESTS_PER_WINDOW=8
+VIDYA_MAX_TOTAL_TOKENS_PER_WINDOW=6000
 ```
 
 ### 4. Run Development Server
