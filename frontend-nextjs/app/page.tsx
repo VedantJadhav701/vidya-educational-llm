@@ -1,560 +1,487 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle, Cpu, BookOpen, Layers, Award, ShieldCheck, Sparkles, Globe, BarChart3, Zap, GraduationCap } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpenCheck,
+  Brain,
+  Cpu,
+  Languages as LanguagesIcon,
+  LineChart,
+  Lock,
+  Sigma,
+  Timer,
+} from 'lucide-react';
+import SiteHeader from '@/components/site/SiteHeader';
+import SiteFooter, { LINKS } from '@/components/site/SiteFooter';
+import { GitHubIcon, HuggingFaceIcon, KolamMotif, LinkedInIcon, LogoMark } from '@/components/brand/Brand';
+import { LANGUAGES, SCRIPT_COUNT } from '@/lib/languages';
+
+const SUBJECT_SCORES = [
+  { label: 'Chemistry', value: 99.4 },
+  { label: 'Physics', value: 95.6 },
+  { label: 'Biology', value: 95.6 },
+  { label: 'Mathematics', value: 82.5 },
+];
+
+const LANGUAGE_SCORES = [
+  { label: 'English', value: 97.5 },
+  { label: 'Marathi', value: 95.0 },
+  { label: 'Hindi, Maithili, Tamil, Urdu', value: 92.5 },
+  { label: 'Telugu, Bengali', value: 91.9 },
+];
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="inline-flex items-center gap-3 text-[13px] font-medium uppercase tracking-[0.16em] text-saffron-ink">
+      <span className="h-px w-6 bg-saffron" aria-hidden="true" />
+      {children}
+    </p>
+  );
+}
+
+function ScoreBar({ label, value }: { label: string; value: number }) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-4 mb-2">
+        <span className="text-[15px] text-ink-2">{label}</span>
+        <span className="font-mono text-[14px] text-ink tabular-nums">{value.toFixed(1)}%</span>
+      </div>
+      <div className="h-2 rounded-full bg-bg-subtle overflow-hidden" role="presentation">
+        <div
+          className="h-full rounded-full bg-gradient-to-r from-saffron to-[#f5a35c]"
+          style={{ width: `${value}%` }}
+        />
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
-  const [onlineCount, setOnlineCount] = useState<number>(8);
-  const [totalLessons, setTotalLessons] = useState<number>(1420);
-
-  useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const res = await fetch('/api/stats');
-        if (res.ok) {
-          const data = await res.json();
-          if (typeof data.onlineUsers === 'number') setOnlineCount(data.onlineUsers);
-          if (typeof data.totalQuestions === 'number') setTotalLessons(data.totalQuestions);
-        }
-      } catch (err) {
-        console.error('Failed to fetch stats:', err);
-      }
-    };
-    fetchStats();
-    const interval = setInterval(fetchStats, 10000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Supported languages from README.md
-  const supportedLanguages = [
-    { lang: 'English', script: 'Latin', flag: '🇬🇧' },
-    { lang: 'Hindi', script: 'Devanagari', flag: '🇮🇳' },
-    { lang: 'Marathi', script: 'Devanagari', flag: '🇮🇳' },
-    { lang: 'Maithili', script: 'Devanagari', flag: '🇮🇳' },
-    { lang: 'Tamil', script: 'Tamil', flag: '🇮🇳' },
-    { lang: 'Telugu', script: 'Telugu', flag: '🇮🇳' },
-    { lang: 'Bengali', script: 'Bengali', flag: '🇮🇳' },
-    { lang: 'Gujarati', script: 'Gujarati', flag: '🇮🇳' },
-    { lang: 'Kannada', script: 'Kannada', flag: '🇮🇳' },
-    { lang: 'Malayalam', script: 'Malayalam', flag: '🇮🇳' },
-    { lang: 'Punjabi', script: 'Gurmukhi', flag: '🇮🇳' },
-  ];
-
-  // Benchmark stats from README.md
-  const benchmarkStats = [
-    { domain: 'Chemistry 🧪', score: '99.4%', status: 'Near Perfect' },
-    { domain: 'Physics ⚛️', score: '95.6%', status: 'Exceptional' },
-    { domain: 'Biology 🧬', score: '95.6%', status: 'Exceptional' },
-    { domain: 'Mathematics 📐', score: '82.5%', status: 'Good Reasoning' },
-  ];
+  const marquee = LANGUAGES.filter((l) => l.name !== 'English');
 
   return (
-    <main className="w-full min-h-screen bg-black text-white relative font-sans select-none selection:bg-white/10 selection:text-white overflow-x-hidden">
-      
-      {/* ────────────────────────────────────────────────────────
-          SECTION 1: ANIMATED HERO (AUTHENTIC VIDYA CONTENT)
-          ──────────────────────────────────────────────────────── */}
-      <section className="relative w-full h-screen min-h-[680px] max-h-[1080px] flex flex-col justify-between z-10 overflow-hidden bg-black p-4 sm:p-6 lg:p-8 select-none">
-        {/* EXACT BACKGROUND VIDEO LAYER */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-black">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover opacity-80"
-          >
-            <source
-              src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260809_012548_ef22562c-c0ae-4816-ad9d-f8922af4e6a7.mp4"
-              type="video/mp4"
-            />
-          </video>
-          {/* Subtle vignette gradient */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/80" />
-        </div>
+    <div className="relative bg-bg text-ink">
+      {/* Dawn glow behind header + hero */}
+      <div className="absolute inset-x-0 top-0 h-[760px] hero-glow pointer-events-none" aria-hidden="true" />
+      <div
+        className="absolute inset-x-0 top-0 h-[760px] dot-grid opacity-40 pointer-events-none [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"
+        aria-hidden="true"
+      />
 
-        {/* 1) HEADER NAVIGATION */}
-        <header className="relative z-20 w-full max-w-[760px] mx-auto flex items-center justify-between gap-3 animate-headline" style={{ animationDelay: '0.05s' }}>
-          {/* Logo Circle */}
-          <Link href="/" className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.16)] hover:scale-105 transition-transform flex-shrink-0">
-            <div className="w-5 h-5 rounded-full bg-black flex items-center justify-center text-white text-[10px] font-black">
-              V
-            </div>
-          </Link>
+      <SiteHeader transparent />
 
-          {/* White Nav Pill */}
-          <nav className="flex-1 max-w-[500px] h-11 sm:h-12 bg-white rounded-full px-3 py-1 flex items-center justify-around shadow-[0_4px_14px_rgba(0,0,0,0.16)] text-[#2e2e2e] text-xs sm:text-sm font-medium">
-            <a href="#" className="font-semibold text-black relative after:content-[''] after:absolute after:-bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-1.5 after:h-1.5 after:bg-black after:rounded-full">Home</a>
-            <a href="#benchmark" className="opacity-60 hover:opacity-100 transition-opacity hidden sm:inline">Benchmark</a>
-            <a href="#features" className="opacity-60 hover:opacity-100 transition-opacity hidden md:inline">Features</a>
-            <a href="#creator" className="opacity-60 hover:opacity-100 transition-opacity hidden sm:inline">Creator</a>
-            <Link href="/focus" className="opacity-80 hover:opacity-100 font-bold transition-opacity text-purple-700">Focus Lab</Link>
-            <Link href="/playground" className="opacity-80 hover:opacity-100 transition-opacity font-bold">Playground</Link>
-          </nav>
-
-          {/* Model Card Pill */}
-          <a
-            href="https://huggingface.co/vedantjadhav701/edu-qwen-1.7b-merged"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="h-11 sm:h-12 px-4 rounded-full bg-[#28282a] hover:bg-[#323234] text-[#c8c8c8] hover:text-white text-xs sm:text-sm font-medium flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5 flex-shrink-0 hidden sm:flex"
-          >
-            Model Card
-          </a>
-        </header>
-
-        {/* 2) HERO COPY & CTA */}
-        <div className="relative z-20 w-full max-w-[920px] mx-auto text-center flex flex-col items-center justify-center my-auto py-4">
-          
-          {/* Trust Row / Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#28282a] border border-white/30 text-xs font-medium text-amber-300 mb-5 animate-headline" style={{ animationDelay: '0.1s' }}>
-            <Award className="w-3.5 h-3.5 text-amber-400" />
-            <span>Vidya 1.7B Educational Benchmark: 93.3% Accuracy</span>
-          </div>
-
-          {/* Headline (BubbledotICG-FinePos Retro Dot-Matrix Display Font) */}
-          <h1 className="font-display font-normal text-white text-3xl sm:text-6xl lg:text-7xl tracking-[-0.04em] leading-[1.1] uppercase mb-4 max-w-[900px] animate-headline" style={{ animationDelay: '0.2s' }}>
-            <span className="block">VIDYA EDUCATIONAL LLM</span>
-            <span className="block text-[#38bdf8]">11 INDIAN LANGUAGES</span>
-          </h1>
-
-          {/* Subhead */}
-          <p className="text-xs sm:text-base text-[#d0d0d0]/90 max-w-[600px] leading-relaxed mb-6 font-normal animate-headline" style={{ animationDelay: '0.3s' }}>
-            An open-source NCERT-focused educational AI companion powered by a fine-tuned 1.7B model (<code className="text-amber-300">vedantjadhav701/edu-qwen-1.7b-merged</code>).
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 animate-headline" style={{ animationDelay: '0.4s' }}>
-            <Link
-              href="/playground"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-black font-semibold text-xs sm:text-sm hover:scale-[1.03] hover:-translate-y-0.5 transition-all shadow-[0_0_0_1px_rgba(255,255,255,0.15),0_0_22px_rgba(255,255,255,0.32),0_0_44px_rgba(255,255,255,0.12)] active:scale-98"
+      <main>
+        {/* ───────────── Hero ───────────── */}
+        <section className="relative px-4 sm:px-6 pt-14 sm:pt-20 pb-16 text-center">
+          <div className="mx-auto max-w-[920px] flex flex-col items-center">
+            <a
+              href={LINKS.model}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="animate-rise inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 backdrop-blur pl-1.5 pr-3.5 py-1.5 text-[14px] text-ink-2 hover:text-ink shadow-card"
             >
-              <span>Launch Vidya Playground</span>
-              <ArrowRight className="w-4 h-4 text-black" />
-            </Link>
+              <span className="rounded-full bg-saffron-soft text-saffron-ink px-2.5 py-0.5 text-[12px] font-medium">Open source</span>
+              Vidya 1.7B weights are on Hugging Face
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
 
-            <Link
-              href="/focus"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#28282a] hover:bg-[#323234] text-white font-medium text-xs sm:text-sm border border-white/20 transition-all hover:-translate-y-0.5"
-            >
-              <Sparkles className="w-4 h-4 text-purple-400" />
-              <span>Try Focus Lab</span>
-            </Link>
-          </div>
-        </div>
+            <KolamMotif className="mt-10 w-44 h-9 animate-rise [animation-delay:80ms]" />
 
-        {/* 3) STATS FOOTER (REAL README METRICS) */}
-        <div className="relative z-20 w-full max-w-[920px] mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 text-center border-t border-white/10 pt-4 animate-headline" style={{ animationDelay: '0.5s' }}>
-          {/* Stat 1 */}
-          <div className="flex flex-col items-center">
-            <div className="flex items-center gap-1">
-              <span className="font-display text-white text-lg sm:text-2xl text-emerald-400">%</span>
-              <span className="text-white text-base sm:text-xl font-bold tracking-tight font-mono">93.3</span>
-              <span className="text-white text-xs font-mono">%</span>
-            </div>
-            <span className="text-[#8e8e8e] text-[10px] sm:text-xs uppercase font-medium tracking-wider mt-0.5">Benchmark Accuracy</span>
-          </div>
+            <h1 className="mt-6 font-display text-[46px] leading-[1.02] sm:text-[68px] lg:text-[84px] tracking-[-0.025em] text-balance animate-rise [animation-delay:140ms]">
+              Learning that speaks <em className="italic text-saffron-ink">your language</em>
+            </h1>
 
-          {/* Stat 2 */}
-          <div className="flex flex-col items-center">
-            <div className="flex items-center gap-1.5">
-              <span className="font-display text-white text-lg sm:text-2xl text-[#38bdf8]">#</span>
-              <span className="text-white text-base sm:text-xl font-bold tracking-tight font-mono">1.7</span>
-              <span className="text-white text-xs font-mono">B</span>
-            </div>
-            <span className="text-[#8e8e8e] text-[10px] sm:text-xs uppercase font-medium tracking-wider mt-0.5">Parameters Fine-Tuned</span>
-          </div>
-
-          {/* Stat 3 */}
-          <div className="flex flex-col items-center">
-            <div className="flex items-center gap-1">
-              <span className="font-display text-white text-lg sm:text-2xl text-purple-400">*</span>
-              <span className="text-white text-base sm:text-xl font-bold tracking-tight font-mono">11</span>
-            </div>
-            <span className="text-[#8e8e8e] text-[10px] sm:text-xs uppercase font-medium tracking-wider mt-0.5">Indian Languages</span>
-          </div>
-
-          {/* Stat 4 */}
-          <div className="flex flex-col items-center">
-            <div className="flex items-center gap-1">
-              <span className="font-display text-white text-lg sm:text-2xl text-pink-400">#</span>
-              <span className="text-white text-base sm:text-xl font-bold tracking-tight font-mono">{totalLessons}</span>
-            </div>
-            <span className="text-[#8e8e8e] text-[10px] sm:text-xs uppercase font-medium tracking-wider mt-0.5">Lessons Served</span>
-          </div>
-        </div>
-      </section>
-
-      {/* ────────────────────────────────────────────────────────
-          SECTION 2: MULTILINGUAL BENCHMARK REPORT (v1.0)
-          ──────────────────────────────────────────────────────── */}
-      <section id="benchmark" className="relative w-full py-24 px-4 sm:px-[70px] bg-black border-t border-neutral-900">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-6">
-            <div className="text-[9px] font-black uppercase tracking-[0.4em] text-blue-500 mb-3">
-              01 / EVALUATION SUITE
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-              Multilingual Educational Benchmark (v1.0)
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-6">
-              Vidya 1.7B was benchmarked using the <strong className="text-white">Vidya Multilingual Educational Evaluation Suite</strong> across 64 evaluation questions, 8 writing systems, and 4 STEM domains (Mathematics, Physics, Chemistry, Biology).
+            <p className="mt-6 max-w-[640px] text-[17px] sm:text-[19px] leading-relaxed text-ink-2 text-balance animate-rise [animation-delay:200ms]">
+              Ask any NCERT Maths or Science question in Hindi, Tamil, Bengali or eight more Indian languages. Vidya
+              explains it step by step, in your own script, with formulas, graphs and diagrams.
             </p>
-            
-            <div className="space-y-3 mb-6">
-              {benchmarkStats.map((item, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-neutral-900/50 border border-neutral-800 flex items-center justify-between">
-                  <span className="text-xs font-bold text-white">{item.domain}</span>
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-mono font-bold text-emerald-400">{item.score}</span>
-                    <span className="text-[10px] uppercase font-bold text-neutral-400 bg-white/5 px-2 py-0.5 rounded">
-                      {item.status}
-                    </span>
-                  </div>
-                </div>
+
+            <div className="mt-9 flex flex-col sm:flex-row items-center gap-3 animate-rise [animation-delay:260ms]">
+              <Link
+                href="/playground"
+                className="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-btn text-btn-ink text-[16px] font-medium hover:bg-btn-hover transition-colors shadow-float"
+              >
+                Start learning free
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href={LINKS.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 h-12 px-6 rounded-full border border-line-strong bg-surface text-ink text-[16px] hover:border-ink-2 transition-colors"
+              >
+                <GitHubIcon />
+                View source
+              </a>
+            </div>
+
+            <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] text-muted animate-rise [animation-delay:320ms]">
+              <li>Classes 6–12 · NCERT</li>
+              <li>JEE &amp; NEET foundations</li>
+              <li>No sign-up needed</li>
+            </ul>
+          </div>
+        </section>
+
+        {/* ───────────── Ask in your language marquee ───────────── */}
+        <section aria-labelledby="ask-heading" className="relative pb-20">
+          <h2 id="ask-heading" className="text-center text-[13px] font-medium uppercase tracking-[0.16em] text-muted mb-6">
+            Ask the way you think
+          </h2>
+          <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+            <div className="flex w-max gap-3 animate-marquee hover:[animation-play-state:paused]">
+              {[...marquee, ...marquee].map((l, i) => (
+                <Link
+                  key={`${l.name}-${i}`}
+                  href={`/playground?q=${encodeURIComponent(l.sample)}&lang=${l.name}`}
+                  aria-hidden={i >= marquee.length ? true : undefined}
+                  tabIndex={i >= marquee.length ? -1 : undefined}
+                  className="flex items-center gap-3 rounded-full border border-line bg-surface pl-2 pr-5 py-2 shadow-card hover:border-line-strong transition-colors"
+                >
+                  <span className="rounded-full bg-bg-subtle px-2.5 py-1 text-[13px] text-muted">{l.native}</span>
+                  <span className="text-[16px] text-ink whitespace-nowrap">{l.sample}</span>
+                </Link>
               ))}
             </div>
           </div>
+        </section>
 
-          <div className="lg:col-span-6 p-8 bg-neutral-900/40 border border-neutral-800 rounded-3xl backdrop-blur-md">
-            <div className="flex items-center gap-2 mb-4">
-              <BarChart3 className="w-5 h-5 text-amber-400" />
-              <h3 className="text-base font-black uppercase tracking-wider text-white">BENCHMARK PERFORMANCE SUMMARY</h3>
+        {/* ───────────── Product preview ───────────── */}
+        <section className="px-4 sm:px-6 pb-24">
+          <div className="mx-auto max-w-[1100px] rounded-[28px] border border-line bg-surface shadow-float overflow-hidden">
+            <div className="flex items-center gap-2 px-5 h-12 border-b border-line bg-surface-2">
+              <span className="w-3 h-3 rounded-full bg-line-strong" />
+              <span className="w-3 h-3 rounded-full bg-line-strong" />
+              <span className="w-3 h-3 rounded-full bg-line-strong" />
+              <span className="ml-4 text-[13px] text-muted font-mono">vidya-edu.vercel.app/playground</span>
             </div>
-            
-            <blockquote className="border-l-2 border-amber-400 pl-4 py-2 italic text-neutral-300 text-sm mb-6">
-              "Vidya achieves an overall accuracy of 93.3% (9.33 / 10) across NCERT STEM evaluation datasets, with near-perfect chemical equation solving (99.4%)."
-            </blockquote>
-
-            <div className="grid grid-cols-2 gap-4 text-center">
-              <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-2xl">
-                <span className="block text-3xl font-black text-emerald-400">93.3%</span>
-                <span className="text-[9px] text-neutral-500 font-bold uppercase tracking-wider block mt-1">Overall Accuracy</span>
-              </div>
-              <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-2xl">
-                <span className="block text-3xl font-black text-blue-400">97.5%</span>
-                <span className="text-[9px] text-neutral-500 font-bold uppercase tracking-wider block mt-1">English Accuracy</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ────────────────────────────────────────────────────────
-          SECTION 3: AUTHENTIC KEY FEATURES FROM README.MD
-          ──────────────────────────────────────────────────────── */}
-      <section id="features" className="relative w-full py-24 px-4 sm:px-[70px] bg-neutral-950 border-t border-neutral-900">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="text-center mb-16">
-            <div className="text-[9px] font-black uppercase tracking-[0.4em] text-blue-500 mb-3">
-              02 / SYSTEM FEATURES
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
-              Vidya Core Capabilities
-            </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 max-w-[550px] mx-auto leading-relaxed">
-              Every feature is built specifically for Indian curriculum requirements, zero translation fallbacks, and mathematical precision.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Feature 1 */}
-            <div className="p-8 bg-neutral-900/30 border border-neutral-800 hover:border-neutral-700 rounded-3xl backdrop-blur-md transition-all group">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 transition-transform">
-                <Globe className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-black uppercase tracking-wider text-white mb-3">11 Supported Indian Languages</h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                Native fluency in English, Hindi, Marathi, Tamil, Telugu, Bengali, Gujarati, Kannada, Malayalam, Punjabi, and Maithili.
-              </p>
-            </div>
-
-            {/* Feature 2 */}
-            <div className="p-8 bg-neutral-900/30 border border-neutral-800 hover:border-neutral-700 rounded-3xl backdrop-blur-md transition-all group">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/25 flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-black uppercase tracking-wider text-white mb-3">Language Purity & Zero Fallback</h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                Answers strictly in the user's selected language and native writing script without defaulting back to English or Hindi.
-              </p>
-            </div>
-
-            {/* Feature 3 */}
-            <div className="p-8 bg-neutral-900/30 border border-neutral-800 hover:border-neutral-700 rounded-3xl backdrop-blur-md transition-all group">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
-                <Cpu className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-black uppercase tracking-wider text-white mb-3">Interactive Canvas Graphing</h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                Safe client-side mathematical graph plotting (e.g. y = x², sin(x)) rendered dynamically without server-side compute overhead.
-              </p>
-            </div>
-
-            {/* Feature 4 */}
-            <div className="p-8 bg-neutral-900/30 border border-neutral-800 hover:border-neutral-700 rounded-3xl backdrop-blur-md transition-all group">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
-                <BookOpen className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-black uppercase tracking-wider text-white mb-3">Visual Reference Panel</h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                Auto-fetches educational diagrams and science images directly from the Wikipedia API based on the lesson context.
-              </p>
-            </div>
-
-            {/* Feature 5 */}
-            <div className="p-8 bg-neutral-900/30 border border-neutral-800 hover:border-neutral-700 rounded-3xl backdrop-blur-md transition-all group">
-              <div className="w-10 h-10 rounded-xl bg-pink-500/10 border border-pink-500/25 flex items-center justify-center text-pink-400 mb-6 group-hover:scale-110 transition-transform">
-                <Zap className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-black uppercase tracking-wider text-white mb-3">ZeroGPU Cloud Backend</h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                Deployed on Hugging Face Spaces with dynamic GPU allocation for rapid response streaming and zero idle costs.
-              </p>
-            </div>
-
-            {/* Feature 6 */}
-            <div className="p-8 bg-neutral-900/30 border border-neutral-800 hover:border-neutral-700 rounded-3xl backdrop-blur-md transition-all group">
-              <div className="w-10 h-10 rounded-xl bg-[#38bdf8]/10 border border-[#38bdf8]/25 flex items-center justify-center text-[#38bdf8] mb-6 group-hover:scale-110 transition-transform">
-                <Layers className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-black uppercase tracking-wider text-white mb-3">Clean Output (No CoT Leakage)</h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                Internal reasoning tokens (&lt;think&gt;) are filtered out, leaving clean, structured answers for the student.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ────────────────────────────────────────────────────────
-          SECTION 4: SUPPORTED LANGUAGES GRID (FROM README.MD)
-          ──────────────────────────────────────────────────────── */}
-      <section className="relative w-full py-24 px-4 sm:px-[70px] bg-black border-t border-neutral-900">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="text-center mb-16">
-            <div className="text-[9px] font-black uppercase tracking-[0.4em] text-blue-500 mb-3">
-              03 / MULTILINGUAL COVERAGE
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
-              Supported Languages &amp; Writing Systems
-            </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 max-w-[500px] mx-auto leading-relaxed">
-              Vidya directly understands and writes in 8 major Indian writing systems across 11 languages.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {supportedLanguages.map((item, idx) => (
-              <div key={idx} className="p-4 bg-neutral-900/40 border border-neutral-800 rounded-2xl flex items-center justify-between">
+            <div className="grid md:grid-cols-[230px_1fr]">
+              <aside className="hidden md:flex flex-col gap-5 border-r border-line p-5 bg-bg/40 text-[14px]">
                 <div>
-                  <span className="block font-bold text-sm text-white">{item.lang}</span>
-                  <span className="text-[10px] text-neutral-500 font-mono">{item.script} Script</span>
+                  <p className="text-[12px] uppercase tracking-[0.12em] text-muted mb-2">Language</p>
+                  <p className="rounded-xl border border-line bg-surface px-3 py-2">हिन्दी · Hindi</p>
                 </div>
-                <span className="text-xl">{item.flag}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ────────────────────────────────────────────────────────
-          SECTION 4: CREATOR / DEVELOPER PROFILE (VEDANT JADHAV)
-          ──────────────────────────────────────────────────────── */}
-      <section id="creator" className="relative w-full py-24 px-4 sm:px-[70px] bg-neutral-950 border-t border-neutral-900 overflow-hidden">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="text-[9px] font-black uppercase tracking-[0.4em] text-blue-500 mb-8">
-            04 / CREATOR &amp; ARCHITECTURE
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* LEFT COLUMN: CREATOR PROFILE */}
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              {/* Header with Typographic Identity Badge */}
-              <div className="flex items-center gap-4">
-                {/* Typographic Badge VJ */}
-                <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-neutral-800 to-neutral-900 border border-white/15 flex items-center justify-center shadow-xl group flex-shrink-0">
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-blue-500/20 via-purple-500/20 to-pink-500/20 opacity-50 blur-sm group-hover:opacity-100 transition-opacity" />
-                  <span className="relative z-10 font-display text-2xl font-bold tracking-wider text-white">
-                    VJ
-                  </span>
-                </div>
-
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                    Vedant Jadhav
-                  </h2>
-                  <p className="text-xs font-semibold text-blue-400 uppercase tracking-wider mt-0.5">
-                    Machine Learning Engineer • AI / LLM Researcher • Co-Founder
-                  </p>
-                </div>
-              </div>
-
-              {/* Education Subtext */}
-              <div className="flex items-center gap-2 text-xs text-neutral-300 bg-neutral-900/80 px-3.5 py-2 rounded-xl border border-neutral-800 self-start">
-                <GraduationCap className="w-4 h-4 text-purple-400 flex-shrink-0" />
-                <span>B.Tech in Artificial Intelligence &amp; Machine Learning — Pimpri Chinchwad University, Pune</span>
-              </div>
-
-              {/* Profile Copy */}
-              <p className="text-sm sm:text-base text-neutral-200 leading-relaxed font-normal">
-                "Vedant Jadhav is a Machine Learning Engineer and AI/LLM researcher focused on building practical intelligent systems across language, education, and machine learning."
-              </p>
-              
-              <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                His work spans language models, multilingual AI, domain-specific LLMs, LLM evaluation, RAG, agentic AI, and machine learning systems.
-              </p>
-
-              {/* Currently Building: VIDYA */}
-              <div className="p-5 rounded-2xl bg-neutral-900/50 border border-neutral-800 flex flex-col gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400">
-                    CURRENTLY BUILDING
-                  </span>
-                </div>
-                <h3 className="text-base font-extrabold text-white tracking-wider">VIDYA</h3>
-                <p className="text-xs text-neutral-300 leading-relaxed">
-                  "An educational AI designed to make AI-assisted learning more accessible to Indian students through multilingual education, mathematical reasoning, science, and NCERT-oriented learning."
-                </p>
-              </div>
-
-              {/* Areas of Work Compact Tags */}
-              <div className="flex flex-wrap gap-2 pt-1">
-                {['LLMs', 'SLMs', 'Multilingual AI', 'RAG', 'Agentic AI', 'Machine Learning', 'Deep Learning', 'LLM Evaluation'].map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-neutral-300 hover:text-white hover:border-white/25 transition-all select-none"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* Social Links (Exact URLs provided) */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
-                  href="https://github.com/VedantJadhav701/vidya-educational-llm"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition-all cursor-pointer shadow-md"
-                >
-                  <i className="fa-brands fa-github text-sm" />
-                  <span>GitHub Profile</span>
-                </a>
-
-                <a
-                  href="https://in.linkedin.com/in/vedantjadhav-ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 text-xs font-bold border border-blue-500/30 transition-all cursor-pointer shadow-md"
-                >
-                  <i className="fa-brands fa-linkedin text-sm text-blue-400" />
-                  <span>LinkedIn Profile</span>
-                </a>
-              </div>
-            </div>
-
-            {/* RIGHT COLUMN: ARCHITECTURE VISUALIZATION */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-[440px] p-6 rounded-3xl bg-neutral-900/40 border border-neutral-800 flex flex-col gap-4 relative overflow-hidden backdrop-blur-md">
-                <div className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 border-b border-neutral-800 pb-3 flex items-center justify-between">
-                  <span>VIDYA ARCHITECTURE FLOW</span>
-                  <span className="w-2 h-2 rounded-full bg-purple-400 animate-ping" />
-                </div>
-
-                {/* Vertical Interactive Node Flow */}
-                <div className="flex flex-col gap-3 relative">
-                  {[
-                    { title: 'Research', desc: 'Pedagogical LLM alignment & benchmarks', color: 'from-blue-500 to-cyan-500' },
-                    { title: 'Language Models', desc: '1.7B Parameter fine-tuning & SLMs', color: 'from-purple-500 to-indigo-500' },
-                    { title: 'Multilingual Intelligence', desc: '11 Indian languages & zero-fallback', color: 'from-pink-500 to-rose-500' },
-                    { title: 'Educational AI', desc: 'LaTeX math, canvas plots & NCERT core', color: 'from-amber-500 to-yellow-500' },
-                    { title: 'VIDYA', desc: 'Production AI Ecosystem for Students', color: 'from-emerald-400 to-teal-500', isHighlight: true },
-                  ].map((node, index) => (
-                    <div
-                      key={index}
-                      className={`p-3.5 rounded-2xl border transition-all hover:scale-[1.02] flex items-center justify-between ${
-                        node.isHighlight
-                          ? 'bg-gradient-to-r from-emerald-500/20 via-neutral-900 to-teal-500/20 border-emerald-500/40 shadow-lg'
-                          : 'bg-neutral-950 border-neutral-800'
-                      }`}
+                  <p className="text-[12px] uppercase tracking-[0.12em] text-muted mb-2">Subject</p>
+                  {['Mathematics', 'Physics', 'Chemistry', 'Biology'].map((s) => (
+                    <p
+                      key={s}
+                      className={`rounded-xl px-3 py-2 ${s === 'Physics' ? 'bg-saffron-soft text-saffron-ink font-medium' : 'text-ink-2'}`}
                     >
-                      <div className="flex items-center gap-3">
-                        <div className={`w-3.5 h-3.5 rounded-full bg-gradient-to-r ${node.color} animate-pulse flex-shrink-0`} />
-                        <div>
-                          <h4 className={`text-xs font-extrabold uppercase tracking-wider ${node.isHighlight ? 'text-emerald-400' : 'text-white'}`}>
-                            {node.title}
-                          </h4>
-                          <p className="text-[10px] text-neutral-400 leading-snug">{node.desc}</p>
-                        </div>
-                      </div>
-                      <span className="text-[10px] font-mono text-neutral-500">0{index + 1}</span>
-                    </div>
+                      {s}
+                    </p>
+                  ))}
+                </div>
+                <div>
+                  <p className="text-[12px] uppercase tracking-[0.12em] text-muted mb-2">Level</p>
+                  <p className="text-ink-2 px-3">Class 9 · School</p>
+                </div>
+              </aside>
+              <div className="p-5 sm:p-8 flex flex-col gap-6">
+                <div className="self-end max-w-[85%] rounded-2xl rounded-br-md bg-indigo-soft px-4 py-3 text-[16px]">
+                  न्यूटन का गति का दूसरा नियम उदाहरण के साथ समझाइए।
+                </div>
+                <div className="flex gap-3">
+                  <LogoMark className="w-8 h-8 shrink-0" />
+                  <div className="text-[15px] leading-relaxed text-ink-2 space-y-3">
+                    <p className="font-semibold text-ink">न्यूटन का दूसरा नियम</p>
+                    <p>किसी वस्तु पर लगने वाला बल उसके द्रव्यमान और त्वरण के गुणनफल के बराबर होता है।</p>
+                    <p className="font-display text-[26px] text-ink text-center py-2">
+                      <em>F</em> = <em>m</em> × <em>a</em>
+                    </p>
+                    <ol className="list-decimal pl-5 space-y-1 marker:text-saffron">
+                      <li>2 kg की गेंद को 3 m/s² त्वरण देना है।</li>
+                      <li>
+                        बल = 2 × 3 = <strong className="text-ink">6 N</strong>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+                <div className="mt-2 rounded-2xl border border-line bg-surface-2 px-4 py-3 flex items-center justify-between text-[15px] text-muted">
+                  <span>Ask a follow-up in any language…</span>
+                  <span className="w-9 h-9 rounded-full bg-saffron inline-flex items-center justify-center text-white">
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ───────────── What Vidya does ───────────── */}
+        <section className="px-4 sm:px-6 py-24 border-t border-line bg-bg-subtle">
+          <div className="mx-auto max-w-[1200px]">
+            <div className="max-w-[680px]">
+              <Eyebrow>What Vidya does</Eyebrow>
+              <h2 className="mt-5 font-display text-[40px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-balance">
+                A patient tutor for every classroom in India
+              </h2>
+            </div>
+
+            <div className="mt-14 grid gap-5 md:grid-cols-2">
+              {[
+                {
+                  n: '01',
+                  icon: LanguagesIcon,
+                  title: 'Answers in your own script',
+                  body: 'Ask in Tamil and the answer comes back in Tamil, not translated English. Vidya keeps your language and script all the way through the explanation.',
+                },
+                {
+                  n: '02',
+                  icon: Sigma,
+                  title: 'Shows the working, not just the answer',
+                  body: 'Step-by-step solutions with properly typeset formulas, graphs you can zoom into, and reference diagrams for the topic you are studying.',
+                },
+                {
+                  n: '03',
+                  icon: BookOpenCheck,
+                  title: 'Follows the NCERT syllabus',
+                  body: 'Tuned on NCERT-style questions for Classes 6–12. Switch between Learn, Practice and Revise, and pitch answers at school, JEE/NEET or advanced level.',
+                },
+                {
+                  n: '04',
+                  icon: Timer,
+                  title: 'Focus Lab between chapters',
+                  body: 'Sixty-second warm-ups in mental maths, number patterns, memory, science facts and logic. A quick reset before you get back to studying.',
+                },
+              ].map(({ n, icon: Icon, title, body }) => (
+                <article key={n} className="rounded-3xl border border-line bg-surface p-7 sm:p-9 shadow-card flex flex-col gap-6">
+                  <div className="flex items-center justify-between">
+                    <span className="w-11 h-11 rounded-2xl bg-saffron-soft text-saffron-ink inline-flex items-center justify-center">
+                      <Icon className="w-5 h-5" />
+                    </span>
+                    <span className="font-mono text-[13px] text-muted">{n}</span>
+                  </div>
+                  <div>
+                    <h3 className="text-[22px] font-medium tracking-[-0.01em] text-ink">{title}</h3>
+                    <p className="mt-3 text-[16px] leading-relaxed text-ink-2">{body}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ───────────── Languages ───────────── */}
+        <section id="languages" className="px-4 sm:px-6 py-24 scroll-mt-16">
+          <div className="mx-auto max-w-[1200px]">
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-end">
+              <div>
+                <Eyebrow>Languages</Eyebrow>
+                <h2 className="mt-5 font-display text-[40px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-balance">
+                  {LANGUAGES.length} languages. {SCRIPT_COUNT} scripts. One tutor.
+                </h2>
+              </div>
+              <p className="text-[17px] leading-relaxed text-ink-2 max-w-[520px]">
+                Most students in India think in one language and are taught in another. Vidya meets them where they
+                are, from Devanagari to Tamil, Bengali to Gurmukhi.
+              </p>
+            </div>
+
+            <ul className="mt-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              {LANGUAGES.map((l) => (
+                <li key={l.name}>
+                  <Link
+                    href={`/playground?lang=${l.name}`}
+                    className="group h-full flex flex-col justify-between gap-6 rounded-3xl border border-line bg-surface p-5 sm:p-6 hover:border-line-strong hover:shadow-card transition-all"
+                  >
+                    <span lang={l.bcp47} className="font-display text-[34px] sm:text-[40px] leading-none text-ink">
+                      {l.native}
+                    </span>
+                    <span className="flex items-center justify-between text-[14px] text-muted">
+                      <span>
+                        {l.name} · {l.script}
+                      </span>
+                      <ArrowRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+              <li className="rounded-3xl border border-dashed border-line-strong p-5 sm:p-6 flex flex-col justify-between gap-6">
+                <span lang="ur" className="font-display text-[34px] sm:text-[40px] leading-none text-muted">اردو</span>
+                <span className="text-[14px] text-muted">Urdu · in evaluation</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        {/* ───────────── Benchmark ───────────── */}
+        <section id="benchmark" className="px-4 sm:px-6 py-24 border-t border-line bg-bg-subtle scroll-mt-16">
+          <div className="mx-auto max-w-[1200px] grid gap-14 lg:grid-cols-[1fr_1.15fr]">
+            <div>
+              <Eyebrow>Benchmark</Eyebrow>
+              <h2 className="mt-5 font-display text-[40px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-balance">
+                Measured, not just claimed
+              </h2>
+              <p className="mt-6 text-[17px] leading-relaxed text-ink-2 max-w-[520px]">
+                We tested Vidya 1.7B on 64 NCERT-style STEM questions across 8 writing systems. It is our own internal
+                benchmark, so we publish the method, the failures and sample outputs in full. Maths reasoning is where a
+                small model struggles most, and the numbers show it.
+              </p>
+              <div className="mt-10 flex items-end gap-4">
+                <span className="font-display text-[88px] leading-none tracking-[-0.03em] text-ink">93.3%</span>
+                <span className="pb-3 text-[15px] text-muted leading-snug">
+                  overall accuracy
+                  <br />
+                  64 questions · v1.0
+                </span>
+              </div>
+              <a
+                href={LINKS.benchmark}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-1.5 text-[16px] text-indigo hover:underline underline-offset-4"
+              >
+                Read the full benchmark report
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="rounded-3xl border border-line bg-surface p-7 shadow-card">
+                <h3 className="flex items-center gap-2 text-[15px] font-medium text-ink mb-6">
+                  <LineChart className="w-4 h-4 text-saffron" /> By subject
+                </h3>
+                <div className="flex flex-col gap-5">
+                  {SUBJECT_SCORES.map((s) => (
+                    <ScoreBar key={s.label} {...s} />
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-3xl border border-line bg-surface p-7 shadow-card">
+                <h3 className="flex items-center gap-2 text-[15px] font-medium text-ink mb-6">
+                  <LanguagesIcon className="w-4 h-4 text-saffron" /> By language
+                </h3>
+                <div className="flex flex-col gap-5">
+                  {LANGUAGE_SCORES.map((s) => (
+                    <ScoreBar key={s.label} {...s} />
                   ))}
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ────────────────────────────────────────────────────────
-          SECTION 5: CTA (BOTTOM FOLD)
-          ──────────────────────────────────────────────────────── */}
-      <section className="relative w-full py-24 px-4 sm:px-[70px] bg-black border-t border-neutral-900 text-center">
-        <div className="max-w-[700px] mx-auto">
-          <div className="text-[9px] font-black uppercase tracking-[0.4em] text-blue-500 mb-3">
-            05 / INITIALIZE INTERACTION
+        {/* ───────────── Open source ───────────── */}
+        <section id="open-source" className="px-4 sm:px-6 py-24 scroll-mt-16">
+          <div className="mx-auto max-w-[1200px]">
+            <div className="max-w-[720px]">
+              <Eyebrow>Open source</Eyebrow>
+              <h2 className="mt-5 font-display text-[40px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-balance">
+                Small enough to run anywhere. Open for everyone.
+              </h2>
+            </div>
+
+            <div className="mt-14 grid gap-5 lg:grid-cols-3">
+              {[
+                {
+                  icon: HuggingFaceIcon,
+                  title: 'Open weights, MIT licence',
+                  body: 'The model, the code and the benchmark are all public. Schools, researchers and builders can inspect, adapt and deploy Vidya freely.',
+                },
+                {
+                  icon: Cpu,
+                  title: 'Runs on an ordinary laptop',
+                  body: 'At 1.7B parameters, the quantised model is about 1.1 GB. It runs offline with Ollama, which matters wherever internet is patchy.',
+                },
+                {
+                  icon: Lock,
+                  title: 'No account, no profile',
+                  body: 'Start learning without signing up. Your conversation is saved only in your own browser, and you can clear it any time.',
+                },
+              ].map(({ icon: Icon, title, body }) => (
+                <article key={title} className="rounded-3xl border border-line bg-surface p-7 shadow-card">
+                  <span className="w-11 h-11 rounded-2xl bg-bg-subtle border border-line inline-flex items-center justify-center text-ink">
+                    <Icon className="w-5 h-5" />
+                  </span>
+                  <h3 className="mt-6 text-[20px] font-medium tracking-[-0.01em]">{title}</h3>
+                  <p className="mt-3 text-[16px] leading-relaxed text-ink-2">{body}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-5 rounded-3xl bg-[#14152b] text-[#e9e7f2] p-6 sm:p-8 font-mono text-[13px] sm:text-[14px] leading-7 overflow-x-auto shadow-float">
+              <p className="text-[#8e90ad]"># Run Vidya offline, using the GGUF and Modelfile from the repo</p>
+              <p>
+                <span className="text-[#ff9a55]">$</span> ollama create vidya -f Modelfile
+              </p>
+              <p>
+                <span className="text-[#ff9a55]">$</span> ollama run vidya{' '}
+                <span className="text-[#8fe3d6]">&quot;प्रकाश संश्लेषण क्या है?&quot;</span>
+              </p>
+            </div>
           </div>
-          <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
-            Ready to Learn Deeper?
-          </h2>
-          <p className="text-xs sm:text-sm text-neutral-400 mb-8 max-w-[480px] mx-auto leading-relaxed">
-            Enter the minimalist Vidya AI Playground or take a 60-second mental reset in Focus Lab.
-          </p>
+        </section>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/playground"
-              className="px-8 py-4 rounded-full bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-neutral-200 transition-all flex items-center gap-2 shadow-xl"
-            >
-              <span>Enter Playground</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-
-            <Link
-              href="/focus"
-              className="px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm uppercase tracking-wider border border-white/15 transition-all flex items-center gap-2"
-            >
-              <Sparkles className="w-4 h-4 text-purple-400" />
-              <span>Launch Focus Lab</span>
-            </Link>
+        {/* ───────────── Creator ───────────── */}
+        <section className="px-4 sm:px-6 pb-24">
+          <div className="mx-auto max-w-[1200px] rounded-3xl border border-line bg-surface p-7 sm:p-10 shadow-card grid gap-8 md:grid-cols-[auto_1fr_auto] md:items-center">
+            <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-saffron to-indigo text-white font-display text-[34px] flex items-center justify-center">
+              VJ
+            </div>
+            <div>
+              <p className="text-[13px] uppercase tracking-[0.14em] text-muted">Built by</p>
+              <h2 className="mt-1 text-[24px] font-medium tracking-[-0.01em]">Vedant Jadhav</h2>
+              <p className="mt-2 text-[16px] leading-relaxed text-ink-2 max-w-[640px]">
+                Machine learning engineer working on multilingual and domain-specific language models. B.Tech in AI
+                &amp; ML, Pimpri Chinchwad University, Pune. Vidya is his effort to make good tutoring available to
+                every Indian student, in their own language.
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <a
+                href={LINKS.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 h-11 px-4 rounded-full border border-line-strong text-[15px] hover:border-ink-2"
+              >
+                <GitHubIcon /> GitHub
+              </a>
+              <a
+                href={LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 h-11 px-4 rounded-full border border-line-strong text-[15px] hover:border-ink-2"
+              >
+                <LinkedInIcon /> LinkedIn
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ────────────────────────────────────────────────────────
-          FOOTER
-          ──────────────────────────────────────────────────────── */}
-      <footer className="w-full py-8 border-t border-neutral-900 px-4 sm:px-[70px] flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 bg-black z-20 relative select-none gap-4">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-center sm:text-left">
-          <div className="flex items-center gap-2 justify-center sm:justify-start">
-            <div className="w-4 h-4 rounded bg-neutral-800 flex items-center justify-center text-[8px] font-black text-white">V</div>
-            <span>Vidya © 2026. Made with ❤️ for Students &amp; Educators across India 🇮🇳.</span>
+        {/* ───────────── CTA ───────────── */}
+        <section className="px-4 sm:px-6 pb-24">
+          <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[32px] border border-line bg-surface px-6 py-20 text-center">
+            <div className="absolute inset-0 cta-glow opacity-70 pointer-events-none" aria-hidden="true" />
+            <div className="relative flex flex-col items-center">
+              <Brain className="w-7 h-7 text-saffron" />
+              <h2 className="mt-5 font-display text-[40px] sm:text-[60px] leading-[1.04] tracking-[-0.02em] max-w-[760px] text-balance">
+                Your next doubt, answered in your language
+              </h2>
+              <p className="mt-5 text-[17px] text-ink-2 max-w-[520px]">
+                Free to use. No sign-up. Ask your first question in under ten seconds.
+              </p>
+              <div className="mt-9 flex flex-col sm:flex-row gap-3">
+                <Link
+                  href="/playground"
+                  className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-btn text-btn-ink text-[16px] font-medium hover:bg-btn-hover transition-colors"
+                >
+                  Open the playground
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/focus"
+                  className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full border border-line-strong bg-surface text-[16px] hover:border-ink-2 transition-colors"
+                >
+                  Try Focus Lab
+                </Link>
+              </div>
+            </div>
           </div>
-          <span className="hidden sm:inline text-neutral-600">•</span>
-          <span className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider">Developed by Vedant Jadhav</span>
-        </div>
-        <div className="flex items-center gap-4 sm:gap-6 flex-wrap justify-center">
-          <a href="https://vidya-edu.vercel.app/" className="hover:text-white transition-colors font-bold">Try Live →</a>
-          <a href="https://huggingface.co/vedantjadhav701/edu-qwen-1.7b-merged" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Model Card</a>
-          <a href="https://github.com/VedantJadhav701/vidya-educational-llm" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">GitHub</a>
-        </div>
-      </footer>
+        </section>
+      </main>
 
-    </main>
+      <SiteFooter />
+    </div>
   );
 }
-
