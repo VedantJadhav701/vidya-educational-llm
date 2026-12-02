@@ -8,7 +8,7 @@ echo "Vidya evaluation status  ($(date -u '+%Y-%m-%d %H:%M UTC'))"
 echo "=================================================================="
 
 # A failed step is only shown if it has not since been re-run successfully.
-LINES=$(cat "$SCR"/full-run.log "$SCR"/p1-vidya.log "$SCR"/p2-qwen3.log 2>/dev/null | grep -E '^\[(done|fail)\]')
+LINES=$(cat "$SCR"/full-run.log "$SCR"/p1-vidya.log "$SCR"/p2-qwen3.log "$SCR"/q4-baselines.log 2>/dev/null | grep -E '^\[(done|fail)\]')
 echo
 echo "Finished steps:"
 echo "$LINES" | grep '^\[done\]' | sed 's/^/  /'

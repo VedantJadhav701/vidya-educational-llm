@@ -24,6 +24,7 @@ HEADLINE = {
     "belebele_vidya": "acc",
     "indicparam_vidya": "acc",
     "gsm8k_indic": "exact_match",
+    "milu_vidya": "acc",
 }
 EXTRA = {"gsm8k_indic": ["script_fidelity"]}
 

@@ -68,6 +68,28 @@ models:
     chat: true
     model_args: "enable_thinking=False"
 
+  # --- 4B base-model bake-off candidates (research/MODEL_PLAN.md, section 3) ---
+  - name: qwen3.5-4b
+    hf: Qwen/Qwen3.5-4B
+    role: candidate
+    chat: true
+    model_args: "enable_thinking=False"
+
+  - name: gemma-4-e4b-it
+    hf: google/gemma-4-E4B-it
+    role: candidate
+    chat: true
+
+  - name: qwen3-4b-instruct-2507
+    hf: Qwen/Qwen3-4B-Instruct-2507
+    role: candidate
+    chat: true
+
+  - name: gemma-3-4b-it
+    hf: google/gemma-3-4b-it
+    role: candidate
+    chat: true
+
 # Task suites. Multiple-choice suites are scored by log-likelihood (no chat template),
 # so base and chat models are compared on equal terms. Generative suites need a chat model.
 suites:
