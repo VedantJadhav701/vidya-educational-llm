@@ -24,3 +24,11 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Training data (large, private)
+/data/
+
+# Evaluation outputs (large; published selectively)
+/research/evaluation/results/
+__pycache__/
+.pytest_cache/
