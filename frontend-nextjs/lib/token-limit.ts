@@ -1,127 +1,119 @@
-import { ChatMessage, SessionStats } from './types';
+// Token estimation and per-client rate limiting for /api/chat.
 
-// Fallback token estimation for Qwen/educational models
-// Isolate token estimation as per Section 18 of frontend_plan.md
+/** Rough token estimate for Qwen-style BPE. Indic scripts split into many more tokens per word. */
 export function estimateTokens(text: string, isIndic: boolean = false): number {
-  if (!text) return 0;
-  
-  // Clean whitespace
-  const cleanText = text.trim();
+  const cleanText = text?.trim();
   if (!cleanText) return 0;
 
-  // Basic estimation:
-  // English words average ~1.3 tokens.
-  // Indic languages average ~3.5 tokens per word (or 1.2 tokens per character due to byte-level BPE)
-  if (isIndic || containsIndicCharacters(cleanText)) {
-    // Each non-ASCII character represents an Indic character which is heavily split in BPE
+  if (isIndic || /[ऀ-෿]/.test(cleanText)) {
     const nonAsciiCount = (cleanText.match(/[^\x00-\x7F]/g) || []).length;
-    const asciiText = cleanText.replace(/[^\x00-\x7F]/g, '');
-    const asciiWordCount = asciiText.split(/\s+/).filter(Boolean).length;
-    
+    const asciiWordCount = cleanText.replace(/[^\x00-\x7F]/g, '').split(/\s+/).filter(Boolean).length;
     return Math.ceil(asciiWordCount * 1.3 + nonAsciiCount * 1.5);
-  } else {
-    const wordCount = cleanText.split(/\s+/).filter(Boolean).length;
-    const charCount = cleanText.length;
-    // Weighted average between word count and character count to handle punctuation/special symbols
-    return Math.max(Math.ceil(wordCount * 1.35), Math.ceil(charCount / 3.8));
   }
+
+  const wordCount = cleanText.split(/\s+/).filter(Boolean).length;
+  return Math.max(Math.ceil(wordCount * 1.35), Math.ceil(cleanText.length / 3.8));
 }
 
-function containsIndicCharacters(text: string): boolean {
-  // Regex range for Devanagari, Bengali, Gurmukhi, Gujarati, Oriya, Tamil, Telugu, Kannada, Malayalam, Sinhala scripts
-  return /[\u0900-\u0DFF]/.test(text);
-}
-
-// In-Memory Usage Store for Local Development (Section 19 of frontend_plan.md)
-// In production (e.g. Vercel), this would use Redis/Upstash.
-interface UserUsage {
-  sessionId: string;
-  requestCount: number;
-  inputTokens: number;
-  outputTokens: number;
-  totalTokens: number;
-  windowStart: number;
-  windowEnd: number;
-}
-
-const memoryStore = new Map<string, UserUsage>();
-
-// Rate Limit Configuration tuned for ZeroGPU Free Tier (5 min/day = ~300s GPU)
-// Each 1536-token generation takes ~15-25s GPU time → ~12-20 total queries/day across all users
-// Per-session limits prevent a single user from exhausting the entire daily budget
-const WINDOW_DURATION_MS = 60 * 60 * 1000; // 1 hour window
-const MAX_REQUESTS_PER_WINDOW = Number(process.env.VIDYA_MAX_REQUESTS_PER_WINDOW) || 8;
-const MAX_TOTAL_TOKENS_PER_WINDOW = Number(process.env.VIDYA_MAX_TOTAL_TOKENS_PER_WINDOW) || 6000;
+// Limits sized for the ZeroGPU free tier: a handful of answers per client per hour.
+const WINDOW_SECONDS = 60 * 60;
+const MAX_REQUESTS = Number(process.env.VIDYA_MAX_REQUESTS_PER_WINDOW) || 8;
+const MAX_TOKENS = Number(process.env.VIDYA_MAX_TOTAL_TOKENS_PER_WINDOW) || 6000;
 
 export interface RateLimitResult {
   allowed: boolean;
-  reason?: string;
-  remainingRequests?: number;
-  resetTime?: number;
+  retryAfterSeconds?: number;
 }
 
-export class UsageStore {
-  static getUsage(sessionId: string): UserUsage {
-    const now = Date.now();
-    let usage = memoryStore.get(sessionId);
+interface Store {
+  /** Adds `by` to a counter that expires WINDOW_SECONDS after its first write; returns the new value. */
+  incr(key: string, by: number): Promise<number>;
+  get(key: string): Promise<number>;
+}
 
-    if (!usage || now > usage.windowEnd) {
-      usage = {
-        sessionId,
-        requestCount: 0,
-        inputTokens: 0,
-        outputTokens: 0,
-        totalTokens: 0,
-        windowStart: now,
-        windowEnd: now + WINDOW_DURATION_MS,
-      };
-      memoryStore.set(sessionId, usage);
+/**
+ * Shared store via Upstash Redis REST, used when UPSTASH_REDIS_REST_URL/TOKEN are set.
+ * Serverless instances do not share memory, so this is the only store that
+ * enforces limits reliably in production.
+ */
+function upstashStore(url: string, token: string): Store {
+  const call = async (commands: (string | number)[][]) => {
+    const res = await fetch(`${url}/pipeline`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(commands),
+      cache: 'no-store',
+    });
+    if (!res.ok) throw new Error(`Upstash ${res.status}`);
+    return (await res.json()) as { result: unknown }[];
+  };
+  return {
+    async incr(key, by) {
+      const [r] = await call([
+        ['INCRBY', key, by],
+        ['EXPIRE', key, WINDOW_SECONDS, 'NX'],
+      ]);
+      return Number(r.result) || 0;
+    },
+    async get(key) {
+      const [r] = await call([['GET', key]]);
+      return Number(r.result) || 0;
+    },
+  };
+}
+
+/** Per-instance fallback for local development and single-server hosting. */
+function memoryStore(): Store {
+  const counters = new Map<string, { value: number; expiresAt: number }>();
+  const live = (key: string) => {
+    const c = counters.get(key);
+    if (c && c.expiresAt > Date.now()) return c;
+    counters.delete(key);
+    return undefined;
+  };
+  return {
+    async incr(key, by) {
+      const c = live(key) ?? { value: 0, expiresAt: Date.now() + WINDOW_SECONDS * 1000 };
+      c.value += by;
+      counters.set(key, c);
+      return c.value;
+    },
+    async get(key) {
+      return live(key)?.value ?? 0;
+    },
+  };
+}
+
+const store: Store =
+  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
+    ? upstashStore(process.env.UPSTASH_REDIS_REST_URL, process.env.UPSTASH_REDIS_REST_TOKEN)
+    : memoryStore();
+
+/**
+ * Counts this request against the client's hourly budget and says whether it may proceed.
+ * Every attempt counts, so dropping cookies or retrying in a loop does not reset anything.
+ */
+export async function consumeRequest(clientKey: string, inputTokens: number): Promise<RateLimitResult> {
+  try {
+    const [requests, tokens] = await Promise.all([
+      store.incr(`vidya:req:${clientKey}`, 1),
+      store.get(`vidya:tok:${clientKey}`),
+    ]);
+    if (requests > MAX_REQUESTS || tokens + inputTokens > MAX_TOKENS) {
+      return { allowed: false, retryAfterSeconds: WINDOW_SECONDS };
     }
-
-    return usage;
+    return { allowed: true };
+  } catch (err) {
+    // If the limiter itself is down, serve the student rather than fail closed.
+    console.error('Rate limiter unavailable:', err);
+    return { allowed: true };
   }
+}
 
-  static checkRateLimit(sessionId: string, currentInputTokens: number): RateLimitResult {
-    const usage = this.getUsage(sessionId);
-    const now = Date.now();
-
-    // Check request count
-    if (usage.requestCount >= MAX_REQUESTS_PER_WINDOW) {
-      return {
-        allowed: false,
-        reason: 'Vidya is temporarily unavailable for this session. Please try again later.',
-        resetTime: usage.windowEnd,
-      };
-    }
-
-    // Check token limits
-    if (usage.totalTokens + currentInputTokens > MAX_TOTAL_TOKENS_PER_WINDOW) {
-      return {
-        allowed: false,
-        reason: 'Vidya is temporarily unavailable for this session. Please try again later.',
-        resetTime: usage.windowEnd,
-      };
-    }
-
-    return {
-      allowed: true,
-      remainingRequests: MAX_REQUESTS_PER_WINDOW - usage.requestCount,
-      resetTime: usage.windowEnd,
-    };
-  }
-
-  static incrementUsage(
-    sessionId: string,
-    inputTokens: number,
-    outputTokens: number
-  ): UserUsage {
-    const usage = this.getUsage(sessionId);
-    usage.requestCount += 1;
-    usage.inputTokens += inputTokens;
-    usage.outputTokens += outputTokens;
-    usage.totalTokens += (inputTokens + outputTokens);
-    
-    memoryStore.set(sessionId, usage);
-    return usage;
+export async function recordTokens(clientKey: string, tokens: number): Promise<void> {
+  try {
+    await store.incr(`vidya:tok:${clientKey}`, tokens);
+  } catch (err) {
+    console.error('Rate limiter unavailable:', err);
   }
 }
