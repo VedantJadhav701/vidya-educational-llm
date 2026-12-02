@@ -1,133 +1,116 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sendMessage } from '@/lib/vidya';
-import { estimateTokens, UsageStore } from '@/lib/token-limit';
+import { consumeRequest, estimateTokens, recordTokens } from '@/lib/token-limit';
 import { ChatMessage } from '@/lib/types';
 
-// Initialize global stats store
-if (!(global as any).statsStore) {
-  (global as any).statsStore = {
-    totalQuestions: 1420,
-    activeSessions: new Map<string, number>(),
-  };
+const MAX_MESSAGE_CHARS = 4000;
+const MAX_HISTORY_CHARS_PER_MESSAGE = 6000;
+
+type ErrorCode = 'bad_request' | 'too_long' | 'rate_limited' | 'quota' | 'waking' | 'unavailable';
+
+const ERRORS: Record<ErrorCode, { status: number; message: string }> = {
+  bad_request: { status: 400, message: 'That request could not be read. Please try again.' },
+  too_long: { status: 413, message: 'This conversation is too long for Vidya. Start a new chat to continue.' },
+  rate_limited: {
+    status: 429,
+    message: 'You have reached the hourly question limit for this free demo. Please try again in an hour.',
+  },
+  quota: {
+    status: 429,
+    message: "Vidya's free GPU time for today is used up. Please try again later.",
+  },
+  waking: {
+    status: 503,
+    message: 'Vidya is waking up after a rest. This takes up to a minute. Please try again shortly.',
+  },
+  unavailable: { status: 503, message: 'Vidya is temporarily unavailable. Please try again in a moment.' },
+};
+
+function fail(code: ErrorCode, headers?: Record<string, string>) {
+  const { status, message } = ERRORS[code];
+  return NextResponse.json({ error: message, code }, { status, headers });
+}
+
+/** Identify the client for rate limiting. On Vercel, x-forwarded-for is set by the platform. */
+function clientKey(request: NextRequest): string {
+  const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+  const ip = forwarded || request.headers.get('x-real-ip') || '';
+  if (ip) return `ip:${ip}`;
+  return `sid:${request.cookies.get('vidya_session_id')?.value || 'anonymous'}`;
+}
+
+/** Keep only well-formed user/assistant turns; the client cannot inject system prompts. */
+function sanitizeHistory(raw: unknown): ChatMessage[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter(
+      (m): m is ChatMessage =>
+        !!m &&
+        typeof m === 'object' &&
+        (m.role === 'user' || m.role === 'assistant') &&
+        typeof m.content === 'string' &&
+        m.content.trim().length > 0
+    )
+    .map((m) => ({
+      id: String(m.id ?? ''),
+      role: m.role,
+      content: m.content.slice(0, MAX_HISTORY_CHARS_PER_MESSAGE),
+      timestamp: Number(m.timestamp) || 0,
+    }));
 }
 
 export async function POST(request: NextRequest) {
+  let body: { message?: unknown; history?: unknown };
   try {
-    const body = await request.json();
-    const { message, history, language, subject } = body;
+    body = await request.json();
+  } catch {
+    return fail('bad_request');
+  }
 
-    // 1. Validate request parameters
-    if (typeof message !== 'string' || !message.trim()) {
-      return NextResponse.json(
-        { error: 'Invalid or empty message provided.' },
-        { status: 400 }
-      );
-    }
+  const message = typeof body.message === 'string' ? body.message.trim() : '';
+  if (!message) return fail('bad_request');
+  if (message.length > MAX_MESSAGE_CHARS) return fail('too_long');
 
-    const validatedHistory: ChatMessage[] = Array.isArray(history) ? history : [];
-    
-    // Trim history to MAX_HISTORY_MESSAGES to stay within context windows (Section 21 of plan)
-    const maxHistoryMessages = Number(process.env.MAX_HISTORY_MESSAGES) || 20;
-    const trimmedHistory = validatedHistory.slice(-maxHistoryMessages);
+  const maxHistoryMessages = Number(process.env.MAX_HISTORY_MESSAGES) || 20;
+  const history = sanitizeHistory(body.history).slice(-maxHistoryMessages);
 
-    // 2. Identify session for anonymous usage tracking (Section 17 of plan)
-    // Try to get session id from cookie, otherwise create one
-    let sessionId = request.cookies.get('vidya_session_id')?.value;
-    let isNewSession = false;
-    
-    if (!sessionId) {
-      sessionId = crypto.randomUUID();
-      isNewSession = true;
-    }
+  const inputTokens = estimateTokens(`${message}\n${history.map((m) => `${m.role}: ${m.content}`).join('\n')}`);
+  const maxInputTokens = Number(process.env.VIDYA_MAX_INPUT_TOKENS) || 4096;
+  if (inputTokens > maxInputTokens) return fail('too_long');
 
-    // 3. Estimate input tokens (Section 18 of plan)
-    // We combine prompt, history, and system instructions for a truer context estimation
-    const isIndic = language && language !== 'Auto' && language !== 'English';
-    const historyString = trimmedHistory.map(m => `${m.role}: ${m.content}`).join('\n');
-    const inputPromptEstimate = message + '\n' + historyString;
-    const inputTokens = estimateTokens(inputPromptEstimate, isIndic);
+  const key = clientKey(request);
+  const limit = await consumeRequest(key, inputTokens);
+  if (!limit.allowed) {
+    return fail('rate_limited', { 'Retry-After': String(limit.retryAfterSeconds ?? 3600) });
+  }
 
-    // 4. Validate request size limits (Section 29 of plan)
-    const maxInputTokens = Number(process.env.VIDYA_MAX_INPUT_TOKENS) || 4096;
-    if (inputTokens > maxInputTokens) {
-      return NextResponse.json(
-        { error: 'Your question or chat history is too long. Please start a new chat.' },
-        { status: 400 }
-      );
-    }
+  try {
+    const answer = await sendMessage(message, history);
+    const outputTokens = estimateTokens(answer);
+    await recordTokens(key, inputTokens + outputTokens);
 
-    // 5. Enforce Rate Limits server-side (Section 16, 17 of plan)
-    const limitCheck = UsageStore.checkRateLimit(sessionId, inputTokens);
-    if (!limitCheck.allowed) {
-      return NextResponse.json(
-        { error: limitCheck.reason || 'Vidya is temporarily unavailable for this session. Please try again later.' },
-        { status: 429 }
-      );
-    }
-
-    // Increment global stats
-    const statsStore = (global as any).statsStore;
-    if (statsStore) {
-      statsStore.totalQuestions += 1;
-      if (sessionId) {
-        statsStore.activeSessions.set(sessionId, Date.now());
-      }
-    }
-
-    // 6. Call Hugging Face Space backend (Section 14 of plan)
-    // The client calls sendMessage which utilizes the Gradio connected SDK.
-    // If the HF Space is asleep/error, this function handles retries and throws appropriate errors.
-    const answer = await sendMessage(message, trimmedHistory);
-
-    // 7. Estimate output tokens and increment usage
-    const outputTokens = estimateTokens(answer, isIndic);
-    UsageStore.incrementUsage(sessionId, inputTokens, outputTokens);
-
-    // 8. Construct response (Section 15 of plan)
     const response = NextResponse.json({
       answer,
-      usage: {
-        inputTokens,
-        outputTokens,
-        totalTokens: inputTokens + outputTokens,
-      },
+      usage: { inputTokens, outputTokens, totalTokens: inputTokens + outputTokens },
     });
 
-    // Set cookie if it's a new session
-    if (isNewSession) {
-      response.cookies.set('vidya_session_id', sessionId, {
+    if (!request.cookies.get('vidya_session_id')) {
+      response.cookies.set('vidya_session_id', crypto.randomUUID(), {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
-        maxAge: 60 * 60 * 24 * 7, // 1 week
+        maxAge: 60 * 60 * 24 * 7,
       });
     }
-
     return response;
   } catch (error: unknown) {
-    console.error('Chat API Route Error:', error);
-    const errMsg = (error as Error)?.message || '';
+    // Full details stay in server logs; the student only sees a friendly message.
+    const detail = (error as Error)?.message || String(error);
+    console.error('Chat backend error:', detail);
 
-    // Map errors to user-friendly messages, hiding stack traces & secrets (Section 20 & 24 of plan)
-    let userMessage = 'Vidya is temporarily unavailable. Please try again in a moment.';
-    let status = 500;
-
-    if (errMsg.includes('quota') || errMsg.includes('limit') || errMsg.includes('429')) {
-      userMessage = "Vidya's free GPU quota has been reached. Please try again later. (HF Details: " + errMsg + ")";
-      status = 429;
-    } else if (
-      errMsg.includes('sleeping') || 
-      errMsg.includes('waking') || 
-      errMsg.includes('503') ||
-      errMsg.includes('starting up') ||
-      errMsg.includes('first request')
-    ) {
-      userMessage = 'Vidya is starting up. This may take a minute on the first request — please try again shortly! (HF Details: ' + errMsg + ')';
-      status = 503;
-    } else {
-      userMessage = 'Vidya error: ' + errMsg;
-    }
-
-    return NextResponse.json({ error: userMessage }, { status });
+    const lower = detail.toLowerCase();
+    if (lower.includes('quota') || lower.includes('exceeded') || lower.includes('429')) return fail('quota');
+    if (/sleeping|waking|starting|building|paused|503/.test(lower)) return fail('waking');
+    return fail('unavailable');
   }
 }
