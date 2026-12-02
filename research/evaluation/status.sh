@@ -41,3 +41,7 @@ fi
 
 echo
 echo "GPU: $(rocm-smi --showuse 2>/dev/null | grep -oE 'GPU use \(%\): [0-9]+' | head -1)"
+
+echo
+echo "Overnight training pipeline (latest):"
+tail -6 /mnt/scratch/night.log 2>/dev/null | sed "s/^/  /"
