@@ -1,0 +1,80 @@
+# Models evaluated in the Vidya technical report.
+# role: subject   = the model being reported
+#       base      = the model Vidya was fine-tuned from (the key comparison)
+#       baseline  = comparable small models
+#       reference = a larger model shown as a ceiling, not a competitor
+# chat: true  -> generative tasks use the model's chat template
+#       false -> base model; reported on multiple-choice tasks only
+# Gated models (Gemma, Llama, MILU) need HF_TOKEN with the licence accepted on huggingface.co.
+
+models:
+  - name: vidya-1.7b
+    hf: vedantjadhav701/edu-qwen-1.7b-merged
+    role: subject
+    chat: true
+    model_args: "enable_thinking=False"
+
+  - name: qwen3-1.7b
+    hf: Qwen/Qwen3-1.7B
+    role: base
+    chat: true
+    model_args: "enable_thinking=False"
+
+  - name: qwen3-1.7b-base
+    hf: Qwen/Qwen3-1.7B-Base
+    role: base
+    chat: false
+
+  - name: sarvam-1
+    hf: sarvamai/sarvam-1
+    role: baseline
+    chat: false
+
+  - name: param-1-2.9b-instruct
+    hf: bharatgenai/Param-1-2.9B-Instruct
+    role: baseline
+    chat: true
+    trust_remote_code: true
+    backend: hf   # custom architecture; fall back to transformers if vLLM cannot load it
+
+  - name: gemma-3-1b-it
+    hf: google/gemma-3-1b-it
+    role: baseline
+    chat: true
+
+  - name: gemma-2-2b-it
+    hf: google/gemma-2-2b-it
+    role: baseline
+    chat: true
+
+  - name: llama-3.2-1b-instruct
+    hf: meta-llama/Llama-3.2-1B-Instruct
+    role: baseline
+    chat: true
+
+  - name: llama-3.2-3b-instruct
+    hf: meta-llama/Llama-3.2-3B-Instruct
+    role: baseline
+    chat: true
+
+  - name: qwen2.5-1.5b-instruct
+    hf: Qwen/Qwen2.5-1.5B-Instruct
+    role: baseline
+    chat: true
+
+  - name: qwen3-8b
+    hf: Qwen/Qwen3-8B
+    role: reference
+    chat: true
+    model_args: "enable_thinking=False"
+
+# Task suites. Multiple-choice suites are scored by log-likelihood (no chat template),
+# so base and chat models are compared on equal terms. Generative suites need a chat model.
+suites:
+  mcq:
+    tasks: [arc_challenge_indic, mmlu_indic, belebele_vidya, indicparam_vidya]
+    chat_template: false
+  gen:
+    tasks: [gsm8k_indic]
+    chat_template: true
+    chat_only: true
