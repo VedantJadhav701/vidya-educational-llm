@@ -96,6 +96,21 @@ to the minimum that preserves accuracy; we will measure accuracy vs trace length
 Gate between stages: a stage is kept only if it improves the dev set without regressing any
 guard benchmark.
 
+## 5b. How leading ~4B models are actually built
+
+| Model | What drives its scores | What we adopt |
+|---|---|---|
+| Qwen3 (0.6B–14B) | Strong-to-weak distillation: first train on a large teacher's responses (off-policy), then on-policy logit distillation (student generates, matches teacher logits). Reported to beat RL at a fraction of the compute. | Tonight's SFT on Gemma 4 31B outputs is phase 1. **Round 2: on-policy distillation from Gemma 4 31B.** |
+| Gemma 3 / 4 | Logit distillation from a larger Gemma in pre- and post-training; RL; model merging. Gemma3-4B-IT is competitive with Gemma2-27B-IT. | Prefer the Gemma 4 student when scores are close (shared tokenizer with the teacher enables logit distillation). |
+| SmolLM3 (3B) | Reasoning mid-training, SFT, APO (stabler DPO), then merging the aligned model with an earlier checkpoint. | Merge v2 with its base (alpha 0.5) as an anti-forgetting variant. |
+| Llama-3.1-Minitron 4B | Prune a larger model, then distil. | Not needed: good 4B bases already exist. |
+
+Hyperparameters: a low learning rate is the most reliable protection against forgetting in
+domain SFT (Lin et al., 2025); epochs and batch size are tuned together with it.
+
+Round 2 order: on-policy distillation from Gemma 4 31B on the cleaned prompts → APO/DPO on
+correctness and script fidelity → short RLVR on maths → merge.
+
 ## 6. Evaluation and release
 
 * Same harness as v2 (`research/evaluation`), plus NCERT-v2 and English guard benchmarks.
@@ -130,4 +145,10 @@ Estimates; refined after the first runs.
 * Scaling test-time compute for low-resource languages (Tran et al., 2025): reason in English, answer in target language. https://arxiv.org/abs/2504.02890
 * Long CoT across languages (Barua et al., 2025). https://arxiv.org/abs/2508.14828
 * MMATH (2025): multilingual maths reasoning and language consistency. https://arxiv.org/abs/2505.19126
+* Qwen3 technical report (2025): strong-to-weak distillation for small models. https://arxiv.org/abs/2505.09388
+* Gemma 3 technical report (2025): logit distillation, post-training recipe. https://arxiv.org/abs/2503.19786
+* SmolLM3 (Hugging Face, 2025): SFT, APO and model merging at 3B. https://huggingface.co/blog/smollm3
+* Minitron (NVIDIA, 2024): pruning and distillation to 4B. https://arxiv.org/abs/2408.11796
+* REOPOLD (2026): on-policy distillation vs RL sample efficiency. https://arxiv.org/abs/2603.11137
+* SFT doesn't always hurt general capabilities (Lin et al., 2025): low LR limits forgetting. https://arxiv.org/abs/2509.20758
 * Indic benchmarks: see `research/related_work.md`.
