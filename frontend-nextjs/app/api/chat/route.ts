@@ -17,7 +17,7 @@ const ERRORS: Record<ErrorCode, { status: number; message: string }> = {
   },
   quota: {
     status: 429,
-    message: "Vidya's free GPU time for today is used up. Please try again later.",
+    message: 'Vidya is very busy right now. Please try again a little later.',
   },
   waking: {
     status: 503,

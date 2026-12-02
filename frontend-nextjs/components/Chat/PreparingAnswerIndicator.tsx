@@ -14,7 +14,7 @@ export default function PreparingAnswerIndicator({ startedAt }: { startedAt: num
 
   const note =
     elapsed >= 15
-      ? 'Vidya runs on shared free GPUs and may be waking up. The first answer can take up to a minute.'
+      ? 'Vidya may be waking up. The first answer of a session can take up to a minute.'
       : elapsed >= 6
         ? 'Working through the steps…'
         : null;
