@@ -11,7 +11,6 @@
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
-\usepackage{placeins}
 % Let floats sit near their text instead of drifting to later pages.
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\dbltopfraction}{0.9}
@@ -20,6 +19,7 @@
 \renewcommand{\dblfloatpagefraction}{0.8}
 \setcounter{topnumber}{3}
 \setcounter{dbltopnumber}{2}
+\usepackage{float}
 \usepackage[hidelinks]{hyperref}
 
 \begin{document}
@@ -526,7 +526,15 @@ languages; (2) preference optimisation and reinforcement learning with verifiabl
 accuracy beyond the base model; (3) a public benchmark of step-by-step NCERT explanations across Indian languages,
 with human evaluation; and (4) quantised variants for low-cost devices used in schools.
 
-\FloatBarrier
+\section*{Availability}
+Model weights (Apache~2.0): \url{https://huggingface.co/vedantjadhav701/Vidya-4B-v1}. Vidya application:
+\url{https://vidya.dpulsai.com}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\clearpage
+\onecolumn
 \appendix
 
 \section{Additional Per-Language Results}
@@ -535,52 +543,45 @@ with human evaluation; and (4) quantised variants for low-cost devices used in s
 Tables~\ref{tab:app-mmlu}--\ref{tab:app-script} give per-language scores for the remaining benchmarks. Bold marks
 the best comparison model; the base model is shown for reference.
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \caption{Per-Language Accuracy (\%) on MMLU-Indic}
 \label{tab:app-mmlu}
 \footnotesize
-\resizebox{0.92\textwidth}{!}{\input{tables/lang_mmlu_indic.tex}}
-\end{table*}
+\resizebox{0.9\textwidth}{!}{\input{tables/lang_mmlu_indic.tex}}
+\end{table}
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \caption{Per-Language Accuracy (\%) on Belebele (Reading Comprehension)}
 \label{tab:app-belebele}
 \footnotesize
-\resizebox{0.92\textwidth}{!}{\input{tables/lang_belebele.tex}}
-\end{table*}
+\resizebox{0.9\textwidth}{!}{\input{tables/lang_belebele.tex}}
+\end{table}
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \caption{Per-Language Length-Normalised Accuracy (\%) on ARC-Challenge-Indic}
 \label{tab:app-arc}
 \footnotesize
-\resizebox{0.92\textwidth}{!}{\input{tables/lang_arc_challenge_indic.tex}}
-\end{table*}
+\resizebox{0.9\textwidth}{!}{\input{tables/lang_arc_challenge_indic.tex}}
+\end{table}
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \caption{Per-Language Accuracy (\%) on IndicParam}
 \label{tab:app-indicparam}
 \footnotesize
-\resizebox{0.92\textwidth}{!}{\input{tables/lang_indicparam.tex}}
-\end{table*}
+\resizebox{0.9\textwidth}{!}{\input{tables/lang_indicparam.tex}}
+\end{table}
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \caption{Per-Language Script Fidelity (\%) on GSM8K-Indic Answers}
 \label{tab:app-script}
 \footnotesize
-\resizebox{0.92\textwidth}{!}{\input{tables/lang_script_script.tex}}
-\end{table*}
+\resizebox{0.9\textwidth}{!}{\input{tables/lang_script_script.tex}}
+\end{table}
 
-\FloatBarrier
-\section*{Availability}
-Model weights (Apache~2.0): \url{https://huggingface.co/vedantjadhav701/Vidya-4B-v1}. Vidya application:
-\url{https://vidya.dpulsai.com}.
-
-\bibliographystyle{IEEEtran}
-\bibliography{references}
 
 \end{document}

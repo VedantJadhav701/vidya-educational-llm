@@ -11,7 +11,6 @@
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
-\usepackage{placeins}
 % Let floats sit near their text instead of drifting to later pages.
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\dbltopfraction}{0.9}
@@ -20,6 +19,7 @@
 \renewcommand{\dblfloatpagefraction}{0.8}
 \setcounter{topnumber}{3}
 \setcounter{dbltopnumber}{2}
+\usepackage{float}
 \usepackage[hidelinks]{hyperref}
 
 \begin{document}
@@ -597,128 +597,6 @@ languages; (2) preference optimisation and reinforcement learning with verifiabl
 accuracy beyond the base model; (3) a public benchmark of step-by-step NCERT explanations across Indian languages,
 with human evaluation; and (4) quantised variants for low-cost devices used in schools.
 
-\FloatBarrier
-\appendix
-
-\section{Additional Per-Language Results}
-\label{app:lang}
-
-Tables~\ref{tab:app-mmlu}--\ref{tab:app-script} give per-language scores for the remaining benchmarks. Bold marks
-the best comparison model; the base model is shown for reference.
-
-\begin{table*}[t]
-\centering
-\caption{Per-Language Accuracy (\%) on MMLU-Indic}
-\label{tab:app-mmlu}
-\footnotesize
-\resizebox{0.92\textwidth}{!}{\begin{tabular}{l rrrrrrr r}
-\toprule
-Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
-\midrule
-English & 67.9 & \textbf{73.1} & 57.2 & 60.5 & 48.9 & 25.8 & 42.7 & 68.3 \\
-Bengali & \textbf{49.8} & 46.6 & 41.9 & 35.2 & 42.2 & 24.0 & 26.7 & 50.7 \\
-Gujarati & \textbf{48.7} & 44.8 & 40.9 & 32.7 & 42.9 & 24.5 & 24.5 & 50.2 \\
-Hindi & \textbf{52.4} & 49.3 & 44.5 & 39.0 & 44.1 & 24.5 & 34.9 & 54.1 \\
-Kannada & \textbf{46.5} & 44.1 & 38.9 & 32.6 & 42.2 & 24.3 & 26.9 & 48.4 \\
-Malayalam & \textbf{47.8} & 43.3 & 38.6 & 31.2 & 41.3 & 24.0 & 26.0 & 48.8 \\
-Marathi & \textbf{49.7} & 44.4 & 41.0 & 35.1 & 43.6 & 24.2 & 28.0 & 50.9 \\
-Punjabi & \textbf{46.5} & 43.9 & 38.3 & 32.5 & 41.2 & 24.5 & 24.3 & 47.9 \\
-Tamil & \textbf{45.5} & 40.9 & 39.5 & 32.5 & 40.3 & 24.7 & 27.0 & 46.7 \\
-Telugu & \textbf{47.7} & 41.7 & 41.1 & 33.2 & 41.9 & 24.7 & 26.6 & 49.7 \\
-\bottomrule
-\end{tabular}}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\caption{Per-Language Accuracy (\%) on Belebele (Reading Comprehension)}
-\label{tab:app-belebele}
-\footnotesize
-\resizebox{0.92\textwidth}{!}{\begin{tabular}{l rrrrrrr r}
-\toprule
-Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
-\midrule
-English & \textbf{91.7} & 89.0 & 80.8 & 84.3 & 67.4 & 28.6 & 53.0 & 92.2 \\
-Bengali & \textbf{76.7} & 69.2 & 61.9 & 49.9 & 56.0 & 23.4 & 26.3 & 79.6 \\
-Gujarati & \textbf{71.9} & 62.3 & 57.6 & 38.4 & 57.6 & 27.7 & 22.1 & 74.6 \\
-Hindi & \textbf{73.4} & 67.9 & 62.9 & 54.7 & 58.9 & 24.1 & 38.8 & 75.3 \\
-Kannada & \textbf{73.1} & 68.7 & 59.1 & 39.6 & 60.1 & 25.9 & 26.3 & 77.1 \\
-Malayalam & \textbf{73.8} & 68.0 & 58.8 & 42.7 & 57.0 & 27.7 & 28.9 & 75.3 \\
-Marathi & \textbf{74.8} & 66.6 & 63.3 & 51.4 & 61.8 & 27.4 & 26.2 & 76.8 \\
-Nepali & \textbf{71.0} & 61.8 & 56.0 & 39.7 & 37.0 & 26.3 & 27.9 & 72.2 \\
-Punjabi & \textbf{73.3} & 66.3 & 54.4 & 42.1 & 55.3 & 25.0 & 23.3 & 75.2 \\
-Tamil & \textbf{72.9} & 63.8 & 61.9 & 43.7 & 58.4 & 27.8 & 27.4 & 75.2 \\
-Telugu & \textbf{68.4} & 61.7 & 59.4 & 39.8 & 53.7 & 27.9 & 29.0 & 69.9 \\
-Urdu & \textbf{74.7} & 66.6 & 60.2 & 48.4 & 26.6 & 21.6 & 25.2 & 76.6 \\
-\bottomrule
-\end{tabular}}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\caption{Per-Language Length-Normalised Accuracy (\%) on ARC-Challenge-Indic}
-\label{tab:app-arc}
-\footnotesize
-\resizebox{0.92\textwidth}{!}{\begin{tabular}{l rrrrrrr r}
-\toprule
-Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
-\midrule
-English & 54.3 & 54.0 & \textbf{56.7} & 45.6 & 50.8 & 41.3 & 45.6 & 56.3 \\
-Bengali & 37.5 & 37.7 & 34.1 & 28.8 & \textbf{38.3} & 30.5 & 25.9 & 38.8 \\
-Gujarati & \textbf{39.6} & 36.2 & 35.7 & 26.6 & 39.3 & 31.6 & 25.2 & 41.0 \\
-Hindi & \textbf{40.6} & 37.6 & 38.4 & 32.1 & 39.2 & 32.3 & 32.3 & 42.7 \\
-Kannada & \textbf{35.8} & 33.7 & 30.3 & 25.4 & 34.3 & 28.1 & 24.6 & 36.3 \\
-Malayalam & \textbf{37.7} & 34.0 & 31.2 & 27.6 & 36.9 & 31.0 & 28.7 & 39.5 \\
-Marathi & 34.7 & 35.6 & 33.7 & 29.5 & \textbf{35.7} & 31.7 & 25.4 & 37.7 \\
-Punjabi & 33.7 & 32.5 & 30.8 & 26.7 & \textbf{38.4} & 31.1 & 24.3 & 35.7 \\
-Tamil & \textbf{39.6} & 33.8 & 35.9 & 27.0 & 36.6 & 30.1 & 26.6 & 40.4 \\
-Telugu & \textbf{37.4} & 34.5 & 35.0 & 31.0 & \textbf{37.4} & 30.4 & 25.0 & 39.7 \\
-\bottomrule
-\end{tabular}}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\caption{Per-Language Accuracy (\%) on IndicParam}
-\label{tab:app-indicparam}
-\footnotesize
-\resizebox{0.92\textwidth}{!}{\begin{tabular}{l rrrrrrr r}
-\toprule
-Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
-\midrule
-Dogri & \textbf{37.4} & 31.0 & 31.7 & 27.2 & 27.6 & 25.1 & 27.0 & 38.1 \\
-Gujarati & \textbf{28.6} & 27.2 & 27.4 & 26.3 & 25.6 & 24.4 & 25.3 & 29.9 \\
-Maithili & 31.5 & 26.9 & 26.7 & 23.6 & \textbf{31.6} & 26.7 & 23.2 & 31.7 \\
-Marathi & \textbf{38.6} & 32.2 & 31.9 & 29.2 & 31.2 & 25.9 & 25.7 & 37.9 \\
-Nepali & \textbf{32.4} & 28.7 & 29.8 & 28.9 & 27.8 & 25.0 & 24.5 & 32.4 \\
-\bottomrule
-\end{tabular}}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\caption{Per-Language Script Fidelity (\%) on GSM8K-Indic Answers}
-\label{tab:app-script}
-\footnotesize
-\resizebox{0.92\textwidth}{!}{\begin{tabular}{l rrrrr r}
-\toprule
-Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Param-1 & \textit{Gemma-4-E4B (base)} \\
-\midrule
-English & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & 100.0 \\
-Bengali & 99.3 & 99.3 & 99.1 & \textbf{99.7} & 61.2 & 99.0 \\
-Gujarati & 99.7 & 99.5 & 99.4 & \textbf{99.9} & 2.6 & 99.3 \\
-Hindi & 99.3 & 98.6 & 98.9 & \textbf{99.5} & 98.8 & 98.9 \\
-Kannada & 97.0 & 99.6 & 78.1 & \textbf{99.9} & 38.6 & 98.8 \\
-Malayalam & 99.8 & 99.3 & 89.0 & \textbf{100.0} & 73.9 & 99.2 \\
-Marathi & 99.8 & 99.3 & 99.7 & \textbf{99.9} & 98.9 & 98.9 \\
-Punjabi & 99.5 & 98.9 & 94.4 & \textbf{99.9} & 49.3 & 98.6 \\
-Tamil & 99.8 & 99.5 & 99.8 & \textbf{99.9} & 86.6 & 99.4 \\
-Telugu & 99.8 & 99.2 & 99.7 & \textbf{99.9} & 69.0 & 99.2 \\
-\bottomrule
-\end{tabular}}
-\end{table*}
-
-\FloatBarrier
 \section*{Availability}
 Model weights (Apache~2.0): \url{https://huggingface.co/vedantjadhav701/Vidya-4B-v1}. Vidya application:
 \url{https://vidya.dpulsai.com}.
@@ -748,5 +626,128 @@ Model weights (Apache~2.0): \url{https://huggingface.co/vedantjadhav701/Vidya-4B
 \bibitem{trl} L. von Werra, Y. Belkada, L. Tunstall, E. Beeching, T. Thrush, N. Lambert et al., ``TRL: Transformer Reinforcement Learning,'' 2020. [Online]. Available: \url{https://github.com/huggingface/trl}
 \bibitem{lmeval} S. Biderman, H. Schoelkopf, L. Sutawika, L. Gao, J. Tow, B. Abbasi, A. F. Aji, P. S. Ammanamanchi, S. Black, J. Clive et al., ``Lessons from the Trenches on Reproducible Evaluation of Language Models,'' \textit{arXiv preprint arXiv:2405.14782}, 2024.
 \end{thebibliography}
+
+\clearpage
+\onecolumn
+\appendix
+
+\section{Additional Per-Language Results}
+\label{app:lang}
+
+Tables~\ref{tab:app-mmlu}--\ref{tab:app-script} give per-language scores for the remaining benchmarks. Bold marks
+the best comparison model; the base model is shown for reference.
+
+\begin{table}[H]
+\centering
+\caption{Per-Language Accuracy (\%) on MMLU-Indic}
+\label{tab:app-mmlu}
+\footnotesize
+\resizebox{0.9\textwidth}{!}{\begin{tabular}{l rrrrrrr r}
+\toprule
+Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
+\midrule
+English & 67.9 & \textbf{73.1} & 57.2 & 60.5 & 48.9 & 25.8 & 42.7 & 68.3 \\
+Bengali & \textbf{49.8} & 46.6 & 41.9 & 35.2 & 42.2 & 24.0 & 26.7 & 50.7 \\
+Gujarati & \textbf{48.7} & 44.8 & 40.9 & 32.7 & 42.9 & 24.5 & 24.5 & 50.2 \\
+Hindi & \textbf{52.4} & 49.3 & 44.5 & 39.0 & 44.1 & 24.5 & 34.9 & 54.1 \\
+Kannada & \textbf{46.5} & 44.1 & 38.9 & 32.6 & 42.2 & 24.3 & 26.9 & 48.4 \\
+Malayalam & \textbf{47.8} & 43.3 & 38.6 & 31.2 & 41.3 & 24.0 & 26.0 & 48.8 \\
+Marathi & \textbf{49.7} & 44.4 & 41.0 & 35.1 & 43.6 & 24.2 & 28.0 & 50.9 \\
+Punjabi & \textbf{46.5} & 43.9 & 38.3 & 32.5 & 41.2 & 24.5 & 24.3 & 47.9 \\
+Tamil & \textbf{45.5} & 40.9 & 39.5 & 32.5 & 40.3 & 24.7 & 27.0 & 46.7 \\
+Telugu & \textbf{47.7} & 41.7 & 41.1 & 33.2 & 41.9 & 24.7 & 26.6 & 49.7 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Per-Language Accuracy (\%) on Belebele (Reading Comprehension)}
+\label{tab:app-belebele}
+\footnotesize
+\resizebox{0.9\textwidth}{!}{\begin{tabular}{l rrrrrrr r}
+\toprule
+Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
+\midrule
+English & \textbf{91.7} & 89.0 & 80.8 & 84.3 & 67.4 & 28.6 & 53.0 & 92.2 \\
+Bengali & \textbf{76.7} & 69.2 & 61.9 & 49.9 & 56.0 & 23.4 & 26.3 & 79.6 \\
+Gujarati & \textbf{71.9} & 62.3 & 57.6 & 38.4 & 57.6 & 27.7 & 22.1 & 74.6 \\
+Hindi & \textbf{73.4} & 67.9 & 62.9 & 54.7 & 58.9 & 24.1 & 38.8 & 75.3 \\
+Kannada & \textbf{73.1} & 68.7 & 59.1 & 39.6 & 60.1 & 25.9 & 26.3 & 77.1 \\
+Malayalam & \textbf{73.8} & 68.0 & 58.8 & 42.7 & 57.0 & 27.7 & 28.9 & 75.3 \\
+Marathi & \textbf{74.8} & 66.6 & 63.3 & 51.4 & 61.8 & 27.4 & 26.2 & 76.8 \\
+Nepali & \textbf{71.0} & 61.8 & 56.0 & 39.7 & 37.0 & 26.3 & 27.9 & 72.2 \\
+Punjabi & \textbf{73.3} & 66.3 & 54.4 & 42.1 & 55.3 & 25.0 & 23.3 & 75.2 \\
+Tamil & \textbf{72.9} & 63.8 & 61.9 & 43.7 & 58.4 & 27.8 & 27.4 & 75.2 \\
+Telugu & \textbf{68.4} & 61.7 & 59.4 & 39.8 & 53.7 & 27.9 & 29.0 & 69.9 \\
+Urdu & \textbf{74.7} & 66.6 & 60.2 & 48.4 & 26.6 & 21.6 & 25.2 & 76.6 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Per-Language Length-Normalised Accuracy (\%) on ARC-Challenge-Indic}
+\label{tab:app-arc}
+\footnotesize
+\resizebox{0.9\textwidth}{!}{\begin{tabular}{l rrrrrrr r}
+\toprule
+Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
+\midrule
+English & 54.3 & 54.0 & \textbf{56.7} & 45.6 & 50.8 & 41.3 & 45.6 & 56.3 \\
+Bengali & 37.5 & 37.7 & 34.1 & 28.8 & \textbf{38.3} & 30.5 & 25.9 & 38.8 \\
+Gujarati & \textbf{39.6} & 36.2 & 35.7 & 26.6 & 39.3 & 31.6 & 25.2 & 41.0 \\
+Hindi & \textbf{40.6} & 37.6 & 38.4 & 32.1 & 39.2 & 32.3 & 32.3 & 42.7 \\
+Kannada & \textbf{35.8} & 33.7 & 30.3 & 25.4 & 34.3 & 28.1 & 24.6 & 36.3 \\
+Malayalam & \textbf{37.7} & 34.0 & 31.2 & 27.6 & 36.9 & 31.0 & 28.7 & 39.5 \\
+Marathi & 34.7 & 35.6 & 33.7 & 29.5 & \textbf{35.7} & 31.7 & 25.4 & 37.7 \\
+Punjabi & 33.7 & 32.5 & 30.8 & 26.7 & \textbf{38.4} & 31.1 & 24.3 & 35.7 \\
+Tamil & \textbf{39.6} & 33.8 & 35.9 & 27.0 & 36.6 & 30.1 & 26.6 & 40.4 \\
+Telugu & \textbf{37.4} & 34.5 & 35.0 & 31.0 & \textbf{37.4} & 30.4 & 25.0 & 39.7 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Per-Language Accuracy (\%) on IndicParam}
+\label{tab:app-indicparam}
+\footnotesize
+\resizebox{0.9\textwidth}{!}{\begin{tabular}{l rrrrrrr r}
+\toprule
+Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
+\midrule
+Dogri & \textbf{37.4} & 31.0 & 31.7 & 27.2 & 27.6 & 25.1 & 27.0 & 38.1 \\
+Gujarati & \textbf{28.6} & 27.2 & 27.4 & 26.3 & 25.6 & 24.4 & 25.3 & 29.9 \\
+Maithili & 31.5 & 26.9 & 26.7 & 23.6 & \textbf{31.6} & 26.7 & 23.2 & 31.7 \\
+Marathi & \textbf{38.6} & 32.2 & 31.9 & 29.2 & 31.2 & 25.9 & 25.7 & 37.9 \\
+Nepali & \textbf{32.4} & 28.7 & 29.8 & 28.9 & 27.8 & 25.0 & 24.5 & 32.4 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Per-Language Script Fidelity (\%) on GSM8K-Indic Answers}
+\label{tab:app-script}
+\footnotesize
+\resizebox{0.9\textwidth}{!}{\begin{tabular}{l rrrrr r}
+\toprule
+Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Param-1 & \textit{Gemma-4-E4B (base)} \\
+\midrule
+English & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & 100.0 \\
+Bengali & 99.3 & 99.3 & 99.1 & \textbf{99.7} & 61.2 & 99.0 \\
+Gujarati & 99.7 & 99.5 & 99.4 & \textbf{99.9} & 2.6 & 99.3 \\
+Hindi & 99.3 & 98.6 & 98.9 & \textbf{99.5} & 98.8 & 98.9 \\
+Kannada & 97.0 & 99.6 & 78.1 & \textbf{99.9} & 38.6 & 98.8 \\
+Malayalam & 99.8 & 99.3 & 89.0 & \textbf{100.0} & 73.9 & 99.2 \\
+Marathi & 99.8 & 99.3 & 99.7 & \textbf{99.9} & 98.9 & 98.9 \\
+Punjabi & 99.5 & 98.9 & 94.4 & \textbf{99.9} & 49.3 & 98.6 \\
+Tamil & 99.8 & 99.5 & 99.8 & \textbf{99.9} & 86.6 & 99.4 \\
+Telugu & 99.8 & 99.2 & 99.7 & \textbf{99.9} & 69.0 & 99.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 
 \end{document}
