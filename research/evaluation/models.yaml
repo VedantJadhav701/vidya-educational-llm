@@ -14,6 +14,12 @@ models:
     chat: true
     model_args: "enable_thinking=False"
 
+  - name: vidya-v2-4b
+    hf: vedantjadhav701/vidya-v2-4b   # private; SFT of google/gemma-4-E4B-it on golden-v2
+    role: subject
+    chat: true
+    add_bos_token: true
+
   - name: qwen3-1.7b
     hf: Qwen/Qwen3-1.7B
     role: base
@@ -41,11 +47,13 @@ models:
     hf: google/gemma-3-1b-it
     role: baseline
     chat: true
+    add_bos_token: true
 
   - name: gemma-2-2b-it
     hf: google/gemma-2-2b-it
     role: baseline
     chat: true
+    add_bos_token: true
 
   - name: llama-3.2-1b-instruct
     hf: meta-llama/Llama-3.2-1B-Instruct
@@ -79,6 +87,7 @@ models:
     hf: google/gemma-4-E4B-it
     role: candidate
     chat: true
+    add_bos_token: true
 
   - name: qwen3-4b-instruct-2507
     hf: Qwen/Qwen3-4B-Instruct-2507
@@ -89,6 +98,7 @@ models:
     hf: google/gemma-3-4b-it
     role: candidate
     chat: true
+    add_bos_token: true
 
 # Task suites. Multiple-choice suites are scored by log-likelihood (no chat template),
 # so base and chat models are compared on equal terms. Generative suites need a chat model.

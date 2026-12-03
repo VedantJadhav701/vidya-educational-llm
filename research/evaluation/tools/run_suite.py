@@ -64,6 +64,10 @@ def build_command(model: dict, suite: dict, out: pathlib.Path, limit: int | None
         args.append("trust_remote_code=True")
     if model.get("model_args") and suite.get("chat_template"):
         args.append(model["model_args"])
+    # Gemma needs a BOS token when scoring raw text; lm-eval only adds it automatically for
+    # model_type "gemma", not "gemma4" (without it Gemma 4 scores at chance on MMLU).
+    if model.get("add_bos_token") and not suite.get("chat_template"):
+        args.append("add_bos_token=True")
 
     cmd = [
         sys.executable, "-m", "lm_eval",
