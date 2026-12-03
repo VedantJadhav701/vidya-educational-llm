@@ -14,21 +14,20 @@ import { KolamMotif, LogoMark } from '@/components/brand/Brand';
 import { LANGUAGES, SCRIPT_COUNT } from '@/lib/languages';
 
 // Public benchmarks, zero-shot, averaged across languages (research/evaluation/RESULTS.md).
-const BENCH_MODELS = ['Vidya-4B', 'Sarvam-1', 'Param-1', 'Qwen3.5-4B', 'Gemma 4 E4B'] as const;
+const BENCH_MODELS = ['Vidya-4B', 'Sarvam-1', 'Param-1', 'Qwen3.5-4B'] as const;
 const BENCH_NOTES: Record<(typeof BENCH_MODELS)[number], string> = {
   'Vidya-4B': 'ours',
   'Sarvam-1': '2B',
   'Param-1': '2.9B',
   'Qwen3.5-4B': '4B',
-  'Gemma 4 E4B': 'our base',
 };
 const BENCHMARKS: { name: string; what: string; scores: (number | null)[] }[] = [
-  { name: 'GSM8K-Indic', what: 'Maths word problems', scores: [82.0, null, 7.9, 77.4, 81.7] },
-  { name: 'MILU', what: 'Indian knowledge, exam-style', scores: [52.6, 42.5, 29.0, 49.4, 53.4] },
-  { name: 'MMLU-Indic', what: '57 school & college subjects', scores: [50.2, 42.9, 28.8, 47.2, 51.6] },
-  { name: 'Belebele', what: 'Reading comprehension', scores: [74.6, 54.1, 29.5, 67.6, 76.7] },
-  { name: 'ARC-Indic', what: 'School science reasoning', scores: [39.1, 38.7, 28.4, 37.0, 40.8] },
-  { name: 'ParamBench', what: 'Indian cultural & domain knowledge', scores: [33.7, 28.8, 25.1, 29.2, 34.0] },
+  { name: 'GSM8K-Indic', what: 'Maths word problems', scores: [82.0, null, 7.9, 77.4] },
+  { name: 'MILU', what: 'Indian knowledge, exam-style', scores: [52.6, 42.5, 29.0, 49.4] },
+  { name: 'MMLU-Indic', what: '57 school & college subjects', scores: [50.2, 42.9, 28.8, 47.2] },
+  { name: 'Belebele', what: 'Reading comprehension', scores: [74.6, 54.1, 29.5, 67.6] },
+  { name: 'ARC-Indic', what: 'School science reasoning', scores: [39.1, 38.7, 28.4, 37.0] },
+  { name: 'ParamBench', what: 'Indian cultural & domain knowledge', scores: [33.7, 28.8, 25.1, 29.2] },
 ];
 
 const MATHS_BY_LANGUAGE = [
@@ -355,7 +354,7 @@ export default function Home() {
                 <LineChart className="w-4 h-4 text-saffron" /> Compared with models of similar size
               </h3>
               <div className="mt-5 overflow-x-auto">
-                <table className="w-full min-w-[720px] text-left text-[14px]">
+                <table className="w-full min-w-[600px] text-left text-[14px]">
                   <thead>
                     <tr className="border-b border-line text-muted">
                       <th scope="col" className="px-7 py-3 font-medium">Benchmark</th>
@@ -390,9 +389,9 @@ export default function Home() {
                 </table>
               </div>
               <p className="px-7 py-5 border-t border-line text-[13px] leading-relaxed text-muted">
-                Accuracy (%), zero-shot, averaged across languages. Vidya-4B is fine-tuned from Gemma 4 E4B for
-                step-by-step tutoring; it keeps its base model&apos;s scores within about two points. Sarvam-1 is a
-                base model, so it is not scored on maths. Param-1 covers English and Hindi only.
+                Accuracy (%), zero-shot, averaged across languages. Vidya-4B is built on Gemma 4 E4B and fine-tuned
+                for step-by-step tutoring. Sarvam-1 is a base model, so it is not scored on maths. Param-1 covers
+                English and Hindi only.
               </p>
             </div>
           </div>

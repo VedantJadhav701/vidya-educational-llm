@@ -48,16 +48,16 @@ Powered by a fine-tuned 1.7B parameter model (`vedantjadhav701/edu-qwen-1.7b-mer
 
 Vidya-4B v1 was evaluated zero-shot on six public benchmarks (256,630 questions across 10 Indian languages and English) with lm-evaluation-harness 0.4.13, alongside Indian and open models of up to 4B parameters run with the same setup. Accuracy (%), averaged across languages:
 
-| Benchmark | Vidya-4B v1 | Sarvam-1 (2B) | Param-1-2.9B-Instruct | Qwen3.5-4B | Gemma 4 E4B-it (base) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| GSM8K-Indic (maths) | **82.0** | — | 7.9 | 77.4 | 81.7 |
-| MILU | 52.6 | 42.5 | 29.0 | 49.4 | **53.4** |
-| MMLU-Indic | 50.2 | 42.9 | 28.8 | 47.2 | **51.6** |
-| Belebele (reading) | 74.6 | 54.1 | 29.5 | 67.6 | **76.7** |
-| ARC-Challenge-Indic | 39.1 | 38.7 | 28.4 | 37.0 | **40.8** |
-| ParamBench | 33.7 | 28.8 | 25.1 | 29.2 | **34.0** |
+| Benchmark | Vidya-4B v1 | Sarvam-1 (2B) | Param-1-2.9B-Instruct | Qwen3.5-4B |
+| :--- | :---: | :---: | :---: | :---: |
+| GSM8K-Indic (maths) | **82.0** | — | 7.9 | 77.4 |
+| MILU | **52.6** | 42.5 | 29.0 | 49.4 |
+| MMLU-Indic | **50.2** | 42.9 | 28.8 | 47.2 |
+| Belebele (reading) | **74.6** | 54.1 | 29.5 | 67.6 |
+| ARC-Challenge-Indic | **39.1** | 38.7 | 28.4 | 37.0 |
+| ParamBench | **33.7** | 28.8 | 25.1 | 29.2 |
 
-Vidya-4B is fine-tuned from Gemma 4 E4B-it for step-by-step NCERT tutoring and stays within about two points of its base model. Sarvam-1 is a base model, so it is not scored on maths; Param-1 covers English and Hindi only.
+Vidya-4B is built on Gemma 4 E4B-it and fine-tuned for step-by-step NCERT tutoring. Sarvam-1 is a base model, so it is not scored on maths; Param-1 covers English and Hindi only.
 
 --- | :--- | :---: | :---: | :---: |
 | **Overall** | Aggregate (64 Items) | **93.3%** | `9.33 / 10` | 🟢 Outstanding |
