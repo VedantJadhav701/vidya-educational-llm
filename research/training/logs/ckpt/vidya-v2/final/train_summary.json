@@ -1,0 +1,14 @@
+{
+  "minutes": 207.8,
+  "dev": {
+    "eval_loss": 0.46468016505241394,
+    "eval_runtime": 11.0642,
+    "eval_samples_per_second": 27.115,
+    "eval_steps_per_second": 3.435,
+    "eval_entropy": 0.4659298799539867,
+    "eval_mean_token_accuracy": 0.8579742908477783,
+    "eval_num_tokens": 65947290.0,
+    "epoch": 0.9415487714072971
+  },
+  "train_examples": 85947
+}

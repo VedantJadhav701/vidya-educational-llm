@@ -1,0 +1,30 @@
+{
+  "source_records": 102330,
+  "kept": 90030,
+  "train": 88235,
+  "dev": 1795,
+  "dropped": {
+    "empty_template_question": 991,
+    "repetition_loop": 93,
+    "answer_wrong_or_mixed_script": 445,
+    "illogical_incomplete": 8508,
+    "garbled_question": 1929,
+    "answer_in_question": 122,
+    "duplicate": 193,
+    "too_long": 11,
+    "refusal_or_empty_answer": 8
+  },
+  "kept_by_language": {
+    "Hindi": 12381,
+    "Nepali": 9846,
+    "Urdu": 9338,
+    "English": 9025,
+    "Maithili": 8553,
+    "Dogri": 8171,
+    "Marathi": 8058,
+    "Tamil": 7991,
+    "Telugu": 7177,
+    "Bengali": 5718,
+    "Kashmiri": 3772
+  }
+}
