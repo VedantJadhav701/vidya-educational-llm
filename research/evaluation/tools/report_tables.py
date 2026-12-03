@@ -21,7 +21,7 @@ PAPER = ROOT.parent / "paper" / "tables"
 
 # Release roster, in table order. Internal run name -> display name, size, notes.
 MODELS = [
-    ("vidya-v2-4b", "Vidya-4B v1", "8B (4B effective)", "ours"),
+    ("vidya-v2-4b", "Vidya-4B v1", "8B (4B effective)", "ours; built on Gemma 4 E4B-it"),
     ("gemma-4-e4b-it", "Gemma 4 E4B-it", "8B (4B effective)", "base of Vidya-4B"),
     ("qwen3.5-4b", "Qwen3.5-4B", "4B", ""),
     ("sarvam-1", "Sarvam-1", "2B", "base model"),
@@ -92,10 +92,16 @@ def cell(v, best, latex=False):
     return s
 
 
+# The base model is compared in the paper (to show what fine-tuning changed) but not in the
+# public results table, which compares Vidya-4B with other models.
+PAPER_ONLY = {"gemma-4-e4b-it"}
+
+
 def main() -> None:
     head, lang = collect()
-    runs = [m[0] for m in MODELS]
-    names = [m[1] for m in MODELS]
+    public = [m for m in MODELS if m[0] not in PAPER_ONLY]
+    runs = [m[0] for m in public]
+    names = [m[1] for m in public]
 
     # Markdown
     md = ["# Vidya-4B v1: benchmark results", "",
@@ -108,7 +114,7 @@ def main() -> None:
         vals = [head.get((label, r)) for r in runs]
         best = max((v[0] for v in vals if v), default=None)
         md.append(f"| {label} | {items:,} | " + " | ".join(cell(v, best) for v in vals) + " |")
-    md += ["", "Model sizes: " + "; ".join(f"{n} {s}" + (f" ({note})" if note else "") for _, n, s, note in MODELS) + ".",
+    md += ["", "Model sizes: " + "; ".join(f"{n} {s}" + (f" ({note})" if note else "") for _, n, s, note in public) + ".",
            "Sarvam-1 and Sarvam-2B v0.5 are base (pre-trained) models, so they are scored on the multiple-choice "
            "benchmarks only; GSM8K-Indic needs a chat model."]
     for _, _, label, _ in BENCHMARKS:
@@ -133,13 +139,14 @@ def main() -> None:
                         w.writerow([n, label, lg, f"{v[0]:.2f}", f"{v[1]:.2f}" if v[1] else ""])
 
     # JSON for the website
-    site = {"models": [{"id": r, "name": n, "size": s, "note": note} for r, n, s, note in MODELS],
+    site = {"models": [{"id": r, "name": n, "size": s, "note": note} for r, n, s, note in public],
             "benchmarks": [{"name": label, "items": items,
                             "scores": {r: round(head[(label, r)][0], 1) for r in runs if (label, r) in head}}
                            for _, _, label, items in BENCHMARKS]}
     (ROOT / "results.json").write_text(json.dumps(site, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # LaTeX
+    # LaTeX (paper keeps the base model)
+    runs = [m[0] for m in MODELS]
     PAPER.mkdir(parents=True, exist_ok=True)
     short = ["Vidya-4B", "Gemma-4-E4B", "Qwen3.5-4B", "Sarvam-1", "Sarvam-2B", "Param-1"]
     cols = "l" + "r" * len(runs)

@@ -4,13 +4,7 @@
       "id": "vidya-v2-4b",
       "name": "Vidya-4B v1",
       "size": "8B (4B effective)",
-      "note": "ours"
-    },
-    {
-      "id": "gemma-4-e4b-it",
-      "name": "Gemma 4 E4B-it",
-      "size": "8B (4B effective)",
-      "note": "base of Vidya-4B"
+      "note": "ours; built on Gemma 4 E4B-it"
     },
     {
       "id": "qwen3.5-4b",
@@ -43,7 +37,6 @@
       "items": 75083,
       "scores": {
         "vidya-v2-4b": 52.6,
-        "gemma-4-e4b-it": 53.4,
         "qwen3.5-4b": 49.4,
         "sarvam-1": 42.5,
         "sarvam-2b-v0.5": 26.4,
@@ -55,7 +48,6 @@
       "items": 140420,
       "scores": {
         "vidya-v2-4b": 50.2,
-        "gemma-4-e4b-it": 51.6,
         "qwen3.5-4b": 47.2,
         "sarvam-1": 42.9,
         "sarvam-2b-v0.5": 24.5,
@@ -67,7 +59,6 @@
       "items": 11497,
       "scores": {
         "vidya-v2-4b": 39.1,
-        "gemma-4-e4b-it": 40.8,
         "qwen3.5-4b": 37.0,
         "sarvam-1": 38.7,
         "sarvam-2b-v0.5": 31.8,
@@ -79,7 +70,6 @@
       "items": 10800,
       "scores": {
         "vidya-v2-4b": 74.6,
-        "gemma-4-e4b-it": 76.7,
         "qwen3.5-4b": 67.6,
         "sarvam-1": 54.1,
         "sarvam-2b-v0.5": 26.1,
@@ -91,7 +81,6 @@
       "items": 5640,
       "scores": {
         "vidya-v2-4b": 33.7,
-        "gemma-4-e4b-it": 34.0,
         "qwen3.5-4b": 29.2,
         "sarvam-1": 28.8,
         "sarvam-2b-v0.5": 25.4,
@@ -103,7 +92,6 @@
       "items": 13190,
       "scores": {
         "vidya-v2-4b": 82.0,
-        "gemma-4-e4b-it": 81.7,
         "qwen3.5-4b": 77.4,
         "param-1-2.9b-instruct": 7.9
       }
@@ -113,7 +101,6 @@
       "items": 13190,
       "scores": {
         "vidya-v2-4b": 99.4,
-        "gemma-4-e4b-it": 99.1,
         "qwen3.5-4b": 99.3,
         "param-1-2.9b-instruct": 67.9
       }
