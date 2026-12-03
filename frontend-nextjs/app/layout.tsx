@@ -79,14 +79,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbfaf7' },
-    { media: '(prefers-color-scheme: dark)', color: '#0c0d16' },
-  ],
+  themeColor: '#fbfaf7',
 };
 
-// Runs before paint so the saved (or system) theme applies without a flash.
-const themeScript = `(function(){try{var t=localStorage.getItem('vidya-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}if(t==='dark')document.documentElement.classList.add('dark')}catch(e){}})();`;
+// Runs before paint so a saved theme applies without a flash. Light is the default; dark only
+// when the visitor has chosen it with the theme toggle.
+const themeScript = `(function(){try{if(localStorage.getItem('vidya-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
