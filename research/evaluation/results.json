@@ -13,6 +13,18 @@
       "note": ""
     },
     {
+      "id": "gemma-3-4b-it",
+      "name": "Gemma 3 4B-it",
+      "size": "4B",
+      "note": ""
+    },
+    {
+      "id": "llama-3.2-3b-instruct",
+      "name": "Llama 3.2 3B-Instruct",
+      "size": "3B",
+      "note": ""
+    },
+    {
       "id": "sarvam-1",
       "name": "Sarvam-1",
       "size": "2B",
@@ -38,6 +50,8 @@
       "scores": {
         "vidya-v2-4b": 52.6,
         "qwen3.5-4b": 49.4,
+        "gemma-3-4b-it": 44.0,
+        "llama-3.2-3b-instruct": 36.7,
         "sarvam-1": 42.5,
         "sarvam-2b-v0.5": 26.4,
         "param-1-2.9b-instruct": 29.0
@@ -49,6 +63,8 @@
       "scores": {
         "vidya-v2-4b": 50.2,
         "qwen3.5-4b": 47.2,
+        "gemma-3-4b-it": 42.2,
+        "llama-3.2-3b-instruct": 36.5,
         "sarvam-1": 42.9,
         "sarvam-2b-v0.5": 24.5,
         "param-1-2.9b-instruct": 28.8
@@ -60,6 +76,8 @@
       "scores": {
         "vidya-v2-4b": 39.1,
         "qwen3.5-4b": 37.0,
+        "gemma-3-4b-it": 36.2,
+        "llama-3.2-3b-instruct": 30.0,
         "sarvam-1": 38.7,
         "sarvam-2b-v0.5": 31.8,
         "param-1-2.9b-instruct": 28.4
@@ -71,6 +89,8 @@
       "scores": {
         "vidya-v2-4b": 74.6,
         "qwen3.5-4b": 67.6,
+        "gemma-3-4b-it": 61.4,
+        "llama-3.2-3b-instruct": 47.9,
         "sarvam-1": 54.1,
         "sarvam-2b-v0.5": 26.1,
         "param-1-2.9b-instruct": 29.5
@@ -82,6 +102,8 @@
       "scores": {
         "vidya-v2-4b": 33.7,
         "qwen3.5-4b": 29.2,
+        "gemma-3-4b-it": 29.5,
+        "llama-3.2-3b-instruct": 27.1,
         "sarvam-1": 28.8,
         "sarvam-2b-v0.5": 25.4,
         "param-1-2.9b-instruct": 25.1
@@ -93,6 +115,8 @@
       "scores": {
         "vidya-v2-4b": 82.0,
         "qwen3.5-4b": 77.4,
+        "gemma-3-4b-it": 67.9,
+        "llama-3.2-3b-instruct": 41.9,
         "param-1-2.9b-instruct": 7.9
       }
     },
@@ -102,6 +126,8 @@
       "scores": {
         "vidya-v2-4b": 99.4,
         "qwen3.5-4b": 99.3,
+        "gemma-3-4b-it": 95.8,
+        "llama-3.2-3b-instruct": 99.9,
         "param-1-2.9b-instruct": 67.9
       }
     }

@@ -31,11 +31,13 @@ model fine-tuned from Gemma~4 E4B-it on 85,947 tutoring conversations in eleven 
 set required repairing and filtering a 102,330-record synthetic corpus: 15.2\% of records carried silently
 corrupted LaTeX, 8.3\% were flagged as broken by the generator itself, and an independent checker from a different
 model family rejected a further 2.6\% of answers. We evaluate Vidya-4B on six public benchmarks totalling 256,630
-items in up to twelve languages, against Qwen3.5-4B and the Indian models Sarvam-1, Sarvam-2B~v0.5 and
-Param-1-2.9B-Instruct, under one zero-shot protocol. Vidya-4B scores 82.0\% on GSM8K-Indic, 52.6\% on MILU and
-74.6\% on Belebele, leads every comparison model on all six benchmark averages, and writes 99.4\% of its
-explanations in the student's script. It remains within about two points of its base model on knowledge
-benchmarks. Vidya-4B powers the Vidya tutoring application, and we release its weights under the Apache~2.0
+items in up to twelve languages, against Qwen3.5-4B, Gemma~3 4B, Llama~3.2 3B and the Indian models Sarvam-1,
+Sarvam-2B~v0.5 and Param-1-2.9B-Instruct, under one zero-shot protocol. Vidya-4B scores 82.0\% on GSM8K-Indic,
+52.6\% on MILU and 74.6\% on Belebele, leads every comparison model on all six benchmark averages, and writes
+99.4\% of its explanations in the student's script. On 1,757 held-out NCERT questions judged by an independent
+model, fine-tuning raises the share of correct answers from 70.6\% to 73.7\% ($p<0.01$) and gives a
+step-by-step structure in 99.8\% of answers, while knowledge-benchmark scores stay within about two points of
+the base model. Vidya-4B powers the Vidya tutoring application, and we release its weights under the Apache~2.0
 licence.
 \end{abstract}
 
@@ -59,8 +61,10 @@ its evaluation, and announces the release of its weights.
 \begin{itemize}
   \item \textbf{Strong maths across Indian languages:} 82.0\% on GSM8K-Indic, between 80.0\% and 83.3\% in each of
   ten languages.
-  \item \textbf{Best in its class:} ahead of Qwen3.5-4B, Sarvam-1, Sarvam-2B~v0.5 and Param-1-2.9B-Instruct on all
-  six benchmark averages, including MILU (52.6\%) and Belebele (74.6\%).
+  \item \textbf{Best in its class:} ahead of Qwen3.5-4B, Gemma~3 4B, Llama~3.2 3B, Sarvam-1, Sarvam-2B~v0.5 and
+  Param-1-2.9B-Instruct on all six benchmark averages, including MILU (52.6\%) and Belebele (74.6\%).
+  \item \textbf{A better tutor than its base model:} 3.1 points more correct answers on held-out NCERT questions
+  ($p<0.01$), with step-by-step structure in 99.8\% of answers.
   \item \textbf{Answers in the student's script:} 99.4\% script fidelity on generated explanations.
   \item \textbf{Open weights:} released under Apache~2.0 for research and commercial use.
 \end{itemize}
@@ -68,7 +72,8 @@ its evaluation, and announces the release of its weights.
 \textit{Contributions.} Beyond the model, we contribute (1) a data audit and repair pipeline for synthetic Indic
 tutoring data, including the repair of a LaTeX corruption that affected about one record in seven
 (Section~\ref{sec:data}); (2) a training recipe that adds tutoring behaviour while preserving the base model's
-knowledge (Section~\ref{sec:training}); and (3) a reproducible per-language evaluation of six models with a
+knowledge, with a tutoring evaluation that measures what fine-tuning added (Sections~\ref{sec:training}
+and~\ref{sec:tutor}); and (3) a reproducible per-language evaluation of eight models with a
 script-fidelity metric, a contamination check and two evaluation pitfalls that we found and corrected
 (Sections~\ref{sec:eval}--\ref{sec:results}).
 
@@ -238,8 +243,8 @@ training and dev loss indicates that the model learned the answer format rather 
 \section{Evaluation Setup}
 \label{sec:eval}
 
-\textit{Comparison models.} We compare Vidya-4B with Qwen3.5-4B, a strong general model of the same size, and with
-the Indian models of at most 4B parameters that we could run: Sarvam-1 (2B), Sarvam-2B~v0.5 and
+\textit{Comparison models.} We compare Vidya-4B with three widely used open models of similar size, Qwen3.5-4B,
+Gemma~3 4B-it and Llama~3.2 3B-Instruct, and with the Indian models of at most 4B parameters that we could run: Sarvam-1 (2B), Sarvam-2B~v0.5 and
 Param-1-2.9B-Instruct. We also report the base model, Gemma~4 E4B-it, to show what fine-tuning changed. Sarvam-1 and
 Sarvam-2B~v0.5 are pre-trained base models and are scored only on multiple-choice benchmarks.
 
@@ -278,17 +283,17 @@ for Reference. Standard Errors 0.1--0.6 Points. Sarvam-1 and Sarvam-2B Are Base 
 GSM8K-Indic.}
 \label{tab:headline}
 \footnotesize
-\begin{tabular}{l r rrrrr r}
+\begin{tabular}{l r rrrrrrr r}
 \toprule
-Benchmark & Items & \textbf{Vidya-4B} & Qwen3.5-4B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
+Benchmark & Items & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
 \midrule
-MILU & 75,083 & \textbf{52.6} & 49.4 & 42.5 & 26.4 & 29.0 & 53.4 \\
-MMLU-Indic & 140,420 & \textbf{50.2} & 47.2 & 42.9 & 24.5 & 28.8 & 51.6 \\
-ARC-Challenge-Indic & 11,497 & \textbf{39.1} & 37.0 & 38.7 & 31.8 & 28.4 & 40.8 \\
-Belebele (Indic) & 10,800 & \textbf{74.6} & 67.6 & 54.1 & 26.1 & 29.5 & 76.7 \\
-ParamBench & 5,640 & \textbf{33.7} & 29.2 & 28.8 & 25.4 & 25.1 & 34.0 \\
-GSM8K-Indic & 13,190 & \textbf{82.0} & 77.4 & -- & -- & 7.9 & 81.7 \\
-Script fidelity (GSM8K-Indic) & 13,190 & \textbf{99.4} & 99.3 & -- & -- & 67.9 & 99.1 \\
+MILU & 75,083 & \textbf{52.6} & 49.4 & 44.0 & 36.7 & 42.5 & 26.4 & 29.0 & 53.4 \\
+MMLU-Indic & 140,420 & \textbf{50.2} & 47.2 & 42.2 & 36.5 & 42.9 & 24.5 & 28.8 & 51.6 \\
+ARC-Challenge-Indic & 11,497 & \textbf{39.1} & 37.0 & 36.2 & 30.0 & 38.7 & 31.8 & 28.4 & 40.8 \\
+Belebele (Indic) & 10,800 & \textbf{74.6} & 67.6 & 61.4 & 47.9 & 54.1 & 26.1 & 29.5 & 76.7 \\
+ParamBench & 5,640 & \textbf{33.7} & 29.2 & 29.5 & 27.1 & 28.8 & 25.4 & 25.1 & 34.0 \\
+GSM8K-Indic & 13,190 & \textbf{82.0} & 77.4 & 67.9 & 41.9 & -- & -- & 7.9 & 81.7 \\
+Script fidelity (GSM8K-Indic) & 13,190 & 99.4 & 99.3 & 95.8 & \textbf{99.9} & -- & -- & 67.9 & 99.1 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -297,17 +302,19 @@ Script fidelity (GSM8K-Indic) & 13,190 & \textbf{99.4} & 99.3 & -- & -- & 67.9 &
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-  ybar, bar width=4pt, width=\columnwidth, height=5.2cm,
+  ybar, bar width=2.6pt, width=\columnwidth, height=5.4cm,
   ymin=0, ymax=90, ylabel={Accuracy (\%)}, ylabel style={font=\footnotesize},
   symbolic x coords={GSM8K,MILU,MMLU,Belebele,ARC,ParamB},
   xtick=data, tick label style={font=\scriptsize},
-  legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=4, draw=none},
+  legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=3, draw=none},
   enlarge x limits=0.1]
 \addplot coordinates {(GSM8K,82.0) (MILU,52.6) (MMLU,50.2) (Belebele,74.6) (ARC,39.1) (ParamB,33.7)};
 \addplot coordinates {(GSM8K,77.4) (MILU,49.4) (MMLU,47.2) (Belebele,67.6) (ARC,37.0) (ParamB,29.2)};
+\addplot coordinates {(GSM8K,67.9) (MILU,44.0) (MMLU,42.2) (Belebele,61.4) (ARC,36.2) (ParamB,29.5)};
+\addplot coordinates {(GSM8K,41.9) (MILU,36.7) (MMLU,36.5) (Belebele,47.9) (ARC,30.0) (ParamB,27.1)};
 \addplot coordinates {(MILU,42.5) (MMLU,42.9) (Belebele,54.1) (ARC,38.7) (ParamB,28.8)};
 \addplot coordinates {(GSM8K,7.9) (MILU,29.0) (MMLU,28.8) (Belebele,29.5) (ARC,28.4) (ParamB,25.1)};
-\legend{Vidya-4B, Qwen3.5-4B, Sarvam-1, Param-1}
+\legend{Vidya-4B, Qwen3.5-4B, Gemma-3-4B, Llama-3.2-3B, Sarvam-1, Param-1}
 \end{axis}
 \end{tikzpicture}
 \caption{Average accuracy of Vidya-4B and comparable models (Sarvam-1 is not scored on GSM8K-Indic).}
@@ -329,9 +336,14 @@ MMLU-Indic by 3.0, Belebele by 7.0, ARC by 2.1 and ParamBench by 4.5. Qwen3.5-4B
 portions of MMLU (73.1 vs.\ 67.9) and MILU (64.0 vs.\ 61.5): its advantage lies in English, not in the Indic
 languages.
 
+\textit{Against Gemma~3 4B and Llama~3.2 3B.} Both trail Vidya-4B on every benchmark average, most sharply on
+Indian-language maths: Gemma~3 4B reaches 67.9\% on GSM8K-Indic and Llama~3.2 3B 41.9\%, falling to 24.3\% in
+Malayalam. Gemma~3 4B is the strongest model we tested on English maths (90.3\% vs.\ 83.3\% for Vidya-4B), which
+again places the advantage of general models in English.
+
 \textit{Against the base model.} Fine-tuning changed knowledge and reading scores by $-0.3$ to $-2.1$ points and
 GSM8K-Indic by $+0.3$, within error, while script fidelity rose from 99.1 to 99.4. Vidya-4B therefore keeps its
-base model's knowledge while adding NCERT-style tutoring behaviour. For contrast, an earlier Vidya model,
+base model's knowledge; what fine-tuning adds is measured directly in Section~\ref{sec:tutor}. For contrast, an earlier Vidya model,
 fine-tuned from Qwen3-1.7B on the uncleaned data, lost 6.7 points of GSM8K-Indic accuracy relative to its base.
 
 \textit{Transfer to unseen languages.} Kannada, Malayalam, Gujarati and Punjabi are absent from the training data,
@@ -343,39 +355,108 @@ languages: fine-tuning in other languages did not erode the base model's ability
 \caption{Per-Language Accuracy (\%) on GSM8K-Indic (Left) and MILU (Right). Bold Marks the Best Comparison Model.}
 \label{tab:lang}
 \footnotesize
-\begin{minipage}{0.49\textwidth}\centering\resizebox{\linewidth}{!}{\begin{tabular}{l rrrrr r}
+\begin{minipage}{0.49\textwidth}\centering\resizebox{\linewidth}{!}{\begin{tabular}{l rrrrrrr r}
 \toprule
-Language & \textbf{Vidya-4B} & Qwen3.5-4B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
+Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
 \midrule
-English & 83.3 & \textbf{85.7} & -- & -- & 44.6 & 83.1 \\
-Bengali & \textbf{81.8} & 79.2 & -- & -- & 2.4 & 79.3 \\
-Gujarati & \textbf{82.9} & 74.8 & -- & -- & 0.3 & 82.1 \\
-Hindi & \textbf{83.2} & 80.6 & -- & -- & 21.1 & 83.2 \\
-Kannada & \textbf{81.4} & 76.8 & -- & -- & 1.4 & 82.4 \\
-Malayalam & \textbf{80.4} & 75.7 & -- & -- & 2.4 & 80.4 \\
-Marathi & \textbf{82.0} & 76.3 & -- & -- & 2.6 & 81.3 \\
-Punjabi & \textbf{80.0} & 73.7 & -- & -- & 0.9 & 80.7 \\
-Tamil & \textbf{82.2} & 75.9 & -- & -- & 2.0 & 81.8 \\
-Telugu & \textbf{82.7} & 75.6 & -- & -- & 1.4 & 82.5 \\
+English & 83.3 & 85.7 & \textbf{90.3} & 72.0 & -- & -- & 44.6 & 83.1 \\
+Bengali & \textbf{81.8} & 79.2 & 68.9 & 54.7 & -- & -- & 2.4 & 79.3 \\
+Gujarati & \textbf{82.9} & 74.8 & 68.5 & 28.1 & -- & -- & 0.3 & 82.1 \\
+Hindi & \textbf{83.2} & 80.6 & 71.3 & 55.1 & -- & -- & 21.1 & 83.2 \\
+Kannada & \textbf{81.4} & 76.8 & 61.1 & 29.0 & -- & -- & 1.4 & 82.4 \\
+Malayalam & \textbf{80.4} & 75.7 & 62.7 & 24.3 & -- & -- & 2.4 & 80.4 \\
+Marathi & \textbf{82.0} & 76.3 & 66.9 & 36.9 & -- & -- & 2.6 & 81.3 \\
+Punjabi & \textbf{80.0} & 73.7 & 57.6 & 35.0 & -- & -- & 0.9 & 80.7 \\
+Tamil & \textbf{82.2} & 75.9 & 66.6 & 33.3 & -- & -- & 2.0 & 81.8 \\
+Telugu & \textbf{82.7} & 75.6 & 64.8 & 50.3 & -- & -- & 1.4 & 82.5 \\
 \bottomrule
 \end{tabular}}\end{minipage}\hfill
-\begin{minipage}{0.49\textwidth}\centering\resizebox{\linewidth}{!}{\begin{tabular}{l rrrrr r}
+\begin{minipage}{0.49\textwidth}\centering\resizebox{\linewidth}{!}{\begin{tabular}{l rrrrrrr r}
 \toprule
-Language & \textbf{Vidya-4B} & Qwen3.5-4B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
+Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
 \midrule
-English & 61.5 & \textbf{64.0} & 47.1 & 26.5 & 40.0 & 62.0 \\
-Bengali & \textbf{53.5} & 49.6 & 42.2 & 26.4 & 26.7 & 54.4 \\
-Gujarati & \textbf{50.5} & 48.4 & 42.4 & 26.0 & 26.6 & 51.2 \\
-Hindi & \textbf{57.6} & 50.6 & 43.1 & 26.8 & 33.3 & 58.2 \\
-Kannada & \textbf{51.6} & 48.7 & 43.8 & 26.0 & 28.0 & 52.2 \\
-Malayalam & \textbf{51.0} & 46.9 & 42.3 & 25.9 & 27.2 & 51.9 \\
-Marathi & \textbf{52.3} & 46.5 & 40.9 & 25.9 & 29.1 & 53.2 \\
-Punjabi & \textbf{50.4} & 47.2 & 43.4 & 26.9 & 25.6 & 51.7 \\
-Tamil & \textbf{49.4} & 46.6 & 39.1 & 27.3 & 26.4 & 50.3 \\
-Telugu & \textbf{48.2} & 45.0 & 40.4 & 26.3 & 27.1 & 48.5 \\
+English & 61.5 & \textbf{64.0} & 55.6 & 54.5 & 47.1 & 26.5 & 40.0 & 62.0 \\
+Bengali & \textbf{53.5} & 49.6 & 44.3 & 35.2 & 42.2 & 26.4 & 26.7 & 54.4 \\
+Gujarati & \textbf{50.5} & 48.4 & 43.3 & 34.7 & 42.4 & 26.0 & 26.6 & 51.2 \\
+Hindi & \textbf{57.6} & 50.6 & 46.6 & 40.4 & 43.1 & 26.8 & 33.3 & 58.2 \\
+Kannada & \textbf{51.6} & 48.7 & 41.5 & 33.2 & 43.8 & 26.0 & 28.0 & 52.2 \\
+Malayalam & \textbf{51.0} & 46.9 & 41.5 & 32.1 & 42.3 & 25.9 & 27.2 & 51.9 \\
+Marathi & \textbf{52.3} & 46.5 & 43.6 & 35.9 & 40.9 & 25.9 & 29.1 & 53.2 \\
+Punjabi & \textbf{50.4} & 47.2 & 40.4 & 35.3 & 43.4 & 26.9 & 25.6 & 51.7 \\
+Tamil & \textbf{49.4} & 46.6 & 42.1 & 33.7 & 39.1 & 27.3 & 26.4 & 50.3 \\
+Telugu & \textbf{48.2} & 45.0 & 40.8 & 32.1 & 40.4 & 26.3 & 27.1 & 48.5 \\
 \bottomrule
 \end{tabular}}\end{minipage}
 \end{table*}
+
+\section{Tutoring Evaluation}
+\label{sec:tutor}
+
+Benchmarks measure knowledge; Vidya-4B was trained to tutor. To measure what fine-tuning added, we compare
+Vidya-4B with its base model on the 1,757 held-out NCERT questions of the dev split (eleven languages, never used in
+training). Both models answer with the training system prompt and greedy decoding. Qwen3.5-27B, from a different
+family than both models and the data generator, acts as judge in two ways: it checks each answer against the
+verified reference answer (\emph{correctness}), and it compares the two answers side by side without the
+reference, asked twice with the order swapped to cancel position bias (\emph{preference}).
+
+\begin{table}[t]
+\centering
+\caption{Tutoring Evaluation on 1,757 Held-Out NCERT Questions}
+\label{tab:tutor}
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Measure & \textbf{Vidya-4B} & \textit{Gemma-4-E4B (base)} \\
+\midrule
+Correct answers (\%) & \textbf{73.7} & 70.6 \\
+Step-by-step structure (\%) & \textbf{99.8} & 87.4 \\
+Answer in question's script (\%) & 100.0 & 99.8 \\
+Mean length (characters) & 1341 & 1805 \\
+Preferred by judge (\%) & 33.1 & 41.0 \\
+Tie (\%) & \multicolumn{2}{c}{25.8} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Correctness and structure.} Fine-tuning raises the share of correct answers from 70.6\% to 73.7\%
+(Table~\ref{tab:tutor}); Vidya-4B alone is correct on 232 questions and the base alone on 177 (McNemar
+$\chi^2=7.1$, $p=0.008$). The largest gains are in English (+16.7 points), Kashmiri (+6.9), Urdu (+5.0) and Hindi
+(+4.7); Nepali and Tamil fall by 3.1 points each (Table~\ref{tab:tutorlang}). Vidya-4B gives a step-by-step
+structure in 99.8\% of answers against 87.4\% for the base model.
+
+\textit{Preference.} Overall the judge prefers the base model's answers (41.0\% vs.\ 33.1\%, 25.8\% ties), but
+this tracks answer length: base answers are 35\% longer, and when Vidya-4B's answer is much longer the judge prefers
+it 67.1\% of the time, against 21.5\% when it is much shorter; at similar length the two are close (27.5\% vs.\
+35.1\%). LLM judges are known to favour longer answers, so we read preference as mostly a length effect. When
+exactly one answer is correct, the judge prefers it 71\% of the time, so its verdicts do track correctness.
+Vidya-4B is clearly preferred in Dogri (58.0\% vs.\ 17.2\%), Kashmiri, Tamil and Urdu, the lower-resource
+languages, and less often in Hindi, Marathi, Nepali and English, where the base model's longer answers win.
+
+\begin{table}[t]
+\centering
+\caption{Tutoring Evaluation by Language}
+\label{tab:tutorlang}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+& & \multicolumn{2}{c}{Correct (\%)} & \multicolumn{2}{c}{Preferred (\%)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Language & $n$ & Vidya & Base & Vidya & Base \\
+\midrule
+Bengali & 114 & \textbf{66.7} & 62.3 & \textbf{35.1} & 28.9 \\
+Dogri & 157 & \textbf{71.3} & 68.8 & \textbf{58.0} & 17.2 \\
+English & 173 & \textbf{75.7} & 59.0 & 26.0 & \textbf{57.8} \\
+Hindi & 235 & \textbf{77.9} & 73.2 & 11.5 & \textbf{53.2} \\
+Kashmiri & 73 & \textbf{60.3} & 53.4 & \textbf{56.2} & 32.9 \\
+Maithili & 171 & \textbf{74.9} & 71.9 & 34.5 & \textbf{40.4} \\
+Marathi & 157 & 79.0 & \textbf{79.6} & 21.7 & \textbf{52.2} \\
+Nepali & 195 & 75.4 & \textbf{78.5} & 18.5 & \textbf{55.4} \\
+Tamil & 158 & 68.4 & \textbf{71.5} & \textbf{44.9} & 26.6 \\
+Telugu & 142 & 78.2 & \textbf{78.9} & \textbf{40.8} & 39.4 \\
+Urdu & 182 & \textbf{72.0} & 67.0 & \textbf{44.0} & 30.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Deployment}
 \label{sec:deploy}
@@ -402,13 +483,16 @@ benchmark yet tests this across Indian languages. (3) ARC-, MMLU- and GSM8K-Indi
 benchmarks and may carry translation artefacts and Western-centric content. (4) MILU, Belebele and ParamBench were
 not included in the contamination check; because the data was generated from NCERT-style prompts rather than
 examination papers we consider substantial overlap unlikely, but it is unmeasured. (5) Each configuration was
-evaluated once with greedy decoding; standard errors reflect item sampling, not training variance.
+evaluated once with greedy decoding; standard errors reflect item sampling, not training variance. (6) The tutoring
+evaluation uses a single LLM judge, whose preferences are sensitive to answer length, and reference answers come
+from the same generator family as the training data; a human evaluation by teachers is still needed.
 
 \section{Conclusion and Future Work}
 
-Vidya-4B v1 is DPULSE AI's open-weight tutoring model for Indian languages. It leads Qwen3.5-4B and the Indian
-models of up to 4B parameters we tested on all six benchmark averages, answers in the student's script 99.4\% of the
-time, and keeps its base model's knowledge. Three practical lessons from building it are to audit synthetic data
+Vidya-4B v1 is DPULSE AI's open-weight tutoring model for Indian languages. It leads Qwen3.5-4B, Gemma~3 4B,
+Llama~3.2 3B and the Indian models of up to 4B parameters we tested on all six benchmark averages, answers in the
+student's script 99.4\% of the time, keeps its base model's knowledge, and gives significantly more correct,
+consistently step-by-step answers than its base model on held-out NCERT questions. Three practical lessons from building it are to audit synthetic data
 before training, to verify answers with a model outside the generator's family, and to check evaluation outputs
 against published numbers.
 

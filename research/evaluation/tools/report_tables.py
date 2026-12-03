@@ -24,6 +24,8 @@ MODELS = [
     ("vidya-v2-4b", "Vidya-4B v1", "8B (4B effective)", "ours; built on Gemma 4 E4B-it"),
     ("gemma-4-e4b-it", "Gemma 4 E4B-it", "8B (4B effective)", "base of Vidya-4B"),
     ("qwen3.5-4b", "Qwen3.5-4B", "4B", ""),
+    ("gemma-3-4b-it", "Gemma 3 4B-it", "4B", ""),
+    ("llama-3.2-3b-instruct", "Llama 3.2 3B-Instruct", "3B", ""),
     ("sarvam-1", "Sarvam-1", "2B", "base model"),
     ("sarvam-2b-v0.5", "Sarvam-2B v0.5", "2B", "base model"),
     ("param-1-2.9b-instruct", "Param-1-2.9B-Instruct", "2.9B", "English and Hindi only"),
@@ -148,8 +150,10 @@ def main() -> None:
     # LaTeX: comparison models first, base model last and set apart. Bold marks the best
     # comparison model; the base model is shown for reference and never bolded.
     PAPER.mkdir(parents=True, exist_ok=True)
-    order = ["vidya-v2-4b", "qwen3.5-4b", "sarvam-1", "sarvam-2b-v0.5", "param-1-2.9b-instruct", "gemma-4-e4b-it"]
-    short = [r"\textbf{Vidya-4B}", "Qwen3.5-4B", "Sarvam-1", "Sarvam-2B", "Param-1", r"\textit{Gemma-4-E4B (base)}"]
+    order = ["vidya-v2-4b", "qwen3.5-4b", "gemma-3-4b-it", "llama-3.2-3b-instruct", "sarvam-1", "sarvam-2b-v0.5",
+             "param-1-2.9b-instruct", "gemma-4-e4b-it"]
+    short = [r"\textbf{Vidya-4B}", "Qwen3.5-4B", "Gemma-3-4B", "Llama-3.2-3B", "Sarvam-1", "Sarvam-2B", "Param-1",
+             r"\textit{Gemma-4-E4B (base)}"]
     comp = len(order) - 1
     eol = r" \\"
 

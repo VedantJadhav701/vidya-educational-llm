@@ -1,327 +1,475 @@
 model,benchmark,language,score,stderr
 Vidya-4B v1,MILU,average,52.60,0.20
 Qwen3.5-4B,MILU,average,49.36,0.20
+Gemma 3 4B-it,MILU,average,43.99,0.20
+Llama 3.2 3B-Instruct,MILU,average,36.70,0.19
 Sarvam-1,MILU,average,42.47,0.20
 Sarvam-2B v0.5,MILU,average,26.40,0.17
 Param-1-2.9B-Instruct,MILU,average,28.99,0.18
 Vidya-4B v1,MILU,Bengali,53.49,0.61
 Qwen3.5-4B,MILU,Bengali,49.60,0.61
+Gemma 3 4B-it,MILU,Bengali,44.33,0.61
+Llama 3.2 3B-Instruct,MILU,Bengali,35.21,0.59
 Sarvam-1,MILU,Bengali,42.20,0.61
 Sarvam-2B v0.5,MILU,Bengali,26.41,0.54
 Param-1-2.9B-Instruct,MILU,Bengali,26.65,0.54
 Vidya-4B v1,MILU,English,61.49,0.42
 Qwen3.5-4B,MILU,English,63.99,0.41
+Gemma 3 4B-it,MILU,English,55.64,0.43
+Llama 3.2 3B-Instruct,MILU,English,54.49,0.43
 Sarvam-1,MILU,English,47.14,0.43
 Sarvam-2B v0.5,MILU,English,26.48,0.38
 Param-1-2.9B-Instruct,MILU,English,39.96,0.42
 Vidya-4B v1,MILU,Gujarati,50.54,0.72
 Qwen3.5-4B,MILU,Gujarati,48.36,0.72
+Gemma 3 4B-it,MILU,Gujarati,43.33,0.71
+Llama 3.2 3B-Instruct,MILU,Gujarati,34.67,0.69
 Sarvam-1,MILU,Gujarati,42.35,0.71
 Sarvam-2B v0.5,MILU,Gujarati,26.00,0.63
 Param-1-2.9B-Instruct,MILU,Gujarati,26.59,0.64
 Vidya-4B v1,MILU,Hindi,57.61,0.41
 Qwen3.5-4B,MILU,Hindi,50.64,0.41
+Gemma 3 4B-it,MILU,Hindi,46.61,0.41
+Llama 3.2 3B-Instruct,MILU,Hindi,40.39,0.40
 Sarvam-1,MILU,Hindi,43.10,0.41
 Sarvam-2B v0.5,MILU,Hindi,26.80,0.36
 Param-1-2.9B-Instruct,MILU,Hindi,33.26,0.39
 Vidya-4B v1,MILU,Kannada,51.56,0.63
 Qwen3.5-4B,MILU,Kannada,48.72,0.63
+Gemma 3 4B-it,MILU,Kannada,41.50,0.62
+Llama 3.2 3B-Instruct,MILU,Kannada,33.19,0.60
 Sarvam-1,MILU,Kannada,43.76,0.63
 Sarvam-2B v0.5,MILU,Kannada,26.03,0.56
 Param-1-2.9B-Instruct,MILU,Kannada,28.04,0.57
 Vidya-4B v1,MILU,Malayalam,51.03,0.76
 Qwen3.5-4B,MILU,Malayalam,46.91,0.76
+Gemma 3 4B-it,MILU,Malayalam,41.54,0.75
+Llama 3.2 3B-Instruct,MILU,Malayalam,32.15,0.71
 Sarvam-1,MILU,Malayalam,42.33,0.75
 Sarvam-2B v0.5,MILU,Malayalam,25.94,0.67
 Param-1-2.9B-Instruct,MILU,Malayalam,27.17,0.68
 Vidya-4B v1,MILU,Marathi,52.30,0.60
 Qwen3.5-4B,MILU,Marathi,46.52,0.60
+Gemma 3 4B-it,MILU,Marathi,43.63,0.60
+Llama 3.2 3B-Instruct,MILU,Marathi,35.88,0.58
 Sarvam-1,MILU,Marathi,40.92,0.59
 Sarvam-2B v0.5,MILU,Marathi,25.88,0.53
 Param-1-2.9B-Instruct,MILU,Marathi,29.12,0.55
 Vidya-4B v1,MILU,Punjabi,50.38,0.78
 Qwen3.5-4B,MILU,Punjabi,47.21,0.78
+Gemma 3 4B-it,MILU,Punjabi,40.40,0.77
+Llama 3.2 3B-Instruct,MILU,Punjabi,35.25,0.75
 Sarvam-1,MILU,Punjabi,43.40,0.77
 Sarvam-2B v0.5,MILU,Punjabi,26.88,0.69
 Param-1-2.9B-Instruct,MILU,Punjabi,25.62,0.68
 Vidya-4B v1,MILU,Tamil,49.44,0.63
 Qwen3.5-4B,MILU,Tamil,46.58,0.62
+Gemma 3 4B-it,MILU,Tamil,42.06,0.62
+Llama 3.2 3B-Instruct,MILU,Tamil,33.69,0.59
 Sarvam-1,MILU,Tamil,39.14,0.61
 Sarvam-2B v0.5,MILU,Tamil,27.32,0.56
 Param-1-2.9B-Instruct,MILU,Tamil,26.44,0.55
 Vidya-4B v1,MILU,Telugu,48.21,0.58
 Qwen3.5-4B,MILU,Telugu,45.03,0.58
+Gemma 3 4B-it,MILU,Telugu,40.83,0.58
+Llama 3.2 3B-Instruct,MILU,Telugu,32.08,0.55
 Sarvam-1,MILU,Telugu,40.38,0.57
 Sarvam-2B v0.5,MILU,Telugu,26.27,0.52
 Param-1-2.9B-Instruct,MILU,Telugu,27.07,0.52
 Vidya-4B v1,MMLU-Indic,average,50.24,0.13
 Qwen3.5-4B,MMLU-Indic,average,47.19,0.13
+Gemma 3 4B-it,MMLU-Indic,average,42.19,0.13
+Llama 3.2 3B-Instruct,MMLU-Indic,average,36.45,0.13
 Sarvam-1,MMLU-Indic,average,42.86,0.13
 Sarvam-2B v0.5,MMLU-Indic,average,24.52,0.11
 Param-1-2.9B-Instruct,MMLU-Indic,average,28.76,0.12
 Vidya-4B v1,MMLU-Indic,Bengali,49.80,0.42
 Qwen3.5-4B,MMLU-Indic,Bengali,46.55,0.42
+Gemma 3 4B-it,MMLU-Indic,Bengali,41.87,0.42
+Llama 3.2 3B-Instruct,MMLU-Indic,Bengali,35.19,0.40
 Sarvam-1,MMLU-Indic,Bengali,42.22,0.42
 Sarvam-2B v0.5,MMLU-Indic,Bengali,24.01,0.36
 Param-1-2.9B-Instruct,MMLU-Indic,Bengali,26.67,0.37
 Vidya-4B v1,MMLU-Indic,English,67.90,0.39
 Qwen3.5-4B,MMLU-Indic,English,73.13,0.37
+Gemma 3 4B-it,MMLU-Indic,English,57.24,0.42
+Llama 3.2 3B-Instruct,MMLU-Indic,English,60.48,0.41
 Sarvam-1,MMLU-Indic,English,48.87,0.42
 Sarvam-2B v0.5,MMLU-Indic,English,25.78,0.37
 Param-1-2.9B-Instruct,MMLU-Indic,English,42.71,0.42
 Vidya-4B v1,MMLU-Indic,Gujarati,48.67,0.42
 Qwen3.5-4B,MMLU-Indic,Gujarati,44.77,0.42
+Gemma 3 4B-it,MMLU-Indic,Gujarati,40.87,0.41
+Llama 3.2 3B-Instruct,MMLU-Indic,Gujarati,32.72,0.40
 Sarvam-1,MMLU-Indic,Gujarati,42.89,0.42
 Sarvam-2B v0.5,MMLU-Indic,Gujarati,24.51,0.36
 Param-1-2.9B-Instruct,MMLU-Indic,Gujarati,24.53,0.36
 Vidya-4B v1,MMLU-Indic,Hindi,52.36,0.42
 Qwen3.5-4B,MMLU-Indic,Hindi,49.34,0.42
+Gemma 3 4B-it,MMLU-Indic,Hindi,44.50,0.42
+Llama 3.2 3B-Instruct,MMLU-Indic,Hindi,39.00,0.41
 Sarvam-1,MMLU-Indic,Hindi,44.11,0.42
 Sarvam-2B v0.5,MMLU-Indic,Hindi,24.48,0.36
 Param-1-2.9B-Instruct,MMLU-Indic,Hindi,34.90,0.40
 Vidya-4B v1,MMLU-Indic,Kannada,46.52,0.42
 Qwen3.5-4B,MMLU-Indic,Kannada,44.12,0.42
+Gemma 3 4B-it,MMLU-Indic,Kannada,38.85,0.41
+Llama 3.2 3B-Instruct,MMLU-Indic,Kannada,32.62,0.40
 Sarvam-1,MMLU-Indic,Kannada,42.21,0.42
 Sarvam-2B v0.5,MMLU-Indic,Kannada,24.26,0.36
 Param-1-2.9B-Instruct,MMLU-Indic,Kannada,26.93,0.37
 Vidya-4B v1,MMLU-Indic,Malayalam,47.76,0.42
 Qwen3.5-4B,MMLU-Indic,Malayalam,43.26,0.42
+Gemma 3 4B-it,MMLU-Indic,Malayalam,38.56,0.41
+Llama 3.2 3B-Instruct,MMLU-Indic,Malayalam,31.19,0.39
 Sarvam-1,MMLU-Indic,Malayalam,41.34,0.42
 Sarvam-2B v0.5,MMLU-Indic,Malayalam,24.05,0.36
 Param-1-2.9B-Instruct,MMLU-Indic,Malayalam,25.97,0.37
 Vidya-4B v1,MMLU-Indic,Marathi,49.74,0.42
 Qwen3.5-4B,MMLU-Indic,Marathi,44.37,0.42
+Gemma 3 4B-it,MMLU-Indic,Marathi,41.05,0.42
+Llama 3.2 3B-Instruct,MMLU-Indic,Marathi,35.10,0.40
 Sarvam-1,MMLU-Indic,Marathi,43.63,0.42
 Sarvam-2B v0.5,MMLU-Indic,Marathi,24.22,0.36
 Param-1-2.9B-Instruct,MMLU-Indic,Marathi,27.95,0.38
 Vidya-4B v1,MMLU-Indic,Punjabi,46.47,0.42
 Qwen3.5-4B,MMLU-Indic,Punjabi,43.87,0.42
+Gemma 3 4B-it,MMLU-Indic,Punjabi,38.32,0.41
+Llama 3.2 3B-Instruct,MMLU-Indic,Punjabi,32.53,0.40
 Sarvam-1,MMLU-Indic,Punjabi,41.17,0.42
 Sarvam-2B v0.5,MMLU-Indic,Punjabi,24.48,0.36
 Param-1-2.9B-Instruct,MMLU-Indic,Punjabi,24.35,0.36
 Vidya-4B v1,MMLU-Indic,Tamil,45.48,0.42
 Qwen3.5-4B,MMLU-Indic,Tamil,40.87,0.41
+Gemma 3 4B-it,MMLU-Indic,Tamil,39.52,0.41
+Llama 3.2 3B-Instruct,MMLU-Indic,Tamil,32.51,0.40
 Sarvam-1,MMLU-Indic,Tamil,40.25,0.41
 Sarvam-2B v0.5,MMLU-Indic,Tamil,24.74,0.36
 Param-1-2.9B-Instruct,MMLU-Indic,Tamil,26.97,0.37
 Vidya-4B v1,MMLU-Indic,Telugu,47.71,0.42
 Qwen3.5-4B,MMLU-Indic,Telugu,41.65,0.42
+Gemma 3 4B-it,MMLU-Indic,Telugu,41.11,0.42
+Llama 3.2 3B-Instruct,MMLU-Indic,Telugu,33.18,0.40
 Sarvam-1,MMLU-Indic,Telugu,41.94,0.42
 Sarvam-2B v0.5,MMLU-Indic,Telugu,24.68,0.36
 Param-1-2.9B-Instruct,MMLU-Indic,Telugu,26.62,0.37
 Vidya-4B v1,ARC-Challenge-Indic,average,39.09,0.45
 Qwen3.5-4B,ARC-Challenge-Indic,average,36.95,0.45
+Gemma 3 4B-it,ARC-Challenge-Indic,average,36.19,0.44
+Llama 3.2 3B-Instruct,ARC-Challenge-Indic,average,30.03,0.42
 Sarvam-1,ARC-Challenge-Indic,average,38.70,0.45
 Sarvam-2B v0.5,ARC-Challenge-Indic,average,31.80,0.43
 Param-1-2.9B-Instruct,ARC-Challenge-Indic,average,28.37,0.42
 Vidya-4B v1,ARC-Challenge-Indic,Bengali,37.48,1.43
 Qwen3.5-4B,ARC-Challenge-Indic,Bengali,37.65,1.43
+Gemma 3 4B-it,ARC-Challenge-Indic,Bengali,34.09,1.40
+Llama 3.2 3B-Instruct,ARC-Challenge-Indic,Bengali,28.78,1.34
 Sarvam-1,ARC-Challenge-Indic,Bengali,38.35,1.43
 Sarvam-2B v0.5,ARC-Challenge-Indic,Bengali,30.52,1.36
 Param-1-2.9B-Instruct,ARC-Challenge-Indic,Bengali,25.91,1.29
 Vidya-4B v1,ARC-Challenge-Indic,English,54.32,1.47
 Qwen3.5-4B,ARC-Challenge-Indic,English,53.97,1.47
+Gemma 3 4B-it,ARC-Challenge-Indic,English,56.67,1.46
+Llama 3.2 3B-Instruct,ARC-Challenge-Indic,English,45.60,1.47
 Sarvam-1,ARC-Challenge-Indic,English,50.83,1.48
 Sarvam-2B v0.5,ARC-Challenge-Indic,English,41.33,1.45
 Param-1-2.9B-Instruct,ARC-Challenge-Indic,English,45.60,1.47
 Vidya-4B v1,ARC-Challenge-Indic,Gujarati,39.57,1.44
 Qwen3.5-4B,ARC-Challenge-Indic,Gujarati,36.17,1.42
+Gemma 3 4B-it,ARC-Challenge-Indic,Gujarati,35.74,1.41
+Llama 3.2 3B-Instruct,ARC-Challenge-Indic,Gujarati,26.61,1.30
 Sarvam-1,ARC-Challenge-Indic,Gujarati,39.30,1.44
 Sarvam-2B v0.5,ARC-Challenge-Indic,Gujarati,31.57,1.37
 Param-1-2.9B-Instruct,ARC-Challenge-Indic,Gujarati,25.22,1.28
 Vidya-4B v1,ARC-Challenge-Indic,Hindi,40.61,1.45
 Qwen3.5-4B,ARC-Challenge-Indic,Hindi,37.57,1.43
+Gemma 3 4B-it,ARC-Challenge-Indic,Hindi,38.43,1.44
+Llama 3.2 3B-Instruct,ARC-Challenge-Indic,Hindi,32.09,1.38
 Sarvam-1,ARC-Challenge-Indic,Hindi,39.22,1.44
 Sarvam-2B v0.5,ARC-Challenge-Indic,Hindi,32.26,1.38
 Param-1-2.9B-Instruct,ARC-Challenge-Indic,Hindi,32.35,1.38
 Vidya-4B v1,ARC-Challenge-Indic,Kannada,35.83,1.41
 Qwen3.5-4B,ARC-Challenge-Indic,Kannada,33.74,1.39
+Gemma 3 4B-it,ARC-Challenge-Indic,Kannada,30.26,1.36
+Llama 3.2 3B-Instruct,ARC-Challenge-Indic,Kannada,25.39,1.28
 Sarvam-1,ARC-Challenge-Indic,Kannada,34.35,1.40
 Sarvam-2B v0.5,ARC-Challenge-Indic,Kannada,28.09,1.33
 Param-1-2.9B-Instruct,ARC-Challenge-Indic,Kannada,24.61,1.27
 Vidya-4B v1,ARC-Challenge-Indic,Malayalam,37.74,1.43
 Qwen3.5-4B,ARC-Challenge-Indic,Malayalam,34.00,1.40
+Gemma 3 4B-it,ARC-Challenge-Indic,Malayalam,31.22,1.37
+Llama 3.2 3B-Instruct,ARC-Challenge-Indic,Malayalam,27.57,1.32
 Sarvam-1,ARC-Challenge-Indic,Malayalam,36.87,1.42
 Sarvam-2B v0.5,ARC-Challenge-Indic,Malayalam,30.96,1.36
 Param-1-2.9B-Instruct,ARC-Challenge-Indic,Malayalam,28.70,1.33
 Vidya-4B v1,ARC-Challenge-Indic,Marathi,34.70,1.40
 Qwen3.5-4B,ARC-Challenge-Indic,Marathi,35.57,1.41
+Gemma 3 4B-it,ARC-Challenge-Indic,Marathi,33.74,1.39
+Llama 3.2 3B-Instruct,ARC-Challenge-Indic,Marathi,29.48,1.35
 Sarvam-1,ARC-Challenge-Indic,Marathi,35.65,1.41
 Sarvam-2B v0.5,ARC-Challenge-Indic,Marathi,31.65,1.37
 Param-1-2.9B-Instruct,ARC-Challenge-Indic,Marathi,25.39,1.28
 Vidya-4B v1,ARC-Challenge-Indic,Punjabi,33.74,1.39
 Qwen3.5-4B,ARC-Challenge-Indic,Punjabi,32.52,1.38
+Gemma 3 4B-it,ARC-Challenge-Indic,Punjabi,30.78,1.36
+Llama 3.2 3B-Instruct,ARC-Challenge-Indic,Punjabi,26.70,1.31
 Sarvam-1,ARC-Challenge-Indic,Punjabi,38.43,1.44
 Sarvam-2B v0.5,ARC-Challenge-Indic,Punjabi,31.13,1.37
 Param-1-2.9B-Instruct,ARC-Challenge-Indic,Punjabi,24.35,1.27
 Vidya-4B v1,ARC-Challenge-Indic,Tamil,39.57,1.44
 Qwen3.5-4B,ARC-Challenge-Indic,Tamil,33.83,1.40
+Gemma 3 4B-it,ARC-Challenge-Indic,Tamil,35.91,1.42
+Llama 3.2 3B-Instruct,ARC-Challenge-Indic,Tamil,27.04,1.31
 Sarvam-1,ARC-Challenge-Indic,Tamil,36.61,1.42
 Sarvam-2B v0.5,ARC-Challenge-Indic,Tamil,30.09,1.35
 Param-1-2.9B-Instruct,ARC-Challenge-Indic,Tamil,26.61,1.30
 Vidya-4B v1,ARC-Challenge-Indic,Telugu,37.39,1.43
 Qwen3.5-4B,ARC-Challenge-Indic,Telugu,34.52,1.40
+Gemma 3 4B-it,ARC-Challenge-Indic,Telugu,35.04,1.41
+Llama 3.2 3B-Instruct,ARC-Challenge-Indic,Telugu,31.04,1.36
 Sarvam-1,ARC-Challenge-Indic,Telugu,37.39,1.43
 Sarvam-2B v0.5,ARC-Challenge-Indic,Telugu,30.43,1.36
 Param-1-2.9B-Instruct,ARC-Challenge-Indic,Telugu,24.96,1.28
 Vidya-4B v1,Belebele (Indic),average,74.64,0.42
 Qwen3.5-4B,Belebele (Indic),average,67.65,0.45
+Gemma 3 4B-it,Belebele (Indic),average,61.36,0.46
+Llama 3.2 3B-Instruct,Belebele (Indic),average,47.89,0.47
 Sarvam-1,Belebele (Indic),average,54.15,0.47
 Sarvam-2B v0.5,Belebele (Indic),average,26.11,0.42
 Param-1-2.9B-Instruct,Belebele (Indic),average,29.55,0.43
 Vidya-4B v1,Belebele (Indic),Bengali,76.67,1.41
 Qwen3.5-4B,Belebele (Indic),Bengali,69.22,1.54
+Gemma 3 4B-it,Belebele (Indic),Bengali,61.89,1.62
+Llama 3.2 3B-Instruct,Belebele (Indic),Bengali,49.89,1.67
 Sarvam-1,Belebele (Indic),Bengali,56.00,1.66
 Sarvam-2B v0.5,Belebele (Indic),Bengali,23.44,1.41
 Param-1-2.9B-Instruct,Belebele (Indic),Bengali,26.33,1.47
 Vidya-4B v1,Belebele (Indic),English,91.67,0.92
 Qwen3.5-4B,Belebele (Indic),English,89.00,1.04
+Gemma 3 4B-it,Belebele (Indic),English,80.78,1.31
+Llama 3.2 3B-Instruct,Belebele (Indic),English,84.33,1.21
 Sarvam-1,Belebele (Indic),English,67.44,1.56
 Sarvam-2B v0.5,Belebele (Indic),English,28.56,1.51
 Param-1-2.9B-Instruct,Belebele (Indic),English,53.00,1.66
 Vidya-4B v1,Belebele (Indic),Gujarati,71.89,1.50
 Qwen3.5-4B,Belebele (Indic),Gujarati,62.33,1.62
+Gemma 3 4B-it,Belebele (Indic),Gujarati,57.56,1.65
+Llama 3.2 3B-Instruct,Belebele (Indic),Gujarati,38.44,1.62
 Sarvam-1,Belebele (Indic),Gujarati,57.56,1.65
 Sarvam-2B v0.5,Belebele (Indic),Gujarati,27.67,1.49
 Param-1-2.9B-Instruct,Belebele (Indic),Gujarati,22.11,1.38
 Vidya-4B v1,Belebele (Indic),Hindi,73.44,1.47
 Qwen3.5-4B,Belebele (Indic),Hindi,67.89,1.56
+Gemma 3 4B-it,Belebele (Indic),Hindi,62.89,1.61
+Llama 3.2 3B-Instruct,Belebele (Indic),Hindi,54.67,1.66
 Sarvam-1,Belebele (Indic),Hindi,58.89,1.64
 Sarvam-2B v0.5,Belebele (Indic),Hindi,24.11,1.43
 Param-1-2.9B-Instruct,Belebele (Indic),Hindi,38.78,1.63
 Vidya-4B v1,Belebele (Indic),Kannada,73.11,1.48
 Qwen3.5-4B,Belebele (Indic),Kannada,68.67,1.55
+Gemma 3 4B-it,Belebele (Indic),Kannada,59.11,1.64
+Llama 3.2 3B-Instruct,Belebele (Indic),Kannada,39.56,1.63
 Sarvam-1,Belebele (Indic),Kannada,60.11,1.63
 Sarvam-2B v0.5,Belebele (Indic),Kannada,25.89,1.46
 Param-1-2.9B-Instruct,Belebele (Indic),Kannada,26.33,1.47
 Vidya-4B v1,Belebele (Indic),Malayalam,73.78,1.47
 Qwen3.5-4B,Belebele (Indic),Malayalam,68.00,1.56
+Gemma 3 4B-it,Belebele (Indic),Malayalam,58.78,1.64
+Llama 3.2 3B-Instruct,Belebele (Indic),Malayalam,42.67,1.65
 Sarvam-1,Belebele (Indic),Malayalam,57.00,1.65
 Sarvam-2B v0.5,Belebele (Indic),Malayalam,27.67,1.49
 Param-1-2.9B-Instruct,Belebele (Indic),Malayalam,28.89,1.51
 Vidya-4B v1,Belebele (Indic),Marathi,74.78,1.45
 Qwen3.5-4B,Belebele (Indic),Marathi,66.56,1.57
+Gemma 3 4B-it,Belebele (Indic),Marathi,63.33,1.61
+Llama 3.2 3B-Instruct,Belebele (Indic),Marathi,51.44,1.67
 Sarvam-1,Belebele (Indic),Marathi,61.78,1.62
 Sarvam-2B v0.5,Belebele (Indic),Marathi,27.44,1.49
 Param-1-2.9B-Instruct,Belebele (Indic),Marathi,26.22,1.47
 Vidya-4B v1,Belebele (Indic),Nepali,71.00,1.51
 Qwen3.5-4B,Belebele (Indic),Nepali,61.78,1.62
+Gemma 3 4B-it,Belebele (Indic),Nepali,56.00,1.66
+Llama 3.2 3B-Instruct,Belebele (Indic),Nepali,39.67,1.63
 Sarvam-1,Belebele (Indic),Nepali,37.00,1.61
 Sarvam-2B v0.5,Belebele (Indic),Nepali,26.33,1.47
 Param-1-2.9B-Instruct,Belebele (Indic),Nepali,27.89,1.50
 Vidya-4B v1,Belebele (Indic),Punjabi,73.33,1.47
 Qwen3.5-4B,Belebele (Indic),Punjabi,66.33,1.58
+Gemma 3 4B-it,Belebele (Indic),Punjabi,54.44,1.66
+Llama 3.2 3B-Instruct,Belebele (Indic),Punjabi,42.11,1.65
 Sarvam-1,Belebele (Indic),Punjabi,55.33,1.66
 Sarvam-2B v0.5,Belebele (Indic),Punjabi,25.00,1.44
 Param-1-2.9B-Instruct,Belebele (Indic),Punjabi,23.33,1.41
 Vidya-4B v1,Belebele (Indic),Tamil,72.89,1.48
 Qwen3.5-4B,Belebele (Indic),Tamil,63.78,1.60
+Gemma 3 4B-it,Belebele (Indic),Tamil,61.89,1.62
+Llama 3.2 3B-Instruct,Belebele (Indic),Tamil,43.67,1.65
 Sarvam-1,Belebele (Indic),Tamil,58.44,1.64
 Sarvam-2B v0.5,Belebele (Indic),Tamil,27.78,1.49
 Param-1-2.9B-Instruct,Belebele (Indic),Tamil,27.44,1.49
 Vidya-4B v1,Belebele (Indic),Telugu,68.44,1.55
 Qwen3.5-4B,Belebele (Indic),Telugu,61.67,1.62
+Gemma 3 4B-it,Belebele (Indic),Telugu,59.44,1.64
+Llama 3.2 3B-Instruct,Belebele (Indic),Telugu,39.78,1.63
 Sarvam-1,Belebele (Indic),Telugu,53.67,1.66
 Sarvam-2B v0.5,Belebele (Indic),Telugu,27.89,1.50
 Param-1-2.9B-Instruct,Belebele (Indic),Telugu,29.00,1.51
 Vidya-4B v1,Belebele (Indic),Urdu,74.67,1.45
 Qwen3.5-4B,Belebele (Indic),Urdu,66.56,1.57
+Gemma 3 4B-it,Belebele (Indic),Urdu,60.22,1.63
+Llama 3.2 3B-Instruct,Belebele (Indic),Urdu,48.44,1.67
 Sarvam-1,Belebele (Indic),Urdu,26.56,1.47
 Sarvam-2B v0.5,Belebele (Indic),Urdu,21.56,1.37
 Param-1-2.9B-Instruct,Belebele (Indic),Urdu,25.22,1.45
 Vidya-4B v1,ParamBench,average,33.69,0.63
 Qwen3.5-4B,ParamBench,average,29.20,0.61
+Gemma 3 4B-it,ParamBench,average,29.51,0.61
+Llama 3.2 3B-Instruct,ParamBench,average,27.06,0.59
 Sarvam-1,ParamBench,average,28.76,0.60
 Sarvam-2B v0.5,ParamBench,average,25.42,0.58
 Param-1-2.9B-Instruct,ParamBench,average,25.12,0.58
 Vidya-4B v1,ParamBench,Dogri,37.39,1.51
 Qwen3.5-4B,ParamBench,Dogri,30.96,1.44
+Gemma 3 4B-it,ParamBench,Dogri,31.74,1.45
+Llama 3.2 3B-Instruct,ParamBench,Dogri,27.17,1.39
 Sarvam-1,ParamBench,Dogri,27.56,1.39
 Sarvam-2B v0.5,ParamBench,Dogri,25.12,1.35
 Param-1-2.9B-Instruct,ParamBench,Dogri,26.97,1.39
 Vidya-4B v1,ParamBench,Gujarati,28.64,1.40
 Qwen3.5-4B,ParamBench,Gujarati,27.20,1.38
+Gemma 3 4B-it,ParamBench,Gujarati,27.39,1.38
+Llama 3.2 3B-Instruct,ParamBench,Gujarati,26.34,1.36
 Sarvam-1,ParamBench,Gujarati,25.57,1.35
 Sarvam-2B v0.5,ParamBench,Gujarati,24.43,1.33
 Param-1-2.9B-Instruct,ParamBench,Gujarati,25.29,1.35
 Vidya-4B v1,ParamBench,Maithili,31.49,1.30
 Qwen3.5-4B,ParamBench,Maithili,26.91,1.24
+Gemma 3 4B-it,ParamBench,Maithili,26.75,1.23
+Llama 3.2 3B-Instruct,ParamBench,Maithili,23.64,1.19
 Sarvam-1,ParamBench,Maithili,31.57,1.30
 Sarvam-2B v0.5,ParamBench,Maithili,26.67,1.23
 Param-1-2.9B-Instruct,ParamBench,Maithili,23.17,1.18
 Vidya-4B v1,ParamBench,Marathi,38.55,1.38
 Qwen3.5-4B,ParamBench,Marathi,32.21,1.32
+Gemma 3 4B-it,ParamBench,Marathi,31.89,1.32
+Llama 3.2 3B-Instruct,ParamBench,Marathi,29.24,1.29
 Sarvam-1,ParamBench,Marathi,31.24,1.31
 Sarvam-2B v0.5,ParamBench,Marathi,25.94,1.24
 Param-1-2.9B-Instruct,ParamBench,Marathi,25.70,1.24
 Vidya-4B v1,ParamBench,Nepali,32.37,1.45
 Qwen3.5-4B,ParamBench,Nepali,28.71,1.40
+Gemma 3 4B-it,ParamBench,Nepali,29.77,1.42
+Llama 3.2 3B-Instruct,ParamBench,Nepali,28.90,1.41
 Sarvam-1,ParamBench,Nepali,27.84,1.39
 Sarvam-2B v0.5,ParamBench,Nepali,24.95,1.34
 Param-1-2.9B-Instruct,ParamBench,Nepali,24.47,1.34
 Vidya-4B v1,GSM8K-Indic,average,81.99,0.33
 Qwen3.5-4B,GSM8K-Indic,average,77.41,0.36
+Gemma 3 4B-it,GSM8K-Indic,average,67.87,0.40
+Llama 3.2 3B-Instruct,GSM8K-Indic,average,41.87,0.41
 Param-1-2.9B-Instruct,GSM8K-Indic,average,7.89,0.20
 Vidya-4B v1,GSM8K-Indic,Bengali,81.80,1.06
 Qwen3.5-4B,GSM8K-Indic,Bengali,79.15,1.12
+Gemma 3 4B-it,GSM8K-Indic,Bengali,68.92,1.27
+Llama 3.2 3B-Instruct,GSM8K-Indic,Bengali,54.74,1.37
 Param-1-2.9B-Instruct,GSM8K-Indic,Bengali,2.35,0.42
 Vidya-4B v1,GSM8K-Indic,English,83.32,1.03
 Qwen3.5-4B,GSM8K-Indic,English,85.67,0.97
+Gemma 3 4B-it,GSM8K-Indic,English,90.30,0.82
+Llama 3.2 3B-Instruct,GSM8K-Indic,English,72.02,1.24
 Param-1-2.9B-Instruct,GSM8K-Indic,English,44.58,1.37
 Vidya-4B v1,GSM8K-Indic,Gujarati,82.87,1.04
 Qwen3.5-4B,GSM8K-Indic,Gujarati,74.75,1.20
+Gemma 3 4B-it,GSM8K-Indic,Gujarati,68.46,1.28
+Llama 3.2 3B-Instruct,GSM8K-Indic,Gujarati,28.05,1.24
 Param-1-2.9B-Instruct,GSM8K-Indic,Gujarati,0.30,0.15
 Vidya-4B v1,GSM8K-Indic,Hindi,83.24,1.03
 Qwen3.5-4B,GSM8K-Indic,Hindi,80.59,1.09
+Gemma 3 4B-it,GSM8K-Indic,Hindi,71.27,1.25
+Llama 3.2 3B-Instruct,GSM8K-Indic,Hindi,55.12,1.37
 Param-1-2.9B-Instruct,GSM8K-Indic,Hindi,21.08,1.12
 Vidya-4B v1,GSM8K-Indic,Kannada,81.43,1.07
 Qwen3.5-4B,GSM8K-Indic,Kannada,76.80,1.16
+Gemma 3 4B-it,GSM8K-Indic,Kannada,61.11,1.34
+Llama 3.2 3B-Instruct,GSM8K-Indic,Kannada,29.04,1.25
 Param-1-2.9B-Instruct,GSM8K-Indic,Kannada,1.36,0.32
 Vidya-4B v1,GSM8K-Indic,Malayalam,80.44,1.09
 Qwen3.5-4B,GSM8K-Indic,Malayalam,75.66,1.18
+Gemma 3 4B-it,GSM8K-Indic,Malayalam,62.70,1.33
+Llama 3.2 3B-Instruct,GSM8K-Indic,Malayalam,24.26,1.18
 Param-1-2.9B-Instruct,GSM8K-Indic,Malayalam,2.43,0.42
 Vidya-4B v1,GSM8K-Indic,Marathi,81.96,1.06
 Qwen3.5-4B,GSM8K-Indic,Marathi,76.35,1.17
+Gemma 3 4B-it,GSM8K-Indic,Marathi,66.87,1.30
+Llama 3.2 3B-Instruct,GSM8K-Indic,Marathi,36.92,1.33
 Param-1-2.9B-Instruct,GSM8K-Indic,Marathi,2.58,0.44
 Vidya-4B v1,GSM8K-Indic,Punjabi,79.98,1.10
 Qwen3.5-4B,GSM8K-Indic,Punjabi,73.69,1.21
+Gemma 3 4B-it,GSM8K-Indic,Punjabi,57.62,1.36
+Llama 3.2 3B-Instruct,GSM8K-Indic,Punjabi,34.95,1.31
 Param-1-2.9B-Instruct,GSM8K-Indic,Punjabi,0.91,0.26
 Vidya-4B v1,GSM8K-Indic,Tamil,82.18,1.05
 Qwen3.5-4B,GSM8K-Indic,Tamil,75.89,1.18
+Gemma 3 4B-it,GSM8K-Indic,Tamil,66.64,1.30
+Llama 3.2 3B-Instruct,GSM8K-Indic,Tamil,33.28,1.30
 Param-1-2.9B-Instruct,GSM8K-Indic,Tamil,1.97,0.38
 Vidya-4B v1,GSM8K-Indic,Telugu,82.71,1.04
 Qwen3.5-4B,GSM8K-Indic,Telugu,75.59,1.18
+Gemma 3 4B-it,GSM8K-Indic,Telugu,64.82,1.32
+Llama 3.2 3B-Instruct,GSM8K-Indic,Telugu,50.34,1.38
 Param-1-2.9B-Instruct,GSM8K-Indic,Telugu,1.36,0.32
 Vidya-4B v1,Script fidelity (GSM8K-Indic),average,99.40,0.05
 Qwen3.5-4B,Script fidelity (GSM8K-Indic),average,99.33,0.02
+Gemma 3 4B-it,Script fidelity (GSM8K-Indic),average,95.80,0.12
+Llama 3.2 3B-Instruct,Script fidelity (GSM8K-Indic),average,99.86,0.01
 Param-1-2.9B-Instruct,Script fidelity (GSM8K-Indic),average,67.88,0.30
 Vidya-4B v1,Script fidelity (GSM8K-Indic),Bengali,99.33,0.11
 Qwen3.5-4B,Script fidelity (GSM8K-Indic),Bengali,99.35,0.08
+Gemma 3 4B-it,Script fidelity (GSM8K-Indic),Bengali,99.05,0.11
+Llama 3.2 3B-Instruct,Script fidelity (GSM8K-Indic),Bengali,99.70,0.05
 Param-1-2.9B-Instruct,Script fidelity (GSM8K-Indic),Bengali,61.17,1.26
 Vidya-4B v1,Script fidelity (GSM8K-Indic),English,100.00,
 Qwen3.5-4B,Script fidelity (GSM8K-Indic),English,100.00,
+Gemma 3 4B-it,Script fidelity (GSM8K-Indic),English,100.00,
+Llama 3.2 3B-Instruct,Script fidelity (GSM8K-Indic),English,100.00,
 Param-1-2.9B-Instruct,Script fidelity (GSM8K-Indic),English,100.00,
 Vidya-4B v1,Script fidelity (GSM8K-Indic),Gujarati,99.74,0.04
 Qwen3.5-4B,Script fidelity (GSM8K-Indic),Gujarati,99.52,0.04
+Gemma 3 4B-it,Script fidelity (GSM8K-Indic),Gujarati,99.41,0.06
+Llama 3.2 3B-Instruct,Script fidelity (GSM8K-Indic),Gujarati,99.89,0.02
 Param-1-2.9B-Instruct,Script fidelity (GSM8K-Indic),Gujarati,2.57,0.39
 Vidya-4B v1,Script fidelity (GSM8K-Indic),Hindi,99.26,0.11
 Qwen3.5-4B,Script fidelity (GSM8K-Indic),Hindi,98.64,0.09
+Gemma 3 4B-it,Script fidelity (GSM8K-Indic),Hindi,98.91,0.10
+Llama 3.2 3B-Instruct,Script fidelity (GSM8K-Indic),Hindi,99.51,0.07
 Param-1-2.9B-Instruct,Script fidelity (GSM8K-Indic),Hindi,98.78,0.11
 Vidya-4B v1,Script fidelity (GSM8K-Indic),Kannada,97.02,0.43
 Qwen3.5-4B,Script fidelity (GSM8K-Indic),Kannada,99.57,0.04
+Gemma 3 4B-it,Script fidelity (GSM8K-Indic),Kannada,78.14,0.88
+Llama 3.2 3B-Instruct,Script fidelity (GSM8K-Indic),Kannada,99.92,0.02
 Param-1-2.9B-Instruct,Script fidelity (GSM8K-Indic),Kannada,38.60,1.29
 Vidya-4B v1,Script fidelity (GSM8K-Indic),Malayalam,99.77,0.03
 Qwen3.5-4B,Script fidelity (GSM8K-Indic),Malayalam,99.33,0.09
+Gemma 3 4B-it,Script fidelity (GSM8K-Indic),Malayalam,88.97,0.55
+Llama 3.2 3B-Instruct,Script fidelity (GSM8K-Indic),Malayalam,99.95,0.01
 Param-1-2.9B-Instruct,Script fidelity (GSM8K-Indic),Malayalam,73.85,1.17
 Vidya-4B v1,Script fidelity (GSM8K-Indic),Marathi,99.76,0.04
 Qwen3.5-4B,Script fidelity (GSM8K-Indic),Marathi,99.29,0.06
+Gemma 3 4B-it,Script fidelity (GSM8K-Indic),Marathi,99.68,0.05
+Llama 3.2 3B-Instruct,Script fidelity (GSM8K-Indic),Marathi,99.88,0.03
 Param-1-2.9B-Instruct,Script fidelity (GSM8K-Indic),Marathi,98.89,0.24
 Vidya-4B v1,Script fidelity (GSM8K-Indic),Punjabi,99.52,0.09
 Qwen3.5-4B,Script fidelity (GSM8K-Indic),Punjabi,98.88,0.07
+Gemma 3 4B-it,Script fidelity (GSM8K-Indic),Punjabi,94.37,0.50
+Llama 3.2 3B-Instruct,Script fidelity (GSM8K-Indic),Punjabi,99.91,0.02
 Param-1-2.9B-Instruct,Script fidelity (GSM8K-Indic),Punjabi,49.35,1.36
 Vidya-4B v1,Script fidelity (GSM8K-Indic),Tamil,99.83,0.03
 Qwen3.5-4B,Script fidelity (GSM8K-Indic),Tamil,99.46,0.05
+Gemma 3 4B-it,Script fidelity (GSM8K-Indic),Tamil,99.77,0.03
+Llama 3.2 3B-Instruct,Script fidelity (GSM8K-Indic),Tamil,99.92,0.02
 Param-1-2.9B-Instruct,Script fidelity (GSM8K-Indic),Tamil,86.58,0.90
 Vidya-4B v1,Script fidelity (GSM8K-Indic),Telugu,99.76,0.04
 Qwen3.5-4B,Script fidelity (GSM8K-Indic),Telugu,99.23,0.06
+Gemma 3 4B-it,Script fidelity (GSM8K-Indic),Telugu,99.71,0.05
+Llama 3.2 3B-Instruct,Script fidelity (GSM8K-Indic),Telugu,99.88,0.03
 Param-1-2.9B-Instruct,Script fidelity (GSM8K-Indic),Telugu,68.99,1.20
