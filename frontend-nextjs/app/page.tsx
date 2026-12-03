@@ -13,18 +13,34 @@ import SiteFooter from '@/components/site/SiteFooter';
 import { KolamMotif, LogoMark } from '@/components/brand/Brand';
 import { LANGUAGES, SCRIPT_COUNT } from '@/lib/languages';
 
-const SUBJECT_SCORES = [
-  { label: 'Chemistry', value: 99.4 },
-  { label: 'Physics', value: 95.6 },
-  { label: 'Biology', value: 95.6 },
-  { label: 'Mathematics', value: 82.5 },
+// Public benchmarks, zero-shot, averaged across languages (research/evaluation/RESULTS.md).
+const BENCH_MODELS = ['Vidya-4B', 'Sarvam-1', 'Param-1', 'Qwen3.5-4B', 'Gemma 4 E4B'] as const;
+const BENCH_NOTES: Record<(typeof BENCH_MODELS)[number], string> = {
+  'Vidya-4B': 'ours',
+  'Sarvam-1': '2B',
+  'Param-1': '2.9B',
+  'Qwen3.5-4B': '4B',
+  'Gemma 4 E4B': 'our base',
+};
+const BENCHMARKS: { name: string; what: string; scores: (number | null)[] }[] = [
+  { name: 'GSM8K-Indic', what: 'Maths word problems', scores: [82.0, null, 7.9, 77.4, 81.7] },
+  { name: 'MILU', what: 'Indian knowledge, exam-style', scores: [52.6, 42.5, 29.0, 49.4, 53.4] },
+  { name: 'MMLU-Indic', what: '57 school & college subjects', scores: [50.2, 42.9, 28.8, 47.2, 51.6] },
+  { name: 'Belebele', what: 'Reading comprehension', scores: [74.6, 54.1, 29.5, 67.6, 76.7] },
+  { name: 'ARC-Indic', what: 'School science reasoning', scores: [39.1, 38.7, 28.4, 37.0, 40.8] },
+  { name: 'ParamBench', what: 'Indian cultural & domain knowledge', scores: [33.7, 28.8, 25.1, 29.2, 34.0] },
 ];
 
-const LANGUAGE_SCORES = [
-  { label: 'English', value: 97.5 },
-  { label: 'Marathi', value: 95.0 },
-  { label: 'Hindi, Maithili, Tamil, Urdu', value: 92.5 },
-  { label: 'Telugu, Bengali', value: 91.9 },
+const MATHS_BY_LANGUAGE = [
+  { label: 'Hindi', value: 83.2 },
+  { label: 'Gujarati', value: 82.9 },
+  { label: 'Telugu', value: 82.7 },
+  { label: 'Tamil', value: 82.2 },
+  { label: 'Marathi', value: 82.0 },
+  { label: 'Bengali', value: 81.8 },
+  { label: 'Kannada', value: 81.4 },
+  { label: 'Malayalam', value: 80.4 },
+  { label: 'Punjabi', value: 80.0 },
 ];
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -300,48 +316,84 @@ export default function Home() {
 
         {/* ───────────── Benchmark ───────────── */}
         <section id="benchmark" className="px-4 sm:px-6 py-24 border-t border-line bg-bg-subtle scroll-mt-16">
-          <div className="mx-auto max-w-[1200px] grid gap-14 lg:grid-cols-[1fr_1.15fr]">
-            <div>
-              <Eyebrow>Benchmark</Eyebrow>
-              <h2 className="mt-5 font-display text-[40px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-balance">
-                Measured, not just claimed
-              </h2>
-              <p className="mt-6 text-[17px] leading-relaxed text-ink-2 max-w-[520px]">
-                We tested Vidya on 64 NCERT-style STEM questions across 8 Indian writing systems. This is our own
-                internal evaluation, and we show every subject, including the one where Vidya still has the most to
-                learn: multi-step maths reasoning.
-              </p>
-              <div className="mt-10 flex items-end gap-4">
-                <span className="font-display text-[88px] leading-none tracking-[-0.03em] text-ink">93.3%</span>
-                <span className="pb-3 text-[15px] text-muted leading-snug">
-                  overall accuracy
-                  <br />
-                  64 questions · v1.0
-                </span>
+          <div className="mx-auto max-w-[1200px]">
+            <div className="grid gap-14 lg:grid-cols-[1fr_1.15fr]">
+              <div>
+                <Eyebrow>Benchmark</Eyebrow>
+                <h2 className="mt-5 font-display text-[40px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-balance">
+                  Measured on public benchmarks
+                </h2>
+                <p className="mt-6 text-[17px] leading-relaxed text-ink-2 max-w-[520px]">
+                  We evaluated Vidya-4B on six public benchmarks, with 256,630 questions across 10 Indian languages and
+                  English, and compared it with Indian and open models of up to 4B parameters. Every model was run
+                  with the same zero-shot setup on the same hardware.
+                </p>
+                <div className="mt-10 flex items-end gap-4">
+                  <span className="font-display text-[88px] leading-none tracking-[-0.03em] text-ink">82.0%</span>
+                  <span className="pb-3 text-[15px] text-muted leading-snug">
+                    on GSM8K-Indic maths
+                    <br />
+                    13,190 problems · 10 languages
+                  </span>
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-line bg-surface p-7 shadow-card">
+                <h3 className="flex items-center gap-2 text-[15px] font-medium text-ink mb-6">
+                  <LanguagesIcon className="w-4 h-4 text-saffron" /> Maths accuracy by language
+                </h3>
+                <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                  {MATHS_BY_LANGUAGE.map((s) => (
+                    <ScoreBar key={s.label} {...s} />
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div className="rounded-3xl border border-line bg-surface p-7 shadow-card">
-                <h3 className="flex items-center gap-2 text-[15px] font-medium text-ink mb-6">
-                  <LineChart className="w-4 h-4 text-saffron" /> By subject
-                </h3>
-                <div className="flex flex-col gap-5">
-                  {SUBJECT_SCORES.map((s) => (
-                    <ScoreBar key={s.label} {...s} />
-                  ))}
-                </div>
+            <div className="mt-14 rounded-3xl border border-line bg-surface shadow-card">
+              <h3 className="flex items-center gap-2 px-7 pt-7 text-[15px] font-medium text-ink">
+                <LineChart className="w-4 h-4 text-saffron" /> Compared with models of similar size
+              </h3>
+              <div className="mt-5 overflow-x-auto">
+                <table className="w-full min-w-[720px] text-left text-[14px]">
+                  <thead>
+                    <tr className="border-b border-line text-muted">
+                      <th scope="col" className="px-7 py-3 font-medium">Benchmark</th>
+                      {BENCH_MODELS.map((m) => (
+                        <th key={m} scope="col" className="px-4 py-3 font-medium text-right">
+                          <span className={m === 'Vidya-4B' ? 'text-ink' : undefined}>{m}</span>
+                          <span className="block text-[12px] font-normal">{BENCH_NOTES[m]}</span>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {BENCHMARKS.map((b) => (
+                      <tr key={b.name} className="border-b border-line last:border-0">
+                        <th scope="row" className="px-7 py-3.5 font-normal">
+                          <span className="text-ink">{b.name}</span>
+                          <span className="block text-[12px] text-muted">{b.what}</span>
+                        </th>
+                        {b.scores.map((s, i) => (
+                          <td
+                            key={BENCH_MODELS[i]}
+                            className={`px-4 py-3.5 text-right font-mono tabular-nums ${
+                              i === 0 ? 'bg-saffron/10 text-ink font-medium' : 'text-ink-2'
+                            }`}
+                          >
+                            {s === null ? '—' : s.toFixed(1)}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-              <div className="rounded-3xl border border-line bg-surface p-7 shadow-card">
-                <h3 className="flex items-center gap-2 text-[15px] font-medium text-ink mb-6">
-                  <LanguagesIcon className="w-4 h-4 text-saffron" /> By language
-                </h3>
-                <div className="flex flex-col gap-5">
-                  {LANGUAGE_SCORES.map((s) => (
-                    <ScoreBar key={s.label} {...s} />
-                  ))}
-                </div>
-              </div>
+              <p className="px-7 py-5 border-t border-line text-[13px] leading-relaxed text-muted">
+                Accuracy (%), zero-shot, averaged across languages. Vidya-4B is fine-tuned from Gemma 4 E4B for
+                step-by-step tutoring; it keeps its base model&apos;s scores within about two points. Sarvam-1 is a
+                base model, so it is not scored on maths. Param-1 covers English and Hindi only.
+              </p>
             </div>
           </div>
         </section>
