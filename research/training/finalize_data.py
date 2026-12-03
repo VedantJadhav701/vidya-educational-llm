@@ -58,7 +58,7 @@ with Gemma 4 31B). Built by `research/training/prepare_data.py` and `finalize_da
    questions, 445 wrong- or mixed-script answers, 93 repetition loops, 193 duplicates and others
    (see `report.json`).
 2. Repaired LaTeX commands whose backslash had been turned into a control character
-   (15,579 records, 16.7% of the source).
+   (15,579 records, 15.2% of the source).
 3. Checked every answer with Qwen3.5-9B (a different model family from the generator);
    answers the checker was confident are wrong (P(correct) < 0.3) were removed (`verdicts.jsonl`, `p_yes` = checker confidence).
 
