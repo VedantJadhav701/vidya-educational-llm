@@ -160,7 +160,30 @@ escapes during generation: \verb|\times| became a tab followed by ``imes'', \ver
 followed by ``ightarrow'', and likewise for form feed, backspace, bell and vertical tab. A model trained on such
 data learns to emit broken formulas. We map each control character back to a backslash when it is followed by the
 remainder of a known LaTeX command, restricting the repair to mathematical contexts so that genuine whitespace is
-untouched.
+untouched. Table~\ref{tab:latex} shows which characters were affected. Tab and carriage return dominate because
+they break the most frequent commands (\verb|\text|, \verb|\times|, \verb|\rightarrow|); form feed silently
+destroys every fraction (\verb|\frac|). In total 15,827 records contain at least one control character followed
+by letters; restricting the repair to mathematical contexts leaves the 15,579 records we repair.
+
+\begin{table}[t]
+\centering
+\caption{LaTeX Commands Corrupted into Control Characters}
+\label{tab:latex}
+\footnotesize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Escape read as & Records & Commands broken (most frequent) \\
+\midrule
+Tab (\verb|\t|) & 11,368 & \verb|\text|, \verb|\times|, \verb|\theta|, \verb|\tan| \\
+Carriage return (\verb|\r|) & 5,517 & \verb|\rightarrow|, \verb|\rho|, \verb|\right| \\
+Form feed (\verb|\f|) & 4,463 & \verb|\frac|, \verb|\forall| \\
+Backspace (\verb|\b|) & 896 & \verb|\binom|, \verb|\begin|, \verb|\bar|, \verb|\beta| \\
+Bell (\verb|\a|) & 13 & \verb|\alpha|, \verb|\approx| \\
+Vertical tab (\verb|\v|) & 12 & \verb|\vec|, \verb|\varepsilon| \\
+\bottomrule
+\multicolumn{3}{@{}l}{\scriptsize Records can contain several characters, so counts overlap.}
+\end{tabular}
+\end{table}
 
 \textit{Broken and low-quality records.} Table~\ref{tab:filters} lists the filters. The largest category, 8,508
 records, had been flagged by the generator itself as illogical or incomplete. We also remove empty template
@@ -238,7 +261,35 @@ in 3.5 hours on one AMD Instinct MI300X GPU.
 
 \textit{Dynamics.} Loss on 300 held-out conversations fell monotonically from 0.547 at step 200 to 0.465 and was
 flat over the last 600 steps; final training loss was 0.464 and dev next-token accuracy 85.8\%. The agreement of
-training and dev loss indicates that the model learned the answer format rather than memorising answers.
+training and dev loss (Fig.~\ref{fig:loss}) indicates that the model learned the answer format rather than
+memorising answers.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=4.6cm, xmin=0, xmax=2600, ymin=0.40, ymax=0.70,
+  xlabel={Training step}, ylabel={Loss}, xlabel style={font=\footnotesize}, ylabel style={font=\footnotesize},
+  tick label style={font=\scriptsize}, legend style={font=\scriptsize, draw=none, at={(0.98,0.95)}, anchor=north east},
+  grid=major, grid style={gray!25}, scaled x ticks=false]
+\addplot[thick, mark=*, mark size=1.2pt, color=blue!70!black] coordinates {
+  (200,0.547) (400,0.5115) (600,0.4929) (800,0.482) (1000,0.4747) (1200,0.4701) (1400,0.4673)
+  (1600,0.4657) (1800,0.465) (2000,0.4648) (2200,0.4647) (2400,0.4647) (2529,0.4647)};
+\addplot[thick, dashed, mark=square*, mark size=1.1pt, color=orange!85!black] coordinates {
+  (260,0.5348) (510,0.5028) (760,0.5008) (1010,0.4574) (1260,0.4598) (1510,0.4548) (1760,0.4751)
+  (2010,0.4764) (2260,0.4611) (2510,0.4434)};
+\legend{Held-out dev loss, Training loss}
+\end{axis}
+\end{tikzpicture}
+\caption{Training dynamics. Dev loss falls monotonically and plateaus over the last 600 steps; training loss
+(sampled every 250 steps; the first logged value, 1.68 at step 10, is off the scale) tracks it closely.}
+\label{fig:loss}
+\end{figure}
+
+\textit{Compute.} Fine-tuning took 3.5 GPU-hours, and running the full benchmark suite on one 4B model took about
+one to one and a half GPU-hours on the same MI300X, most of it on the 140k-item MMLU-Indic. Generating the 1,757
+tutoring answers took under three minutes per model with vLLM. The whole study fits on a single accelerator, which
+we note because cost is often what keeps smaller groups from evaluating Indic models carefully.
 
 \section{Evaluation Setup}
 \label{sec:eval}
@@ -266,7 +317,7 @@ script, ignoring mathematics, digits, punctuation, LaTeX commands and single Lat
 \textit{Evaluation pitfalls.} Two silent failures yielded chance-level scores until corrected:
 (i) lm-evaluation-harness prepends the beginning-of-sequence token automatically only for model type
 \texttt{gemma}, not \texttt{gemma4}; without it Gemma~4 E4B-it scored 26\% on 200 English MMLU items, and with it
-73\%. Generative scores were unaffected because the chat template adds the token.
+73\%; Vidya-4B, built on the same architecture, was affected in the same way. Generative scores were unaffected because the chat template adds the token.
 (ii) Param-1-2.9B-Instruct ships modelling code written for transformers~4.x, which loads without error under
 transformers~5 but scored 24\% on English MMLU. Its configuration and weight names match the Llama architecture;
 loaded as Llama, it scores 42.7\% on English and 34.9\% on Hindi MMLU, consistent with its model card (41.4\% and
@@ -311,7 +362,7 @@ GSM8K-Indic.}
 \end{figure}
 
 Table~\ref{tab:headline} and Fig.~\ref{fig:bars} report averages; Table~\ref{tab:lang} gives per-language scores
-for the two largest benchmarks.
+for the two largest benchmarks, and Appendix~\ref{app:lang} the remaining ones.
 
 \textit{Against Indian models of up to 4B parameters.} Vidya-4B leads Sarvam-1, the strongest of them, on every
 benchmark: by 10.1 points on MILU, 7.3 on MMLU-Indic, 20.5 on Belebele, 4.9 on IndicParam and 0.4 on ARC, where the
@@ -393,6 +444,36 @@ languages, and less often in Hindi, Marathi, Nepali and English, where the base 
 \input{tables/tutoring_lang.tex}
 \end{table}
 
+\section{Discussion}
+\label{sec:discussion}
+
+\textit{Where the benchmark strength comes from.} Vidya-4B leads every comparison model, but its base model scores
+within about two points of it on every benchmark. The choice of base model therefore explains most of the gap to
+other small models, and the comparison between Qwen3.5-4B and Gemma~4 E4B-it is itself informative: the two are
+close in English, while Gemma~4 is consistently stronger in Indic languages. For a team building an Indic product,
+choosing a base model by its Indic scores, not its English ones, mattered more than any training decision.
+
+\textit{What fine-tuning adds.} Supervised fine-tuning on cleaned, checked data did not raise knowledge scores,
+which is expected: 86k conversations cannot add much knowledge to a model pre-trained on trillions of tokens. It did
+change behaviour. Answers became more often correct (Section~\ref{sec:tutor}), almost always step by step, and
+consistently in the student's script, and the gains in preference were largest in the lower-resource languages of
+the training data (Dogri, Kashmiri, Urdu) where the base model is weakest. The English correctness gain (+16.7
+points) suggests that the base model's longer English answers more often go wrong, while the fine-tuned model keeps
+to a shorter worked solution.
+
+\textit{Length and helpfulness.} Vidya-4B answers are about a quarter shorter than its base model's. A judge that
+favours length prefers the longer answers, and some students may too; for others, a shorter worked solution is
+easier to follow. We do not yet know which serves students better, and this is the main question for the human
+evaluation we plan.
+
+\textit{Evaluating Indic models reliably.} Three of the eight models we evaluated (Vidya-4B, its base model and
+Param-1) scored at chance on multiple-choice benchmarks until we found a missing beginning-of-sequence token and
+outdated remote code, and we initially reported one benchmark under the name
+of a different benchmark from the same group (ParamBench instead of IndicParam). None of these failures raised an
+error. We therefore recommend three checks before reporting Indic results: compare each model's English score with
+its published number, read a sample of generated outputs per language, and confirm the exact dataset behind each
+harness task.
+
 \section{Deployment}
 \label{sec:deploy}
 
@@ -435,6 +516,54 @@ Our next steps are (1) adding training data in Kannada, Malayalam, Gujarati, Pun
 languages; (2) preference optimisation and reinforcement learning with verifiable rewards to raise reasoning
 accuracy beyond the base model; (3) a public benchmark of step-by-step NCERT explanations across Indian languages,
 with human evaluation; and (4) quantised variants for low-cost devices used in schools.
+
+\appendix
+
+\section{Additional Per-Language Results}
+\label{app:lang}
+
+Tables~\ref{tab:app-mmlu}--\ref{tab:app-script} give per-language scores for the remaining benchmarks. Bold marks
+the best comparison model; the base model is shown for reference.
+
+\begin{table*}[t]
+\centering
+\caption{Per-Language Accuracy (\%) on MMLU-Indic}
+\label{tab:app-mmlu}
+\footnotesize
+\resizebox{0.92\textwidth}{!}{\input{tables/lang_mmlu_indic.tex}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Per-Language Accuracy (\%) on Belebele (Reading Comprehension)}
+\label{tab:app-belebele}
+\footnotesize
+\resizebox{0.92\textwidth}{!}{\input{tables/lang_belebele.tex}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Per-Language Length-Normalised Accuracy (\%) on ARC-Challenge-Indic}
+\label{tab:app-arc}
+\footnotesize
+\resizebox{0.92\textwidth}{!}{\input{tables/lang_arc_challenge_indic.tex}}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Per-Language Accuracy (\%) on IndicParam}
+\label{tab:app-indicparam}
+\footnotesize
+\resizebox{\columnwidth}{!}{\input{tables/lang_indicparam.tex}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Per-Language Script Fidelity (\%) on GSM8K-Indic Answers}
+\label{tab:app-script}
+\footnotesize
+\resizebox{\columnwidth}{!}{\input{tables/lang_script_script.tex}}
+\end{table}
 
 \section*{Availability}
 Model weights (Apache~2.0): \url{https://huggingface.co/vedantjadhav701/Vidya-4B-v1}. Vidya application:
