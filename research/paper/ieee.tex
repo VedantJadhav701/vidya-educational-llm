@@ -19,7 +19,6 @@
 \renewcommand{\dblfloatpagefraction}{0.8}
 \setcounter{topnumber}{3}
 \setcounter{dbltopnumber}{2}
-\usepackage{float}
 \usepackage[hidelinks]{hyperref}
 
 \begin{document}
@@ -361,6 +360,40 @@ Multiple-Choice Benchmarks and Do Not Appear in (a).}
 \resizebox{0.92\textwidth}{!}{\input{tables/lang_milu.tex}}
 \end{table*}
 
+\begin{table*}[t]
+\centering
+\caption{Per-Language Accuracy (\%) on MMLU-Indic (Top) and Length-Normalised Accuracy on ARC-Challenge-Indic (Bottom). Bold Marks the Best Comparison Model.}
+\label{tab:lang2}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\textit{(a) MMLU-Indic}\par\vspace{2pt}
+\resizebox{0.92\textwidth}{!}{\input{tables/lang_mmlu_indic.tex}}\par\vspace{8pt}
+\textit{(b) ARC-Challenge-Indic}\par\vspace{2pt}
+\resizebox{0.92\textwidth}{!}{\input{tables/lang_arc_challenge_indic.tex}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Per-Language Accuracy (\%) on Belebele (Top) and IndicParam (Bottom). Bold Marks the Best Comparison Model.}
+\label{tab:lang3}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\textit{(a) Belebele (reading comprehension)}\par\vspace{2pt}
+\resizebox{0.92\textwidth}{!}{\input{tables/lang_belebele.tex}}\par\vspace{8pt}
+\textit{(b) IndicParam}\par\vspace{2pt}
+\resizebox{0.92\textwidth}{!}{\input{tables/lang_indicparam.tex}}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Per-Language Script Fidelity (\%) on GSM8K-Indic Answers}
+\label{tab:script}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/lang_script_script.tex}}
+\end{table}
+
+
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
@@ -384,8 +417,8 @@ Multiple-Choice Benchmarks and Do Not Appear in (a).}
 \label{fig:bars}
 \end{figure}
 
-Table~\ref{tab:headline} and Fig.~\ref{fig:bars} report averages; Table~\ref{tab:lang} gives per-language scores
-for the two largest benchmarks, and Appendix~\ref{app:lang} the remaining ones.
+Table~\ref{tab:headline} and Fig.~\ref{fig:bars} report averages; Tables~\ref{tab:lang}--\ref{tab:lang3}
+and Table~\ref{tab:script} give per-language scores for every benchmark.
 
 \textit{Against Indian models of up to 4B parameters.} Vidya-4B leads Sarvam-1, the strongest of them, on every
 benchmark: by 10.1 points on MILU, 7.3 on MMLU-Indic, 20.5 on Belebele, 4.9 on IndicParam and 0.4 on ARC, where the
@@ -408,6 +441,14 @@ again places the advantage of general models in English.
 GSM8K-Indic by $+0.3$, within error, while script fidelity rose from 99.1 to 99.4. Vidya-4B therefore keeps its
 base model's knowledge; what fine-tuning adds is measured directly in Section~\ref{sec:tutor}. For contrast, an earlier Vidya model,
 fine-tuned from Qwen3-1.7B on the uncleaned data, lost 6.7 points of GSM8K-Indic accuracy relative to its base.
+
+\textit{Per-language results.} Among the comparison models, Vidya-4B has the highest Belebele score in all
+twelve languages, including English (91.7\%), and the highest MMLU-Indic score in every Indic language; Qwen3.5-4B
+leads only English MMLU (Table~\ref{tab:lang2}). On IndicParam it leads in Dogri, Gujarati, Marathi and Nepali, and
+Sarvam-1 is level with it in Maithili (31.6 vs.\ 31.5). ARC-Challenge-Indic is the closest benchmark: Sarvam-1 leads in
+Bengali, Marathi and Punjabi, ties in Telugu, and Gemma~3 4B leads in English. Vidya-4B, Qwen3.5-4B and Llama~3.2 3B write at least
+97\% of their explanations in the expected script in every language (Table~\ref{tab:script}); Gemma~3 4B
+drops to 78.1\% in Kannada, and Param-1 falls far lower outside English and Hindi.
 
 \textit{Transfer to unseen languages.} Kannada, Malayalam, Gujarati and Punjabi are absent from the training data,
 yet Vidya-4B's GSM8K-Indic accuracy in them (80.0--82.9\%) and its script fidelity (97.0--99.8\%) match the trained
@@ -532,56 +573,6 @@ Model weights (Apache~2.0): \url{https://huggingface.co/vedantjadhav701/Vidya-4B
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
-
-\clearpage
-\onecolumn
-\appendix
-
-\section{Additional Per-Language Results}
-\label{app:lang}
-
-Tables~\ref{tab:app-mmlu}--\ref{tab:app-script} give per-language scores for the remaining benchmarks. Bold marks
-the best comparison model; the base model is shown for reference.
-
-\begin{table}[H]
-\centering
-\caption{Per-Language Accuracy (\%) on MMLU-Indic}
-\label{tab:app-mmlu}
-\footnotesize
-\resizebox{0.9\textwidth}{!}{\input{tables/lang_mmlu_indic.tex}}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Per-Language Accuracy (\%) on Belebele (Reading Comprehension)}
-\label{tab:app-belebele}
-\footnotesize
-\resizebox{0.9\textwidth}{!}{\input{tables/lang_belebele.tex}}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Per-Language Length-Normalised Accuracy (\%) on ARC-Challenge-Indic}
-\label{tab:app-arc}
-\footnotesize
-\resizebox{0.9\textwidth}{!}{\input{tables/lang_arc_challenge_indic.tex}}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Per-Language Accuracy (\%) on IndicParam}
-\label{tab:app-indicparam}
-\footnotesize
-\resizebox{0.9\textwidth}{!}{\input{tables/lang_indicparam.tex}}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Per-Language Script Fidelity (\%) on GSM8K-Indic Answers}
-\label{tab:app-script}
-\footnotesize
-\resizebox{0.9\textwidth}{!}{\input{tables/lang_script_script.tex}}
-\end{table}
 
 
 \end{document}
