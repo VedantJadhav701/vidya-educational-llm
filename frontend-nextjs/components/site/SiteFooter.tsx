@@ -7,6 +7,7 @@ const COLUMNS = [
     links: [
       { label: 'Playground', href: '/playground' },
       { label: 'Focus Lab', href: '/focus' },
+      { label: 'Model', href: '/#model' },
       { label: 'Languages', href: '/#languages' },
       { label: 'Benchmark', href: '/#benchmark' },
     ],

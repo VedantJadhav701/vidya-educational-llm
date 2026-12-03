@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpenCheck,
   Brain,
+  Download,
   Languages as LanguagesIcon,
   LineChart,
   Sigma,
@@ -12,6 +13,28 @@ import SiteHeader from '@/components/site/SiteHeader';
 import SiteFooter from '@/components/site/SiteFooter';
 import { KolamMotif, LogoMark } from '@/components/brand/Brand';
 import { LANGUAGES, SCRIPT_COUNT } from '@/lib/languages';
+
+const MODEL_URL = 'https://huggingface.co/vedantjadhav701/Vidya-4B-v1';
+
+const MODEL_STATS = [
+  { value: '82.0%', label: 'GSM8K-Indic maths accuracy, 10 languages' },
+  { value: '99.4%', label: "Answers written in the student's script" },
+  { value: '4B', label: 'Effective parameters, open weights' },
+  { value: '14', label: 'Languages benchmarked, including English' },
+];
+
+const USAGE_SNIPPET = `from transformers import AutoModelForCausalLM, AutoTokenizer
+import torch
+
+tok = AutoTokenizer.from_pretrained("vedantjadhav701/Vidya-4B-v1")
+model = AutoModelForCausalLM.from_pretrained(
+    "vedantjadhav701/Vidya-4B-v1", dtype=torch.bfloat16, device_map="auto")
+
+messages = [{"role": "user", "content": "प्रकाश संश्लेषण क्या है? सरल शब्दों में समझाइए।"}]
+inputs = tok.apply_chat_template(messages, add_generation_prompt=True,
+                                 return_tensors="pt", return_dict=True).to(model.device)
+out = model.generate(**inputs, max_new_tokens=1024)
+print(tok.decode(out[0][inputs["input_ids"].shape[-1]:], skip_special_tokens=True))`;
 
 // Public benchmarks, zero-shot, averaged across languages (research/evaluation/RESULTS.md).
 const BENCH_MODELS = ['Vidya-4B', 'Sarvam-1', 'Param-1', 'Qwen3.5-4B'] as const;
@@ -87,11 +110,11 @@ export default function Home() {
         <section className="relative px-4 sm:px-6 pt-14 sm:pt-20 pb-16 text-center">
           <div className="mx-auto max-w-[920px] flex flex-col items-center">
             <Link
-              href="/focus"
+              href="/#model"
               className="animate-rise inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 backdrop-blur pl-1.5 pr-3.5 py-1.5 text-[14px] text-ink-2 hover:text-ink shadow-card"
             >
               <span className="rounded-full bg-saffron-soft text-saffron-ink px-2.5 py-0.5 text-[12px] font-medium">New</span>
-              Focus Lab: one-minute brain warm-ups
+              Vidya-4B v1 is here, with open weights
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
 
@@ -310,6 +333,100 @@ export default function Home() {
                 <span className="text-[14px] text-muted">Urdu · in evaluation</span>
               </li>
             </ul>
+          </div>
+        </section>
+
+        {/* ───────────── Model ───────────── */}
+        <section id="model" className="px-4 sm:px-6 py-24 border-t border-line scroll-mt-16">
+          <div className="mx-auto max-w-[1200px]">
+            <div className="max-w-[760px]">
+              <Eyebrow>The model</Eyebrow>
+              <h2 className="mt-5 font-display text-[40px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-balance">
+                Vidya-4B v1
+              </h2>
+              <p className="mt-6 text-[17px] leading-relaxed text-ink-2">
+                A 4B-parameter open-weight model that explains NCERT Maths and Science step by step, in the student&apos;s
+                own language and script. Built on Gemma 4 E4B and fine-tuned on 85,947 cleaned and independently
+                checked tutoring conversations.
+              </p>
+              <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
+                <Link
+                  href="/playground"
+                  className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-btn text-btn-ink text-[16px] font-medium hover:bg-btn-hover transition-colors"
+                >
+                  Try it in the playground
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href={MODEL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full border border-line-strong bg-surface text-[16px] hover:border-ink-2 transition-colors"
+                >
+                  <Download className="w-4 h-4" />
+                  Download weights
+                  <span className="rounded-full bg-bg-subtle px-2 py-0.5 text-[12px] text-muted">Apache 2.0</span>
+                </a>
+              </div>
+            </div>
+
+            <dl className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-3xl border border-line bg-line">
+              {MODEL_STATS.map((s) => (
+                <div key={s.label} className="bg-surface p-6 sm:p-7">
+                  <dt className="text-[14px] text-muted leading-snug">{s.label}</dt>
+                  <dd className="mt-3 font-display text-[40px] sm:text-[48px] leading-none tracking-[-0.02em] text-ink">
+                    {s.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_1fr]">
+              <figure className="rounded-3xl border border-line bg-surface p-7 shadow-card">
+                <figcaption className="flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-muted">
+                  <Sigma className="w-4 h-4 text-saffron" /> A real answer · Tamil
+                </figcaption>
+                <p lang="ta" className="mt-5 rounded-2xl bg-bg-subtle px-4 py-3 text-[15px] text-ink">
+                  ஒரு செவ்வகத்தின் நீளம் 12 செ.மீ, அகலம் 5 செ.மீ. அதன் பரப்பளவு என்ன?
+                </p>
+                <div lang="ta" className="mt-4 space-y-2 text-[15px] leading-relaxed text-ink-2">
+                  <p className="font-medium text-ink">சூத்திரம்:</p>
+                  <p>பரப்பளவு = நீளம் × அகலம்</p>
+                  <p>பரப்பளவு = 12 × 5</p>
+                  <p>பெருக்கல் விதியின்படி, 12 × 5 = 60 ஆகும்.</p>
+                  <p>எனவே, செவ்வகத்தின் பரப்பளவு 60 சதுர சென்டிமீட்டர் ஆகும்.</p>
+                </div>
+                <p className="mt-5 text-[13px] text-muted">
+                  &ldquo;A rectangle is 12 cm long and 5 cm wide. What is its area?&rdquo; Excerpt of Vidya-4B&apos;s answer;
+                  wording unchanged, formatting simplified.
+                </p>
+              </figure>
+
+              <div className="rounded-3xl border border-line bg-surface p-7 shadow-card">
+                <h3 className="flex items-center gap-2 text-[15px] font-medium text-ink">
+                  <BookOpenCheck className="w-4 h-4 text-saffron" /> How it was built
+                </h3>
+                <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-ink-2">
+                  <li>102,330 synthetic lessons audited: broken maths repaired, garbled and wrong-script answers removed.</li>
+                  <li>Every remaining answer checked by an independent model; confidently wrong ones dropped.</li>
+                  <li>Fine-tuned with a gentle recipe that keeps what the base model already knows.</li>
+                  <li>Evaluated on 256,630 public benchmark questions against other models of its size.</li>
+                </ul>
+                <p className="mt-6 border-t border-line pt-5 text-[14px] leading-relaxed text-muted">
+                  Like any AI tutor, Vidya can make mistakes. Check important answers with your textbook or teacher.
+                </p>
+              </div>
+            </div>
+
+            <details className="mt-6 rounded-3xl border border-line bg-surface shadow-card group">
+              <summary className="cursor-pointer list-none px-7 py-5 text-[15px] font-medium text-ink flex items-center justify-between">
+                Run it yourself
+                <ArrowRight className="w-4 h-4 transition-transform group-open:rotate-90" />
+              </summary>
+              <pre className="overflow-x-auto border-t border-line px-7 py-5 font-mono text-[13px] leading-relaxed text-ink-2">
+                <code>{USAGE_SNIPPET}</code>
+              </pre>
+            </details>
           </div>
         </section>
 

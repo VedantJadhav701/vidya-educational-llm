@@ -10,6 +10,7 @@ import ThemeToggle from './ThemeToggle';
 const NAV = [
   { href: '/playground', label: 'Playground' },
   { href: '/focus', label: 'Focus Lab' },
+  { href: '/#model', label: 'Model' },
   { href: '/#languages', label: 'Languages' },
   { href: '/#benchmark', label: 'Benchmark' },
 ];
