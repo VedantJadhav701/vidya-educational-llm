@@ -1,0 +1,78 @@
+WEBVTT
+
+00:00.000 --> 00:05.520
+Every student learns best in their own language.
+But most AI tutors speak English first.
+
+00:06.120 --> 00:10.520
+Meet Vidya, from DPULSE AI.
+An AI tutor built for India.
+
+00:11.160 --> 00:17.860
+Ask any NCERT maths or science question in Hindi,
+Tamil, Bengali, Marathi or six more
+
+00:17.860 --> 00:22.560
+Indian languages… and Vidya answers in that same
+language, in your own script.
+
+00:23.140 --> 00:25.060
+Let's try it. I'll ask in Hindi:
+
+00:25.640 --> 00:31.360
+a rectangle is 12 cm long and 5 cm wide.
+What are its area and perimeter?
+
+00:32.680 --> 00:37.720
+Vidya explains it step by step. The formula,
+the working, and the final answer.
+
+00:38.260 --> 00:39.600
+Just the way a good teacher would.
+
+00:40.360 --> 00:45.400
+Now the same kind of question in Tamil.
+Same clear steps, written in Tamil script.
+
+00:46.100 --> 00:52.000
+Want to check your understanding in English?
+One tap on "Translate to English", and it's done.
+
+00:52.780 --> 00:57.240
+Vidya can also draw graphs and show diagrams,
+so concepts are easier to picture.
+
+00:57.240 --> 01:01.240
+Behind Vidya is our own model: Vidya-4B.
+
+01:01.640 --> 01:08.680
+A four-billion-parameter model, fine-tuned on over 85,000
+carefully cleaned and checked tutoring lessons.
+
+01:09.300 --> 01:15.980
+We tested it on six public benchmarks, with more than
+250,000 questions across 14 languages.
+
+01:16.520 --> 01:24.820
+It scores 82% on Indian-language maths, and beats
+Sarvam-1, Param-1 and Qwen3.5-4B across the benchmarks.
+
+01:25.580 --> 01:29.420
+And it answers in the student's own script
+99% of the time.
+
+01:29.900 --> 01:35.160
+And it's open. The model weights are free to
+download under the Apache 2.0 licence.
+
+01:35.980 --> 01:40.220
+Before you study, warm up with Focus Lab:
+quick, one-minute brain games.
+
+01:40.720 --> 01:44.100
+No sign-up. No cost.
+Your chats stay on your device.
+
+01:45.040 --> 01:51.540
+Vidya. Learning that speaks your language.
+Try it today at vidya.dpulsai.com

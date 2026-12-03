@@ -6,12 +6,13 @@ import {
   Download,
   Languages as LanguagesIcon,
   LineChart,
+  PlayCircle,
   Sigma,
   Timer,
 } from 'lucide-react';
 import SiteHeader from '@/components/site/SiteHeader';
 import SiteFooter from '@/components/site/SiteFooter';
-import { KolamMotif, LogoMark } from '@/components/brand/Brand';
+import { KolamMotif } from '@/components/brand/Brand';
 import { LANGUAGES, SCRIPT_COUNT } from '@/lib/languages';
 
 const MODEL_URL = 'https://huggingface.co/vedantjadhav701/Vidya-4B-v1';
@@ -138,11 +139,11 @@ export default function Home() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/#languages"
+                href="/#demo"
                 className="inline-flex items-center gap-2 h-12 px-6 rounded-full border border-line-strong bg-surface text-ink text-[16px] hover:border-ink-2 transition-colors"
               >
-                <LanguagesIcon className="w-4 h-4" />
-                See all languages
+                <PlayCircle className="w-4 h-4" />
+                Watch the demo · 2 min
               </Link>
             </div>
 
@@ -177,65 +178,39 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ───────────── Product preview ───────────── */}
-        <section className="px-4 sm:px-6 pb-24">
-          <div className="mx-auto max-w-[1100px] rounded-[28px] border border-line bg-surface shadow-float overflow-hidden">
-            <div className="flex items-center gap-2 px-5 h-12 border-b border-line bg-surface-2">
-              <span className="w-3 h-3 rounded-full bg-line-strong" />
-              <span className="w-3 h-3 rounded-full bg-line-strong" />
-              <span className="w-3 h-3 rounded-full bg-line-strong" />
-              <span className="ml-4 text-[13px] text-muted font-mono">vidya-edu.vercel.app/playground</span>
+        {/* ───────────── Demo video ───────────── */}
+        <section id="demo" aria-labelledby="demo-heading" className="px-4 sm:px-6 pb-24 scroll-mt-20">
+          <div className="mx-auto max-w-[1100px]">
+            <div className="text-center mb-8">
+              <Eyebrow>See it in action</Eyebrow>
+              <h2 id="demo-heading" className="mt-4 font-display text-[34px] sm:text-[44px] leading-[1.08] tracking-[-0.02em]">
+                Two minutes with Vidya
+              </h2>
             </div>
-            <div className="grid md:grid-cols-[230px_1fr]">
-              <aside className="hidden md:flex flex-col gap-5 border-r border-line p-5 bg-bg/40 text-[14px]">
-                <div>
-                  <p className="text-[12px] uppercase tracking-[0.12em] text-muted mb-2">Language</p>
-                  <p className="rounded-xl border border-line bg-surface px-3 py-2">हिन्दी · Hindi</p>
-                </div>
-                <div>
-                  <p className="text-[12px] uppercase tracking-[0.12em] text-muted mb-2">Subject</p>
-                  {['Mathematics', 'Physics', 'Chemistry', 'Biology'].map((s) => (
-                    <p
-                      key={s}
-                      className={`rounded-xl px-3 py-2 ${s === 'Physics' ? 'bg-saffron-soft text-saffron-ink font-medium' : 'text-ink-2'}`}
-                    >
-                      {s}
-                    </p>
-                  ))}
-                </div>
-                <div>
-                  <p className="text-[12px] uppercase tracking-[0.12em] text-muted mb-2">Level</p>
-                  <p className="text-ink-2 px-3">Class 9 · School</p>
-                </div>
-              </aside>
-              <div className="p-5 sm:p-8 flex flex-col gap-6">
-                <div className="self-end max-w-[85%] rounded-2xl rounded-br-md bg-indigo-soft px-4 py-3 text-[16px]">
-                  न्यूटन का गति का दूसरा नियम उदाहरण के साथ समझाइए।
-                </div>
-                <div className="flex gap-3">
-                  <LogoMark className="w-8 h-8 shrink-0" />
-                  <div className="text-[15px] leading-relaxed text-ink-2 space-y-3">
-                    <p className="font-semibold text-ink">न्यूटन का दूसरा नियम</p>
-                    <p>किसी वस्तु पर लगने वाला बल उसके द्रव्यमान और त्वरण के गुणनफल के बराबर होता है।</p>
-                    <p className="font-display text-[26px] text-ink text-center py-2">
-                      <em>F</em> = <em>m</em> × <em>a</em>
-                    </p>
-                    <ol className="list-decimal pl-5 space-y-1 marker:text-saffron">
-                      <li>2 kg की गेंद को 3 m/s² त्वरण देना है।</li>
-                      <li>
-                        बल = 2 × 3 = <strong className="text-ink">6 N</strong>
-                      </li>
-                    </ol>
-                  </div>
-                </div>
-                <div className="mt-2 rounded-2xl border border-line bg-surface-2 px-4 py-3 flex items-center justify-between text-[15px] text-muted">
-                  <span>Ask a follow-up in any language…</span>
-                  <span className="w-9 h-9 rounded-full bg-saffron inline-flex items-center justify-center text-white">
-                    <ArrowRight className="w-4 h-4" />
-                  </span>
-                </div>
+            <div className="rounded-[28px] border border-line bg-surface shadow-float overflow-hidden">
+              <div className="flex items-center gap-2 px-5 h-11 border-b border-line bg-surface-2">
+                <span className="w-3 h-3 rounded-full bg-line-strong" />
+                <span className="w-3 h-3 rounded-full bg-line-strong" />
+                <span className="w-3 h-3 rounded-full bg-line-strong" />
+                <span className="ml-4 text-[13px] text-muted font-mono">vidya.dpulsai.com</span>
               </div>
+              <video
+                className="block w-full aspect-video bg-bg-subtle"
+                controls
+                playsInline
+                preload="metadata"
+                poster="/demo/vidya-demo-poster.jpg"
+                aria-describedby="demo-caption"
+              >
+                <source src="/demo/vidya-demo.mp4" type="video/mp4" />
+                <track kind="captions" src="/demo/vidya-demo.en.vtt" srcLang="en" label="English" />
+                Your browser cannot play this video.
+              </video>
             </div>
+            <p id="demo-caption" className="mt-4 text-center text-[14px] text-muted">
+              Questions in Hindi and Tamil, an English translation, a graph, and the Vidya-4B model. Answers are real
+              Vidya-4B outputs; waiting time is shortened.
+            </p>
           </div>
         </section>
 
