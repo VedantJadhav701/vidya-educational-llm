@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://vidya-edu.vercel.app/"><img src="https://img.shields.io/badge/Try%20Vidya-Live%20on%20Vercel-000000?logo=vercel" alt="Vercel"></a>
-  <a href="https://huggingface.co/spaces/vedantjadhav701/vidya-1.7b"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Space-yellow.svg" alt="Hugging Face Space"></a>
+  <a href="https://huggingface.co/spaces/vedantjadhav701/Vidya-4B-v1"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Space-yellow.svg" alt="Hugging Face Space"></a>
   <a href="https://huggingface.co/vedantjadhav701/edu-qwen-1.7b-merged"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-blue.svg" alt="Hugging Face Model"></a>
   <a href="#-benchmarks"><img src="https://img.shields.io/badge/GSM8K--Indic-82.0%25-brightgreen.svg" alt="GSM8K-Indic 82.0%"></a>
   <a href="https://nextjs.org"><img src="https://img.shields.io/badge/Frontend-Next.js%2016-black?logo=next.js" alt="Next.js"></a>
@@ -139,7 +139,7 @@ npm install
 ### 3. Configure Environment Variables
 Create `.env.local`:
 ```env
-NEXT_PUBLIC_HF_SPACE_ID=vedantjadhav701/vidya-1.7b
+NEXT_PUBLIC_HF_SPACE_ID=vedantjadhav701/Vidya-4B-v1
 
 # Optional: Hugging Face token for higher ZeroGPU quota (server-side only)
 HF_TOKEN=

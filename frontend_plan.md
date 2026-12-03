@@ -647,7 +647,7 @@ The frontend must communicate with the Hugging Face backend.
 
 Environment variable:
 
-NEXT_PUBLIC_HF_SPACE_ID=vedantjadhav701/vidya-1.7b
+NEXT_PUBLIC_HF_SPACE_ID=vedantjadhav701/Vidya-4B-v1
 
 Do not hardcode the Space ID throughout the application.
 
@@ -1087,7 +1087,7 @@ Create:
 
 Include:
 
-NEXT_PUBLIC_HF_SPACE_ID=vedantjadhav701/vidya-1.7b
+NEXT_PUBLIC_HF_SPACE_ID=vedantjadhav701/Vidya-4B-v1
 
 VIDYA_MAX_INPUT_TOKENS=4096
 VIDYA_MAX_OUTPUT_TOKENS=512

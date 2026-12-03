@@ -2,14 +2,14 @@ import { Client } from '@gradio/client';
 import { ChatMessage, BackendStatus } from './types';
 
 const HF_SPACE_ID =
-  process.env.HF_SPACE_ID || process.env.NEXT_PUBLIC_HF_SPACE_ID || 'vedantjadhav701/vidya-1.7b';
+  process.env.HF_SPACE_ID || process.env.NEXT_PUBLIC_HF_SPACE_ID || 'vedantjadhav701/Vidya-4B-v1';
 const BACKEND_URL =
   process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || '';
 
 // Determine connection endpoint (direct URL or Space ID)
 const connectionTarget = BACKEND_URL || HF_SPACE_ID;
 
-// Convert HF_SPACE_ID (e.g. "vedantjadhav701/vidya-1.7b") to valid HF subdomain
+// Convert HF_SPACE_ID (e.g. "vedantjadhav701/Vidya-4B-v1") to valid HF subdomain
 const hfSubdomain = HF_SPACE_ID.toLowerCase().replace(/[^a-z0-9]/g, '-');
 const HF_DIRECT_URL = BACKEND_URL || `https://${hfSubdomain}.hf.space`;
 
