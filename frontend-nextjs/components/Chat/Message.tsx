@@ -209,7 +209,7 @@ export default function Message({ message, lang, isLatest, onFollowUp, onRetry }
         {graphs.length > 0 && (
           <div className="mt-5 flex flex-wrap gap-4">
             {graphs.map((expr) => (
-              <GraphCard key={expr} expr={expr} title={`y = ${expr}`} />
+              <GraphCard key={expr} expr={expr} title={`y = ${expr.replace(/^\s*y\s*=\s*/i, '')}`} />
             ))}
           </div>
         )}
