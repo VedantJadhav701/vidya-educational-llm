@@ -38,20 +38,22 @@ out = model.generate(**inputs, max_new_tokens=1024)
 print(tok.decode(out[0][inputs["input_ids"].shape[-1]:], skip_special_tokens=True))`;
 
 // Public benchmarks, zero-shot, averaged across languages (research/evaluation/RESULTS.md).
-const BENCH_MODELS = ['Vidya-4B', 'Sarvam-1', 'Param-1', 'Qwen3.5-4B'] as const;
+const BENCH_MODELS = ['Vidya-4B', 'Sarvam-1', 'Param-1', 'Qwen3.5-4B', 'Gemma 3 4B', 'Llama 3.2 3B'] as const;
 const BENCH_NOTES: Record<(typeof BENCH_MODELS)[number], string> = {
   'Vidya-4B': 'ours',
   'Sarvam-1': '2B',
   'Param-1': '2.9B',
   'Qwen3.5-4B': '4B',
+  'Gemma 3 4B': '4B',
+  'Llama 3.2 3B': '3B',
 };
 const BENCHMARKS: { name: string; what: string; scores: (number | null)[] }[] = [
-  { name: 'GSM8K-Indic', what: 'Maths word problems', scores: [82.0, null, 7.9, 77.4] },
-  { name: 'MILU', what: 'Indian knowledge, exam-style', scores: [52.6, 42.5, 29.0, 49.4] },
-  { name: 'MMLU-Indic', what: '57 school & college subjects', scores: [50.2, 42.9, 28.8, 47.2] },
-  { name: 'Belebele', what: 'Reading comprehension', scores: [74.6, 54.1, 29.5, 67.6] },
-  { name: 'ARC-Indic', what: 'School science reasoning', scores: [39.1, 38.7, 28.4, 37.0] },
-  { name: 'ParamBench', what: 'Indian cultural & domain knowledge', scores: [33.7, 28.8, 25.1, 29.2] },
+  { name: 'GSM8K-Indic', what: 'Maths word problems', scores: [82.0, null, 7.9, 77.4, 67.9, 41.9] },
+  { name: 'MILU', what: 'Indian knowledge, exam-style', scores: [52.6, 42.5, 29.0, 49.4, 44.0, 36.7] },
+  { name: 'MMLU-Indic', what: '57 school & college subjects', scores: [50.2, 42.9, 28.8, 47.2, 42.2, 36.5] },
+  { name: 'Belebele', what: 'Reading comprehension', scores: [74.6, 54.1, 29.5, 67.6, 61.4, 47.9] },
+  { name: 'ARC-Indic', what: 'School science reasoning', scores: [39.1, 38.7, 28.4, 37.0, 36.2, 30.0] },
+  { name: 'ParamBench', what: 'Indian cultural & domain knowledge', scores: [33.7, 28.8, 25.1, 29.2, 29.5, 27.1] },
 ];
 
 const MATHS_BY_LANGUAGE = [
@@ -386,6 +388,10 @@ export default function Home() {
                   <li>Every remaining answer checked by an independent model; confidently wrong ones dropped.</li>
                   <li>Fine-tuned with a gentle recipe that keeps what the base model already knows.</li>
                   <li>Evaluated on 256,630 public benchmark questions against other models of its size.</li>
+                  <li>
+                    On 1,757 unseen NCERT questions, fine-tuning raised correct answers from 70.6% to 73.7% and made
+                    99.8% of answers step by step.
+                  </li>
                 </ul>
                 <p className="mt-6 border-t border-line pt-5 text-[14px] leading-relaxed text-muted">
                   Like any AI tutor, Vidya can make mistakes. Check important answers with your textbook or teacher.
@@ -446,7 +452,7 @@ export default function Home() {
                 <LineChart className="w-4 h-4 text-saffron" /> Compared with models of similar size
               </h3>
               <div className="mt-5 overflow-x-auto">
-                <table className="w-full min-w-[600px] text-left text-[14px]">
+                <table className="w-full min-w-[760px] text-left text-[14px]">
                   <thead>
                     <tr className="border-b border-line text-muted">
                       <th scope="col" className="px-7 py-3 font-medium">Benchmark</th>
