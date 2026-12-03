@@ -145,27 +145,30 @@ def main() -> None:
                            for _, _, label, items in BENCHMARKS]}
     (ROOT / "results.json").write_text(json.dumps(site, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # LaTeX (paper keeps the base model)
-    runs = [m[0] for m in MODELS]
+    # LaTeX: comparison models first, base model last and set apart. Bold marks the best
+    # comparison model; the base model is shown for reference and never bolded.
     PAPER.mkdir(parents=True, exist_ok=True)
-    short = ["Vidya-4B", "Gemma-4-E4B", "Qwen3.5-4B", "Sarvam-1", "Sarvam-2B", "Param-1"]
-    cols = "l" + "r" * len(runs)
-    t = [f"\\begin{{tabular}}{{l r {'r' * len(runs)}}}", "\\toprule",
-         "Benchmark & Items & " + " & ".join(short) + " \\\\", "\\midrule"]
+    order = ["vidya-v2-4b", "qwen3.5-4b", "sarvam-1", "sarvam-2b-v0.5", "param-1-2.9b-instruct", "gemma-4-e4b-it"]
+    short = [r"\textbf{Vidya-4B}", "Qwen3.5-4B", "Sarvam-1", "Sarvam-2B", "Param-1", r"\textit{Gemma-4-E4B (base)}"]
+    comp = len(order) - 1
+    eol = r" \\"
+
+    def row_cells(vals):
+        best = max((v[0] for v in vals[:comp] if v), default=None)
+        return [cell(v, best, True) for v in vals[:comp]] + [cell(vals[comp], None, True)]
+
+    t = [r"\begin{tabular}{l r " + "r" * comp + " r}", r"\toprule",
+         "Benchmark & Items & " + " & ".join(short) + eol, r"\midrule"]
     for _, _, label, items in BENCHMARKS:
-        vals = [head.get((label, r)) for r in runs]
-        best = max((v[0] for v in vals if v), default=None)
-        t.append(f"{label} & {items:,} & " + " & ".join(cell(v, best, True) for v in vals) + " \\\\")
-    t += ["\\bottomrule", "\\end{tabular}"]
+        t.append(f"{label} & {items:,} & " + " & ".join(row_cells([head.get((label, r)) for r in order])) + eol)
+    t += [r"\bottomrule", r"\end{tabular}"]
     (PAPER / "headline.tex").write_text("\n".join(t) + "\n", encoding="utf-8")
     for _, _, label, _ in BENCHMARKS:
         slug = label.split(" ")[0].lower().replace("-", "_") + ("_script" if "Script" in label else "")
-        t = [f"\\begin{{tabular}}{{{cols}}}", "\\toprule", "Language & " + " & ".join(short) + " \\\\", "\\midrule"]
+        t = [r"\begin{tabular}{l " + "r" * comp + " r}", r"\toprule", "Language & " + " & ".join(short) + eol, r"\midrule"]
         for lg, vals in sorted(lang.get(label, {}).items(), key=lambda kv: (kv[0] != "English", kv[0])):
-            row = [vals.get(r) for r in runs]
-            best = max((v[0] for v in row if v), default=None)
-            t.append(f"{lg} & " + " & ".join(cell(v, best, True) for v in row) + " \\\\")
-        t += ["\\bottomrule", "\\end{tabular}"]
+            t.append(f"{lg} & " + " & ".join(row_cells([vals.get(r) for r in order])) + eol)
+        t += [r"\bottomrule", r"\end{tabular}"]
         (PAPER / f"lang_{slug}.tex").write_text("\n".join(t) + "\n", encoding="utf-8")
     print("wrote RESULTS.md, results.csv, results.json and", len(list(PAPER.glob("*.tex"))), "LaTeX tables")
 
