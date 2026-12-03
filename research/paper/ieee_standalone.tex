@@ -82,14 +82,14 @@ script-fidelity metric, a contamination check and two evaluation pitfalls that w
 \textit{Indic benchmarks.} MILU~\cite{milu} gathers about 80k multiple-choice questions from Indian regional and
 national examinations in eleven languages. Sarvam AI translated ARC-Challenge~\cite{arc}, MMLU~\cite{mmlu} and
 GSM8K~\cite{gsm8k} into ten Indic languages~\cite{sarvamindicevals}. Belebele~\cite{belebele} measures reading
-comprehension in 122 language variants, and ParamBench~\cite{parambench} covers Indian domain knowledge, including
-Maithili and Dogri. MGSM~\cite{mgsm} established multilingual chain-of-thought evaluation for grade-school
+comprehension in 122 language variants, and IndicParam~\cite{indicparam} covers low-resource Indic languages,
+including Maithili and Dogri. MGSM~\cite{mgsm} established multilingual chain-of-thought evaluation for grade-school
 mathematics.
 
 \textit{Indic and small open models.} Sarvam-1~\cite{sarvam1} is a 2B model pre-trained for ten Indic languages;
 Param-1~\cite{param1} is a 2.9B model trained from scratch on English and Hindi; Airavata~\cite{airavata}
-instruction-tunes a Hindi model. Among general small models, Qwen3~\cite{qwen3}, Qwen3.5~\cite{qwen35} and
-Gemma~4~\cite{gemma4} report strong multilingual results.
+instruction-tunes a Hindi model. Among general small models, Qwen3~\cite{qwen3}, Qwen3.5~\cite{qwen35},
+Gemma~3~\cite{gemma3}, Gemma~4~\cite{gemma4} and Llama~3~\cite{llama3} report strong multilingual results.
 
 \textit{Data quality for instruction tuning.} LIMA~\cite{lima}, AlpaGasus~\cite{alpagasus} and Deita~\cite{deita}
 show that smaller, cleaner instruction sets can match larger noisy ones. OpenMathInstruct-2~\cite{openmathinstruct2}
@@ -224,7 +224,7 @@ Nepali & 170 & 1.7 & Tamil & 76 & 1.0 \\
 We compared the training data with the test items of ARC-Challenge-Indic, MMLU-Indic and GSM8K-Indic (165,107 items
 in ten languages) for shared word $n$-grams. At $n=13$, two items overlap, both false positives whose shared span is
 a list of enumerators such as ``(1) (2) (3)''. At $n=8$, 0.11\% of items share at least one $n$-gram, mostly
-common phrasing in English and Hindi. MILU, Belebele and ParamBench were not checked (Section~\ref{sec:limits}).
+common phrasing in English and Hindi. MILU, Belebele and IndicParam were not checked (Section~\ref{sec:limits}).
 
 \section{Training}
 \label{sec:training}
@@ -250,7 +250,7 @@ Sarvam-2B~v0.5 are pre-trained base models and are scored only on multiple-choic
 
 \textit{Benchmarks.} GSM8K-Indic, ARC-Challenge-Indic, MMLU-Indic and MILU cover English and nine Indic languages
 (Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Punjabi, Tamil, Telugu); Belebele adds Nepali and Urdu;
-ParamBench covers Dogri, Gujarati, Maithili, Marathi and Nepali. In total the suite has 256,630 items
+the IndicParam task in lm-evaluation-harness covers Dogri, Gujarati, Maithili, Marathi and Nepali. In total the suite has 256,630 items
 (Table~\ref{tab:headline}).
 
 \textit{Protocol.} All runs use lm-evaluation-harness 0.4.13~\cite{lmeval} in a pinned ROCm container on one
@@ -283,7 +283,8 @@ for Reference. Standard Errors 0.1--0.6 Points. Sarvam-1 and Sarvam-2B Are Base 
 GSM8K-Indic.}
 \label{tab:headline}
 \footnotesize
-\begin{tabular}{l r rrrrrrr r}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{l r rrrrrrr r}
 \toprule
 Benchmark & Items & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
 \midrule
@@ -291,11 +292,11 @@ MILU & 75,083 & \textbf{52.6} & 49.4 & 44.0 & 36.7 & 42.5 & 26.4 & 29.0 & 53.4 \
 MMLU-Indic & 140,420 & \textbf{50.2} & 47.2 & 42.2 & 36.5 & 42.9 & 24.5 & 28.8 & 51.6 \\
 ARC-Challenge-Indic & 11,497 & \textbf{39.1} & 37.0 & 36.2 & 30.0 & 38.7 & 31.8 & 28.4 & 40.8 \\
 Belebele (Indic) & 10,800 & \textbf{74.6} & 67.6 & 61.4 & 47.9 & 54.1 & 26.1 & 29.5 & 76.7 \\
-ParamBench & 5,640 & \textbf{33.7} & 29.2 & 29.5 & 27.1 & 28.8 & 25.4 & 25.1 & 34.0 \\
+IndicParam & 5,640 & \textbf{33.7} & 29.2 & 29.5 & 27.1 & 28.8 & 25.4 & 25.1 & 34.0 \\
 GSM8K-Indic & 13,190 & \textbf{82.0} & 77.4 & 67.9 & 41.9 & -- & -- & 7.9 & 81.7 \\
 Script fidelity (GSM8K-Indic) & 13,190 & 99.4 & 99.3 & 95.8 & \textbf{99.9} & -- & -- & 67.9 & 99.1 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 \begin{figure}[t]
@@ -304,16 +305,16 @@ Script fidelity (GSM8K-Indic) & 13,190 & 99.4 & 99.3 & 95.8 & \textbf{99.9} & --
 \begin{axis}[
   ybar, bar width=2.6pt, width=\columnwidth, height=5.4cm,
   ymin=0, ymax=90, ylabel={Accuracy (\%)}, ylabel style={font=\footnotesize},
-  symbolic x coords={GSM8K,MILU,MMLU,Belebele,ARC,ParamB},
+  symbolic x coords={GSM8K,MILU,MMLU,Belebele,ARC,IndicP},
   xtick=data, tick label style={font=\scriptsize},
   legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=3, draw=none},
   enlarge x limits=0.1]
-\addplot coordinates {(GSM8K,82.0) (MILU,52.6) (MMLU,50.2) (Belebele,74.6) (ARC,39.1) (ParamB,33.7)};
-\addplot coordinates {(GSM8K,77.4) (MILU,49.4) (MMLU,47.2) (Belebele,67.6) (ARC,37.0) (ParamB,29.2)};
-\addplot coordinates {(GSM8K,67.9) (MILU,44.0) (MMLU,42.2) (Belebele,61.4) (ARC,36.2) (ParamB,29.5)};
-\addplot coordinates {(GSM8K,41.9) (MILU,36.7) (MMLU,36.5) (Belebele,47.9) (ARC,30.0) (ParamB,27.1)};
-\addplot coordinates {(MILU,42.5) (MMLU,42.9) (Belebele,54.1) (ARC,38.7) (ParamB,28.8)};
-\addplot coordinates {(GSM8K,7.9) (MILU,29.0) (MMLU,28.8) (Belebele,29.5) (ARC,28.4) (ParamB,25.1)};
+\addplot coordinates {(GSM8K,82.0) (MILU,52.6) (MMLU,50.2) (Belebele,74.6) (ARC,39.1) (IndicP,33.7)};
+\addplot coordinates {(GSM8K,77.4) (MILU,49.4) (MMLU,47.2) (Belebele,67.6) (ARC,37.0) (IndicP,29.2)};
+\addplot coordinates {(GSM8K,67.9) (MILU,44.0) (MMLU,42.2) (Belebele,61.4) (ARC,36.2) (IndicP,29.5)};
+\addplot coordinates {(GSM8K,41.9) (MILU,36.7) (MMLU,36.5) (Belebele,47.9) (ARC,30.0) (IndicP,27.1)};
+\addplot coordinates {(MILU,42.5) (MMLU,42.9) (Belebele,54.1) (ARC,38.7) (IndicP,28.8)};
+\addplot coordinates {(GSM8K,7.9) (MILU,29.0) (MMLU,28.8) (Belebele,29.5) (ARC,28.4) (IndicP,25.1)};
 \legend{Vidya-4B, Qwen3.5-4B, Gemma-3-4B, Llama-3.2-3B, Sarvam-1, Param-1}
 \end{axis}
 \end{tikzpicture}
@@ -325,14 +326,14 @@ Table~\ref{tab:headline} and Fig.~\ref{fig:bars} report averages; Table~\ref{tab
 for the two largest benchmarks.
 
 \textit{Against Indian models of up to 4B parameters.} Vidya-4B leads Sarvam-1, the strongest of them, on every
-benchmark: by 10.1 points on MILU, 7.3 on MMLU-Indic, 20.5 on Belebele, 4.9 on ParamBench and 0.4 on ARC, where the
+benchmark: by 10.1 points on MILU, 7.3 on MMLU-Indic, 20.5 on Belebele, 4.9 on IndicParam and 0.4 on ARC, where the
 two are within error. Per language, it leads Sarvam-1 on MILU and MMLU-Indic in every language; on ARC, Sarvam-1 is
 ahead in Punjabi (38.4 vs.\ 33.7), Marathi (35.7 vs.\ 34.7) and Bengali (38.3 vs.\ 37.5). Param-1-2.9B-Instruct is
 competitive only in English and Hindi, its training languages, and scores 7.9\% on GSM8K-Indic; Sarvam-2B~v0.5 is
 near chance throughout.
 
 \textit{Against Qwen3.5-4B.} Vidya-4B leads on every benchmark average: GSM8K-Indic by 4.6 points, MILU by 3.2,
-MMLU-Indic by 3.0, Belebele by 7.0, ARC by 2.1 and ParamBench by 4.5. Qwen3.5-4B is ahead only on the English
+MMLU-Indic by 3.0, Belebele by 7.0, ARC by 2.1 and IndicParam by 4.5. Qwen3.5-4B is ahead only on the English
 portions of MMLU (73.1 vs.\ 67.9) and MILU (64.0 vs.\ 61.5): its advantage lies in English, not in the Indic
 languages.
 
@@ -352,10 +353,12 @@ languages: fine-tuning in other languages did not erode the base model's ability
 
 \begin{table*}[t]
 \centering
-\caption{Per-Language Accuracy (\%) on GSM8K-Indic (Left) and MILU (Right). Bold Marks the Best Comparison Model.}
+\caption{Per-Language Accuracy (\%) on GSM8K-Indic (Top) and MILU (Bottom). Bold Marks the Best Comparison Model.}
 \label{tab:lang}
 \footnotesize
-\begin{minipage}{0.49\textwidth}\centering\resizebox{\linewidth}{!}{\begin{tabular}{l rrrrrrr r}
+\setlength{\tabcolsep}{5pt}
+\textit{(a) GSM8K-Indic}\[2pt]
+\resizebox{0.92\textwidth}{!}{\begin{tabular}{l rrrrrrr r}
 \toprule
 Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
 \midrule
@@ -370,8 +373,9 @@ Punjabi & \textbf{80.0} & 73.7 & 57.6 & 35.0 & -- & -- & 0.9 & 80.7 \\
 Tamil & \textbf{82.2} & 75.9 & 66.6 & 33.3 & -- & -- & 2.0 & 81.8 \\
 Telugu & \textbf{82.7} & 75.6 & 64.8 & 50.3 & -- & -- & 1.4 & 82.5 \\
 \bottomrule
-\end{tabular}}\end{minipage}\hfill
-\begin{minipage}{0.49\textwidth}\centering\resizebox{\linewidth}{!}{\begin{tabular}{l rrrrrrr r}
+\end{tabular}}\[8pt]
+\textit{(b) MILU}\[2pt]
+\resizebox{0.92\textwidth}{!}{\begin{tabular}{l rrrrrrr r}
 \toprule
 Language & \textbf{Vidya-4B} & Qwen3.5-4B & Gemma-3-4B & Llama-3.2-3B & Sarvam-1 & Sarvam-2B & Param-1 & \textit{Gemma-4-E4B (base)} \\
 \midrule
@@ -386,7 +390,7 @@ Punjabi & \textbf{50.4} & 47.2 & 40.4 & 35.3 & 43.4 & 26.9 & 25.6 & 51.7 \\
 Tamil & \textbf{49.4} & 46.6 & 42.1 & 33.7 & 39.1 & 27.3 & 26.4 & 50.3 \\
 Telugu & \textbf{48.2} & 45.0 & 40.8 & 32.1 & 40.4 & 26.3 & 27.1 & 48.5 \\
 \bottomrule
-\end{tabular}}\end{minipage}
+\end{tabular}}
 \end{table*}
 
 \section{Tutoring Evaluation}
@@ -480,7 +484,7 @@ alignment beyond that of its base model.
 remove shared errors, and we have not yet run a human evaluation of explanation quality. (2) The benchmarks measure
 mathematics, knowledge and reading comprehension, not the quality of step-by-step NCERT explanations, and no public
 benchmark yet tests this across Indian languages. (3) ARC-, MMLU- and GSM8K-Indic are translations of English
-benchmarks and may carry translation artefacts and Western-centric content. (4) MILU, Belebele and ParamBench were
+benchmarks and may carry translation artefacts and Western-centric content. (4) MILU, Belebele and IndicParam were
 not included in the contamination check; because the data was generated from NCERT-style prompts rather than
 examination papers we consider substantial overlap unlikely, but it is unmeasured. (5) Each configuration was
 evaluated once with greedy decoding; standard errors reflect item sampling, not training variance. (6) The tutoring
@@ -503,23 +507,25 @@ with human evaluation; and (4) quantised variants for low-cost devices used in s
 
 \section*{Availability}
 Model weights (Apache~2.0): \url{https://huggingface.co/vedantjadhav701/Vidya-4B-v1}. Vidya application:
-\url{https://vidya-edu.vercel.app}.
+\url{https://vidya.dpulsai.com}.
 
-\begin{thebibliography}{21}
-\bibitem{milu} S. Verma, M. S. U. R. Khan, V. Kumar, R. Murthy, and J. Sen, ``MILU: A Multi-task Indic Language Understanding Benchmark,'' in \textit{Proceedings of NAACL}, 2025.
+\begin{thebibliography}{23}
+\bibitem{milu} S. Verma, M. S. U. R. Khan, V. Kumar, R. Murthy, and J. Sen, ``MILU: A Multi-task Indic Language Understanding Benchmark,'' \textit{arXiv preprint arXiv:2411.02538}, 2024.
 \bibitem{arc} P. Clark, I. Cowhey, O. Etzioni, T. Khot, A. Sabharwal, C. Schoenick et al., ``Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge,'' \textit{arXiv preprint arXiv:1803.05457}, 2018.
 \bibitem{mmlu} D. Hendrycks, C. Burns, S. Basart, A. Zou, M. Mazeika, D. Song et al., ``Measuring Massive Multitask Language Understanding,'' in \textit{International Conference on Learning Representations}, 2021.
 \bibitem{gsm8k} K. Cobbe, V. Kosaraju, M. Bavarian, M. Chen, H. Jun, L. Kaiser et al., ``Training Verifiers to Solve Math Word Problems,'' \textit{arXiv preprint arXiv:2110.14168}, 2021.
-\bibitem{sarvamindicevals} Sarvam AI, ``Indic evals: ARC-Challenge, MMLU and GSM8K in Indic languages,'' 2024. [Online]. Available: \url{https://huggingface.co/collections/sarvamai/indic-evals-67196d8d0edc751606d8b2e9}
+\bibitem{sarvamindicevals} Sarvam AI, ``Indic Evals: ARC-Challenge, MMLU and GSM8K in Indic Languages,'' 2024. [Online]. Available: \url{https://huggingface.co/collections/sarvamai/indic-evals-67196d8d0edc751606d8b2e9}
 \bibitem{belebele} L. Bandarkar, D. Liang, B. Muller, M. Artetxe, S. N. Shukla, D. Husa et al., ``The Belebele Benchmark: a Parallel Reading Comprehension Dataset in 122 Language Variants,'' in \textit{Proceedings of ACL}, 2024.
-\bibitem{parambench} BharatGen, ``ParamBench: Indic knowledge benchmark (indicparam task in lm-evaluation-harness),'' 2025. [Online]. Available: \url{https://github.com/EleutherAI/lm-evaluation-harness}
+\bibitem{indicparam} A. Maheshwari, K. Sharma, V. Patel, and A. Maheshwari, ``IndicParam: Benchmark to Evaluate LLMs on Low-Resource Indic Languages,'' in \textit{Proceedings of EMNLP}, 2026.
 \bibitem{mgsm} F. Shi, M. Suzgun, M. Freitag, X. Wang, S. Srivats, S. Vosoughi et al., ``Language Models are Multilingual Chain-of-Thought Reasoners,'' in \textit{International Conference on Learning Representations}, 2023.
-\bibitem{sarvam1} Sarvam AI, ``Sarvam-1,'' 2024. [Online]. Available: \url{https://huggingface.co/sarvamai/sarvam-1}
-\bibitem{param1} BharatGen Team, ``Param-1 BharatGen 2.9B Model,'' \textit{arXiv preprint arXiv:2507.13390}, 2025.
+\bibitem{sarvam1} Sarvam AI, ``Sarvam 1: The First Indian Language LLM,'' 2024. [Online]. Available: \url{https://www.sarvam.ai/blogs/sarvam-1}
+\bibitem{param1} K. Pundalik, P. Sawarkar, N. Sahoo et al., ``PARAM-1 BharatGen 2.9B Model,'' \textit{arXiv preprint arXiv:2507.13390}, 2025.
 \bibitem{airavata} J. Gala, T. Jayakumar, J. A. Husain, A. Kumar, M. S. U. R. Khan, D. Kanojia et al., ``Airavata: Introducing Hindi Instruction-tuned LLM,'' \textit{arXiv preprint arXiv:2401.15006}, 2024.
 \bibitem{qwen3} Qwen Team, ``Qwen3 Technical Report,'' \textit{arXiv preprint arXiv:2505.09388}, 2025.
-\bibitem{qwen35} Qwen Team, ``Qwen3.5-4B,'' 2026. [Online]. Available: \url{https://huggingface.co/Qwen/Qwen3.5-4B}
-\bibitem{gemma4} Gemma Team, Google DeepMind, ``Gemma 4,'' 2026. [Online]. Available: \url{https://huggingface.co/google/gemma-4-E4B-it}
+\bibitem{qwen35} Qwen Team, ``Qwen3.5: Towards Native Multimodal Agents,'' 2026. [Online]. Available: \url{https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894}
+\bibitem{gemma3} Gemma Team, ``Gemma 3 Technical Report,'' \textit{arXiv preprint arXiv:2503.19786}, 2025.
+\bibitem{gemma4} Gemma Team, ``Gemma 4 Technical Report,'' \textit{arXiv preprint arXiv:2607.02770}, 2026.
+\bibitem{llama3} A. Grattafiori et al., ``The Llama 3 Herd of Models,'' \textit{arXiv preprint arXiv:2407.21783}, 2024.
 \bibitem{lima} C. Zhou, P. Liu, P. Xu, S. Iyer, J. Sun, Y. Mao et al., ``LIMA: Less Is More for Alignment,'' in \textit{Advances in Neural Information Processing Systems}, 2023.
 \bibitem{alpagasus} L. Chen, S. Li, J. Yan, H. Wang, K. Gunaratna, V. Yadav et al., ``AlpaGasus: Training a Better Alpaca with Fewer Data,'' in \textit{International Conference on Learning Representations}, 2024.
 \bibitem{deita} W. Liu, W. Zeng, K. He, Y. Jiang, and J. He, ``What Makes Good Data for Alignment? A Comprehensive Study of Automatic Data Selection in Instruction Tuning,'' in \textit{International Conference on Learning Representations}, 2024.

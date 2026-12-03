@@ -1,12 +1,10 @@
-% Check every entry against its source before submission (authors, venue, year).
-% Entries marked VERIFY are model cards or datasets whose preferred citation should be confirmed.
+% Entries verified against their arXiv or official pages (December 2026).
 
-@inproceedings{milu,
-  title     = {{MILU}: A Multi-task {Indic} Language Understanding Benchmark},
-  author    = {Verma, Sshubam and Khan, Mohammed Safi Ur Rahman and Kumar, Vishwajeet and Murthy, Rudra and Sen, Jaydeep},
-  booktitle = {Proceedings of NAACL},
-  year      = {2025},
-  note      = {arXiv:2411.02538}
+@article{milu,
+  title   = {{MILU}: A Multi-task {Indic} Language Understanding Benchmark},
+  author  = {Verma, Sshubam and Khan, Mohammed Safi Ur Rahman and Kumar, Vishwajeet and Murthy, Rudra and Sen, Jaydeep},
+  journal = {arXiv preprint arXiv:2411.02538},
+  year    = {2024}
 }
 
 @article{arc,
@@ -31,11 +29,11 @@
 }
 
 @misc{sarvamindicevals,
-  title        = {Indic evals: {ARC}-Challenge, {MMLU} and {GSM8K} in {Indic} languages},
+  title        = {Indic Evals: {ARC-Challenge}, {MMLU} and {GSM8K} in {Indic} Languages},
   author       = {{Sarvam AI}},
   year         = {2024},
   howpublished = {\url{https://huggingface.co/collections/sarvamai/indic-evals-67196d8d0edc751606d8b2e9}}
-}  % VERIFY before submission
+}
 
 @inproceedings{belebele,
   title     = {The {Belebele} Benchmark: a Parallel Reading Comprehension Dataset in 122 Language Variants},
@@ -45,12 +43,13 @@
   note      = {arXiv:2308.16884}
 }
 
-@misc{parambench,
-  title        = {{ParamBench}: Indic knowledge benchmark ({indicparam} task in lm-evaluation-harness)},
-  author       = {{BharatGen}},
-  year         = {2025},
-  howpublished = {\url{https://github.com/EleutherAI/lm-evaluation-harness}}
-}  % VERIFY before submission
+@inproceedings{indicparam,
+  title     = {{IndicParam}: Benchmark to Evaluate {LLMs} on Low-Resource {Indic} Languages},
+  author    = {Maheshwari, Ayush and Sharma, Kaushal and Patel, Vivek and Maheshwari, Aditya},
+  booktitle = {Proceedings of EMNLP},
+  year      = {2026},
+  note      = {arXiv:2512.00333}
+}
 
 @inproceedings{mgsm,
   title     = {Language Models are Multilingual Chain-of-Thought Reasoners},
@@ -61,18 +60,18 @@
 }
 
 @misc{sarvam1,
-  title        = {Sarvam-1},
+  title        = {Sarvam 1: The First {Indian} Language {LLM}},
   author       = {{Sarvam AI}},
   year         = {2024},
-  howpublished = {\url{https://huggingface.co/sarvamai/sarvam-1}}
-}  % VERIFY before submission
+  howpublished = {\url{https://www.sarvam.ai/blogs/sarvam-1}}
+}
 
 @article{param1,
-  title   = {Param-1 {BharatGen} 2.9{B} Model},
-  author  = {{BharatGen Team}},
+  title   = {{PARAM-1} {BharatGen} 2.9{B} Model},
+  author  = {Pundalik, Kundeshwar and Sawarkar, Piyush and Sahoo, Nihar and others},
   journal = {arXiv preprint arXiv:2507.13390},
   year    = {2025}
-}  % VERIFY before submission
+}
 
 @article{airavata,
   title   = {Airavata: Introducing {Hindi} Instruction-tuned {LLM}},
@@ -89,18 +88,32 @@
 }
 
 @misc{qwen35,
-  title        = {{Qwen3.5-4B}},
+  title        = {{Qwen3.5}: Towards Native Multimodal Agents},
   author       = {{Qwen Team}},
   year         = {2026},
-  howpublished = {\url{https://huggingface.co/Qwen/Qwen3.5-4B}}
-}  % VERIFY before submission
+  howpublished = {\url{https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894}}
+}
 
-@misc{gemma4,
-  title        = {{Gemma 4}},
-  author       = {{Gemma Team, Google DeepMind}},
-  year         = {2026},
-  howpublished = {\url{https://huggingface.co/google/gemma-4-E4B-it}}
-}  % VERIFY before submission
+@article{gemma4,
+  title   = {{Gemma} 4 Technical Report},
+  author  = {{Gemma Team}},
+  journal = {arXiv preprint arXiv:2607.02770},
+  year    = {2026}
+}
+
+@article{gemma3,
+  title   = {{Gemma} 3 Technical Report},
+  author  = {{Gemma Team}},
+  journal = {arXiv preprint arXiv:2503.19786},
+  year    = {2025}
+}
+
+@article{llama3,
+  title   = {The {Llama} 3 Herd of Models},
+  author  = {Grattafiori, Aaron and others},
+  journal = {arXiv preprint arXiv:2407.21783},
+  year    = {2024}
+}
 
 @inproceedings{lima,
   title     = {{LIMA}: Less Is More for Alignment},

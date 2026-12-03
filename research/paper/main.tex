@@ -75,7 +75,7 @@ the tutoring format, which is the outcome the training recipe was designed for.
 and national exams in eleven languages. Sarvam AI released translations of ARC-Challenge~\citep{arc},
 MMLU~\citep{mmlu} and GSM8K~\citep{gsm8k} into ten Indic languages~\citep{sarvamindicevals}.
 Belebele~\citep{belebele} measures reading comprehension in 122 language variants, including Nepali and Urdu.
-ParamBench~\citep{parambench} covers Indian domain knowledge in several languages, and is the only standard
+IndicParam~\citep{parambench} covers Indian domain knowledge in several languages, and is the only standard
 benchmark we found that includes Maithili and Dogri. MGSM~\citep{mgsm} established multilingual chain-of-thought
 evaluation for grade-school maths.
 
@@ -180,7 +180,7 @@ Total & 90,030 & 2,326 & 2.6 \\
 We checked the training data against the test items of ARC-Challenge-Indic, MMLU-Indic and GSM8K-Indic (165,107
 items in ten languages) for shared word $n$-grams. At $n=13$, two items overlap, and both are false positives: the
 shared span is a list of enumerators such as ``(1)~(2)~(3)''. At $n=8$, 0.11\% of items share at least one
-$n$-gram, mostly common phrasing in English and Hindi. MILU, Belebele and ParamBench were not included in this
+$n$-gram, mostly common phrasing in English and Hindi. MILU, Belebele and IndicParam were not included in this
 check (\S\ref{sec:limitations}).
 
 \section{Training}
@@ -214,7 +214,7 @@ scored only on the multiple-choice benchmarks.
 
 \paragraph{Benchmarks.} Table~\ref{tab:headline} lists the six benchmarks. GSM8K-Indic, ARC-Challenge-Indic and
 MMLU-Indic cover English and nine Indic languages (Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi,
-Punjabi, Tamil, Telugu); MILU the same ten; Belebele adds Nepali and Urdu; ParamBench covers Dogri, Gujarati,
+Punjabi, Tamil, Telugu); MILU the same ten; Belebele adds Nepali and Urdu; IndicParam covers Dogri, Gujarati,
 Maithili, Marathi and Nepali.
 
 \paragraph{Protocol.} All runs use lm-evaluation-harness~0.4.13~\citep{lmeval} in a pinned ROCm container on
@@ -262,7 +262,7 @@ results are in Appendix~\ref{app:lang}.}
 Table~\ref{tab:headline} gives the averages and Appendix~\ref{app:lang} the per-language scores.
 
 \paragraph{Against Indian models of up to 4B parameters.} Vidya-4B leads Sarvam-1, the strongest of them, on
-every benchmark: by 10.1 points on MILU, 7.3 on MMLU-Indic, 20.5 on Belebele, 4.9 on ParamBench and 0.4 on
+every benchmark: by 10.1 points on MILU, 7.3 on MMLU-Indic, 20.5 on Belebele, 4.9 on IndicParam and 0.4 on
 ARC-Challenge-Indic, where the two are within error. Per language, Vidya-4B leads Sarvam-1 on MILU and MMLU-Indic
 in every language; Sarvam-1 is ahead on ARC in Punjabi (38.4 vs.\ 33.7), Marathi (35.7 vs.\ 34.7) and Bengali
 (38.3 vs.\ 37.5).
@@ -270,7 +270,7 @@ Param-1-2.9B-Instruct is competitive only in English and Hindi, the two language
 7.9\% on GSM8K-Indic. Sarvam-2B~v0.5 is near chance throughout.
 
 \paragraph{Against Qwen3.5-4B.} Vidya-4B is ahead on every Indic average: GSM8K-Indic by 4.6 points, MILU by
-3.2, MMLU-Indic by 3.0, Belebele by 7.0, ARC by 2.1 and ParamBench by 4.5. Qwen3.5-4B is ahead in English on
+3.2, MMLU-Indic by 3.0, Belebele by 7.0, ARC by 2.1 and IndicParam by 4.5. Qwen3.5-4B is ahead in English on
 MMLU (73.1 vs.\ 67.9) and MILU (64.0 vs.\ 61.5), so its advantage is in English rather than in the Indic
 languages.
 
@@ -296,8 +296,8 @@ erode it.
   not the quality of step-by-step explanations for NCERT topics, which is what Vidya is built for. Building such a
   benchmark across Indian languages is future work.
   \item \textbf{Translated benchmarks.} ARC-, MMLU- and GSM8K-Indic are machine-assisted translations of English
-  benchmarks and may carry translation artefacts and Western-centric content; MILU and ParamBench are native.
-  \item \textbf{Partial contamination check.} MILU, Belebele and ParamBench were not included in the $n$-gram
+  benchmarks and may carry translation artefacts and Western-centric content; MILU and IndicParam are native.
+  \item \textbf{Partial contamination check.} MILU, Belebele and IndicParam were not included in the $n$-gram
   check. Since the data was generated from NCERT-style prompts rather than exam papers, we consider substantial
   overlap unlikely, but we have not measured it.
   \item \textbf{Fine-tuning did not raise benchmark scores.} Vidya-4B's strength on these benchmarks is
@@ -369,8 +369,8 @@ Model columns as in Table~\ref{tab:headline}.
 
 \begin{table}[h]
 \centering\small\setlength{\tabcolsep}{4pt}
-\input{tables/lang_parambench.tex}
-\caption{ParamBench accuracy.}
+\input{tables/lang_indicparam.tex}
+\caption{IndicParam accuracy.}
 \end{table}
 
 \end{document}

@@ -13,7 +13,7 @@ import pathlib
 OUT = pathlib.Path(__file__).resolve().parents[1] / "tasks" / "vidya_indic"
 
 # Languages the Sarvam indic-evals sets cover. Vidya was trained on en, hi, mr, bn, ta, te
-# (plus mai, ne, ur, ks, doi, covered by Belebele/ParamBench); kn, ml, gu, pa were NOT in the
+# (plus mai, ne, ur, ks, doi, covered by Belebele/IndicParam); kn, ml, gu, pa were NOT in the
 # training data and are reported as zero-shot transfer.
 LANGS = ["en", "hi", "mr", "bn", "ta", "te", "kn", "ml", "gu", "pa"]
 
@@ -164,7 +164,7 @@ metadata:
     )
 
     # Groups over built-in lm-eval tasks, restricted to Vidya's languages.
-    # Belebele (FLORES reading comprehension) has no Maithili; ParamBench (indicparam) does.
+    # Belebele (FLORES reading comprehension) has no Maithili; IndicParam (indicparam) does.
     builtin_groups = {
         "belebele_vidya": [
             "belebele_eng_Latn", "belebele_hin_Deva", "belebele_mar_Deva", "belebele_ben_Beng",

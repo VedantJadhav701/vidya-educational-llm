@@ -37,7 +37,7 @@ BENCHMARKS = [
     ("mmlu_indic", "acc", "MMLU-Indic", 140420),
     ("arc_challenge_indic", "acc_norm", "ARC-Challenge-Indic", 11497),
     ("belebele_vidya", "acc", "Belebele (Indic)", 10800),
-    ("indicparam_vidya", "acc", "ParamBench", 5640),
+    ("indicparam_vidya", "acc", "IndicParam", 5640),
     ("gsm8k_indic", "exact_match", "GSM8K-Indic", 13190),
     ("gsm8k_indic", "script_fidelity", "Script fidelity (GSM8K-Indic)", 13190),
 ]

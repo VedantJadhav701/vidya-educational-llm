@@ -10,7 +10,7 @@ Zero-shot, lm-evaluation-harness 0.4.13, bf16, one AMD MI300X. Scores are accura
 | MMLU-Indic | 140,420 | **50.2** | 47.2 | 42.2 | 36.5 | 42.9 | 24.5 | 28.8 |
 | ARC-Challenge-Indic | 11,497 | **39.1** | 37.0 | 36.2 | 30.0 | 38.7 | 31.8 | 28.4 |
 | Belebele (Indic) | 10,800 | **74.6** | 67.6 | 61.4 | 47.9 | 54.1 | 26.1 | 29.5 |
-| ParamBench | 5,640 | **33.7** | 29.2 | 29.5 | 27.1 | 28.8 | 25.4 | 25.1 |
+| IndicParam | 5,640 | **33.7** | 29.2 | 29.5 | 27.1 | 28.8 | 25.4 | 25.1 |
 | GSM8K-Indic | 13,190 | **82.0** | 77.4 | 67.9 | 41.9 | — | — | 7.9 |
 | Script fidelity (GSM8K-Indic) | 13,190 | 99.4 | 99.3 | 95.8 | **99.9** | — | — | 67.9 |
 
@@ -79,7 +79,7 @@ Sarvam-1 and Sarvam-2B v0.5 are base (pre-trained) models, so they are scored on
 | Telugu | **68.4** | 61.7 | 59.4 | 39.8 | 53.7 | 27.9 | 29.0 |
 | Urdu | **74.7** | 66.6 | 60.2 | 48.4 | 26.6 | 21.6 | 25.2 |
 
-## ParamBench by language
+## IndicParam by language
 
 | Language | Vidya-4B v1 | Qwen3.5-4B | Gemma 3 4B-it | Llama 3.2 3B-Instruct | Sarvam-1 | Sarvam-2B v0.5 | Param-1-2.9B-Instruct |
 |---|---|---|---|---|---|---|---|

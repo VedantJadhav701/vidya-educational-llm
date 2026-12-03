@@ -97,7 +97,7 @@
       }
     },
     {
-      "name": "ParamBench",
+      "name": "IndicParam",
       "items": 5640,
       "scores": {
         "vidya-v2-4b": 33.7,
