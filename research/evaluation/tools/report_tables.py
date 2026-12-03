@@ -169,9 +169,21 @@ def main() -> None:
     (PAPER / "headline.tex").write_text("\n".join(t) + "\n", encoding="utf-8")
     for _, _, label, _ in BENCHMARKS:
         slug = label.split(" ")[0].lower().replace("-", "_") + ("_script" if "Script" in label else "")
-        t = [r"\begin{tabular}{l " + "r" * comp + " r}", r"\toprule", "Language & " + " & ".join(short) + eol, r"\midrule"]
-        for lg, vals in sorted(lang.get(label, {}).items(), key=lambda kv: (kv[0] != "English", kv[0])):
-            t.append(f"{lg} & " + " & ".join(row_cells([vals.get(r) for r in order])) + eol)
+        rows = sorted(lang.get(label, {}).items(), key=lambda kv: (kv[0] != "English", kv[0]))
+        # Per-language tables drop models with no score on this benchmark (base models on GSM8K-Indic),
+        # rather than showing whole columns of dashes; the caption says why.
+        keep = [i for i, r in enumerate(order) if any(vals.get(r) for _, vals in rows)]
+        k_order, k_short = [order[i] for i in keep], [short[i] for i in keep]
+        k_comp = len(k_order) - 1
+
+        def k_cells(vals):
+            best = max((v[0] for v in vals[:k_comp] if v), default=None)
+            return [cell(v, best, True) for v in vals[:k_comp]] + [cell(vals[k_comp], None, True)]
+
+        t = [r"\begin{tabular}{l " + "r" * k_comp + " r}", r"\toprule", "Language & " + " & ".join(k_short) + eol,
+             r"\midrule"]
+        for lg, vals in rows:
+            t.append(f"{lg} & " + " & ".join(k_cells([vals.get(r) for r in k_order])) + eol)
         t += [r"\bottomrule", r"\end{tabular}"]
         (PAPER / f"lang_{slug}.tex").write_text("\n".join(t) + "\n", encoding="utf-8")
     print("wrote RESULTS.md, results.csv, results.json and", len(list(PAPER.glob("*.tex"))), "LaTeX tables")
