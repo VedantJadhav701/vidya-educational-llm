@@ -55,7 +55,7 @@ Vidya-4B v1 was evaluated zero-shot on six public benchmarks (256,630 questions 
 | MMLU-Indic | **50.2** | 42.9 | 28.8 | 47.2 | 42.2 | 36.5 |
 | Belebele (reading) | **74.6** | 54.1 | 29.5 | 67.6 | 61.4 | 47.9 |
 | ARC-Challenge-Indic | **39.1** | 38.7 | 28.4 | 37.0 | 36.2 | 30.0 |
-| ParamBench | **33.7** | 28.8 | 25.1 | 29.2 | 29.5 | 27.1 |
+| IndicParam | **33.7** | 28.8 | 25.1 | 29.2 | 29.5 | 27.1 |
 
 Vidya-4B is built on Gemma 4 E4B-it and fine-tuned for step-by-step NCERT tutoring; on 1,757 unseen NCERT questions, fine-tuning raised correct answers from 70.6% to 73.7% (p < 0.01). Sarvam-1 is a base model, so it is not scored on maths; Param-1 covers English and Hindi only.
 

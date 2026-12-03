@@ -53,7 +53,7 @@ const BENCHMARKS: { name: string; what: string; scores: (number | null)[] }[] = 
   { name: 'MMLU-Indic', what: '57 school & college subjects', scores: [50.2, 42.9, 28.8, 47.2, 42.2, 36.5] },
   { name: 'Belebele', what: 'Reading comprehension', scores: [74.6, 54.1, 29.5, 67.6, 61.4, 47.9] },
   { name: 'ARC-Indic', what: 'School science reasoning', scores: [39.1, 38.7, 28.4, 37.0, 36.2, 30.0] },
-  { name: 'ParamBench', what: 'Indian cultural & domain knowledge', scores: [33.7, 28.8, 25.1, 29.2, 29.5, 27.1] },
+  { name: 'IndicParam', what: 'Low-resource Indic languages', scores: [33.7, 28.8, 25.1, 29.2, 29.5, 27.1] },
 ];
 
 const MATHS_BY_LANGUAGE = [
