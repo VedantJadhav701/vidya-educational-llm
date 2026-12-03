@@ -11,6 +11,15 @@
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
+\usepackage{placeins}
+% Let floats sit near their text instead of drifting to later pages.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
 \usepackage[hidelinks]{hyperref}
 
 \begin{document}
@@ -294,6 +303,17 @@ we note because cost is often what keeps smaller groups from evaluating Indic mo
 \section{Evaluation Setup}
 \label{sec:eval}
 
+\begin{table*}[t]
+\centering
+\caption{Accuracy (\%) Averaged across Languages. Bold Marks the Best Comparison Model; the Base Model Is Shown
+for Reference. Standard Errors 0.1--0.6 Points. Sarvam-1 and Sarvam-2B Are Base Models and Are Not Scored on
+GSM8K-Indic.}
+\label{tab:headline}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\input{tables/headline.tex}}
+\end{table*}
+
 \textit{Comparison models.} We compare Vidya-4B with three widely used open models of similar size, Qwen3.5-4B,
 Gemma~3 4B-it and Llama~3.2 3B-Instruct, and with the Indian models of at most 4B parameters that we could run: Sarvam-1 (2B), Sarvam-2B~v0.5 and
 Param-1-2.9B-Instruct. We also report the base model, Gemma~4 E4B-it, to show what fine-tuning changed. Sarvam-1 and
@@ -329,13 +349,16 @@ wrong facts.
 
 \begin{table*}[t]
 \centering
-\caption{Accuracy (\%) Averaged across Languages. Bold Marks the Best Comparison Model; the Base Model Is Shown
-for Reference. Standard Errors 0.1--0.6 Points. Sarvam-1 and Sarvam-2B Are Base Models and Are Not Scored on
-GSM8K-Indic.}
-\label{tab:headline}
+\caption{Per-Language Accuracy (\%) on GSM8K-Indic (Top) and MILU (Bottom). Bold Marks the Best Comparison Model.
+Sarvam-1 and Sarvam-2B Are Pre-Trained Base Models without Instruction Tuning, so They Are Scored Only on the
+Multiple-Choice Benchmarks and Do Not Appear in (a).}
+\label{tab:lang}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{\input{tables/headline.tex}}
+\setlength{\tabcolsep}{5pt}
+\textit{(a) GSM8K-Indic}\par\vspace{2pt}
+\resizebox{0.92\textwidth}{!}{\input{tables/lang_gsm8k_indic.tex}}\par\vspace{8pt}
+\textit{(b) MILU}\par\vspace{2pt}
+\resizebox{0.92\textwidth}{!}{\input{tables/lang_milu.tex}}
 \end{table*}
 
 \begin{figure}[t]
@@ -390,29 +413,8 @@ fine-tuned from Qwen3-1.7B on the uncleaned data, lost 6.7 points of GSM8K-Indic
 yet Vidya-4B's GSM8K-Indic accuracy in them (80.0--82.9\%) and its script fidelity (97.0--99.8\%) match the trained
 languages: fine-tuning in other languages did not erode the base model's ability in them.
 
-\begin{table*}[t]
-\centering
-\caption{Per-Language Accuracy (\%) on GSM8K-Indic (Top) and MILU (Bottom). Bold Marks the Best Comparison Model.
-Sarvam-1 and Sarvam-2B Are Pre-Trained Base Models without Instruction Tuning, so They Are Scored Only on the
-Multiple-Choice Benchmarks and Do Not Appear in (a).}
-\label{tab:lang}
-\footnotesize
-\setlength{\tabcolsep}{5pt}
-\textit{(a) GSM8K-Indic}\par\vspace{2pt}
-\resizebox{0.92\textwidth}{!}{\input{tables/lang_gsm8k_indic.tex}}\par\vspace{8pt}
-\textit{(b) MILU}\par\vspace{2pt}
-\resizebox{0.92\textwidth}{!}{\input{tables/lang_milu.tex}}
-\end{table*}
-
 \section{Tutoring Evaluation}
 \label{sec:tutor}
-
-Benchmarks measure knowledge; Vidya-4B was trained to tutor. To measure what fine-tuning added, we compare
-Vidya-4B with its base model on the 1,757 held-out NCERT questions of the dev split (eleven languages, never used in
-training). Both models answer with the training system prompt and greedy decoding. Qwen3.5-27B, from a different
-family than both models and the data generator, acts as judge in two ways: it checks each answer against the
-verified reference answer (\emph{correctness}), and it compares the two answers side by side without the
-reference, asked twice with the order swapped to cancel position bias (\emph{preference}).
 
 \begin{table}[t]
 \centering
@@ -421,6 +423,21 @@ reference, asked twice with the order swapped to cancel position bias (\emph{pre
 \footnotesize
 \input{tables/tutoring_overall.tex}
 \end{table}
+
+\begin{table}[t]
+\centering
+\caption{Tutoring Evaluation by Language}
+\label{tab:tutorlang}
+\footnotesize
+\input{tables/tutoring_lang.tex}
+\end{table}
+
+Benchmarks measure knowledge; Vidya-4B was trained to tutor. To measure what fine-tuning added, we compare
+Vidya-4B with its base model on the 1,757 held-out NCERT questions of the dev split (eleven languages, never used in
+training). Both models answer with the training system prompt and greedy decoding. Qwen3.5-27B, from a different
+family than both models and the data generator, acts as judge in two ways: it checks each answer against the
+verified reference answer (\emph{correctness}), and it compares the two answers side by side without the
+reference, asked twice with the order swapped to cancel position bias (\emph{preference}).
 
 \textit{Correctness and structure.} Fine-tuning raises the share of correct answers from 70.6\% to 73.7\%
 (Table~\ref{tab:tutor}); Vidya-4B alone is correct on 232 questions and the base alone on 177 (McNemar
@@ -435,14 +452,6 @@ it 67.1\% of the time, against 21.5\% when it is much shorter; at similar length
 exactly one answer is correct, the judge prefers it 71\% of the time, so its verdicts do track correctness.
 Vidya-4B is clearly preferred in Dogri (58.0\% vs.\ 17.2\%), Kashmiri, Tamil and Urdu, the lower-resource
 languages, and less often in Hindi, Marathi, Nepali and English, where the base model's longer answers win.
-
-\begin{table}[t]
-\centering
-\caption{Tutoring Evaluation by Language}
-\label{tab:tutorlang}
-\footnotesize
-\input{tables/tutoring_lang.tex}
-\end{table}
 
 \section{Discussion}
 \label{sec:discussion}
@@ -517,6 +526,7 @@ languages; (2) preference optimisation and reinforcement learning with verifiabl
 accuracy beyond the base model; (3) a public benchmark of step-by-step NCERT explanations across Indian languages,
 with human evaluation; and (4) quantised variants for low-cost devices used in schools.
 
+\FloatBarrier
 \appendix
 
 \section{Additional Per-Language Results}
@@ -549,22 +559,23 @@ the best comparison model; the base model is shown for reference.
 \resizebox{0.92\textwidth}{!}{\input{tables/lang_arc_challenge_indic.tex}}
 \end{table*}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Per-Language Accuracy (\%) on IndicParam}
 \label{tab:app-indicparam}
 \footnotesize
-\resizebox{\columnwidth}{!}{\input{tables/lang_indicparam.tex}}
-\end{table}
+\resizebox{0.92\textwidth}{!}{\input{tables/lang_indicparam.tex}}
+\end{table*}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Per-Language Script Fidelity (\%) on GSM8K-Indic Answers}
 \label{tab:app-script}
 \footnotesize
-\resizebox{\columnwidth}{!}{\input{tables/lang_script_script.tex}}
-\end{table}
+\resizebox{0.92\textwidth}{!}{\input{tables/lang_script_script.tex}}
+\end{table*}
 
+\FloatBarrier
 \section*{Availability}
 Model weights (Apache~2.0): \url{https://huggingface.co/vedantjadhav701/Vidya-4B-v1}. Vidya application:
 \url{https://vidya.dpulsai.com}.
