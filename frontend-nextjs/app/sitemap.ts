@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const BASE = 'https://vidya-edu.vercel.app';
+const BASE = 'https://vidya.dpulsai.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

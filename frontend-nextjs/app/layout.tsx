@@ -39,7 +39,7 @@ const fontVars = [inter, serif, mono, deva, beng, taml, telu, knda, mlym, gujr, 
   .map((f) => f.variable)
   .join(' ');
 
-const SITE_URL = 'https://vidya-edu.vercel.app';
+const SITE_URL = 'https://vidya.dpulsai.com';
 const DESCRIPTION =
   'Vidya is an AI tutor for Indian students. Ask NCERT Maths and Science questions in 11 Indian languages and get clear, step-by-step answers with formulas, graphs and diagrams.';
 
@@ -51,6 +51,9 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   applicationName: 'Vidya',
+  authors: [{ name: 'DPULSE AI', url: 'https://dpulsai.com' }],
+  creator: 'DPULSE AI',
+  publisher: 'DPULSE AI Private Limited',
   keywords: [
     'NCERT',
     'AI tutor',
@@ -67,7 +70,7 @@ export const metadata: Metadata = {
     title: 'Vidya — AI tutor for India, in your language',
     description: DESCRIPTION,
     url: SITE_URL,
-    siteName: 'Vidya',
+    siteName: 'Vidya by DPULSE AI',
     locale: 'en_IN',
     type: 'website',
   },

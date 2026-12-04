@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
 
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 28, color: '#3a3c55', fontFamily: 'sans-serif' }}>
           <div>NCERT tutor · 11 Indian languages</div>
-          <div>vidya-edu.vercel.app</div>
+          <div>vidya.dpulsai.com · by DPULSE AI</div>
         </div>
       </div>
     ),
